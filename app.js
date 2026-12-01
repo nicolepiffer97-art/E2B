@@ -231,7 +231,50 @@ const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 if('IntersectionObserver' in window){
   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('pending');revealObserver.unobserve(entry.target);}}),{threshold:.08});
   if(!reduceMotion.matches){document.body.classList.add('motion-ready');$$('.reveal').forEach(element=>{element.classList.add('pending');revealObserver.observe(element);});}
-  const navLinks=$$('#navigation a[href^="#"]');
-  const navObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(link=>{if(link.hash==='#'+entry.target.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});}});},{rootMargin:'-15% 0px -60% 0px'});
-  $$('main section[id]').forEach(section=>navObserver.observe(section));
 }
+
+// Match the fixed header's anchor offset, independently of section heights or scroll direction.
+const navItems=$$('#navigation a[href^="#"]').map(link=>({link,section:document.getElementById(link.hash.slice(1))})).filter(item=>item.section);
+let navFrame=0,navScrollTimer=0,navTarget=null;
+function setCurrentNav(link){
+  navItems.forEach(item=>{if(item.link===link)item.link.setAttribute('aria-current','location');else item.link.removeAttribute('aria-current');});
+}
+function updateCurrentNav(){
+  navFrame=0;
+  if(navTarget)return;
+  const anchorLine=Math.max($('.header').getBoundingClientRect().bottom,parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0)+1;
+  let current=null;
+  navItems.forEach(item=>{if(item.section.getBoundingClientRect().top<=anchorLine)current=item.link;});
+  // Keep the final destination reachable when the last section is shorter than the viewport.
+  if(scrollY>0 && Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight)current=navItems[navItems.length-1]?.link;
+  setCurrentNav(current);
+}
+function scheduleCurrentNav(){if(!navFrame)navFrame=requestAnimationFrame(updateCurrentNav);}
+function finishNavScroll(){clearTimeout(navScrollTimer);navTarget=null;scheduleCurrentNav();}
+document.addEventListener('click',event=>{
+  if(event.defaultPrevented || event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)return;
+  const anchor=event.target.closest('a[href^="#"]');
+  const section=anchor && document.getElementById(anchor.hash.slice(1));
+  if(!section?.matches('main > section[id]'))return;
+  navTarget=section;
+  setCurrentNav(navItems.find(item=>item.section===section)?.link);
+  // Scroll events extend the lock until native smooth scrolling has settled.
+  clearTimeout(navScrollTimer);navScrollTimer=setTimeout(finishNavScroll,180);
+});
+window.addEventListener('scroll',()=>{
+  if(navTarget){clearTimeout(navScrollTimer);navScrollTimer=setTimeout(finishNavScroll,180);}
+  scheduleCurrentNav();
+},{passive:true});
+window.addEventListener('scrollend',finishNavScroll);
+window.addEventListener('wheel',finishNavScroll,{passive:true});
+window.addEventListener('touchstart',finishNavScroll,{passive:true});
+document.addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(event.key))finishNavScroll();});
+window.addEventListener('resize',scheduleCurrentNav,{passive:true});
+window.addEventListener('pageshow',finishNavScroll);
+window.addEventListener('hashchange',scheduleCurrentNav);
+if('ResizeObserver' in window){
+  const navResizeObserver=new ResizeObserver(scheduleCurrentNav);
+  navResizeObserver.observe($('#contenuto'));navResizeObserver.observe($('.header'));
+}
+document.fonts?.ready.then(scheduleCurrentNav);
+scheduleCurrentNav();
