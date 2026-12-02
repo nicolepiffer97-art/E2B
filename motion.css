@@ -3,9 +3,9 @@
 /* The existing identity and typography stay in charge. Motion lives in the margins. */
 main>section{--focus:0}
 .section-label .section-bar{transition:background .6s,box-shadow .6s}
-.energy-focus .section-label .section-bar{background:#a66af1;box-shadow:0 0 16px #b786ff85}
+.energy-focus .section-label .section-bar{background:#aadd81;box-shadow:0 0 16px #bfed9a85}
 .world-card{transition:box-shadow .7s,background .7s}
-.world-card.energy-focus{box-shadow:inset 0 0 0 1px #9d71df70,0 12px 40px #004a8708}
+.world-card.energy-focus{box-shadow:inset 0 0 0 1px #a6cf8470,0 12px 40px #004a8708}
 .world-art img{will-change:transform;transform:translateY(var(--image-drift,0px)) scale(1.09)!important;transition:none}
 .hero-art{transition:none;transform:translate3d(0,var(--hero-drift,0px),0)!important;will-change:transform}
 .hero-art .ribbon-shape{animation:none}
@@ -14,10 +14,10 @@ body.motion-ready .reveal{transition:opacity .85s cubic-bezier(.2,.7,.2,1),trans
 body.motion-ready .reveal.pending{transform:translateY(28px)}
 .story-progress{display:flex;gap:6px;width:100%;margin-top:28px;height:2px}
 .story-progress span{flex:1;background:#ffffff30;position:relative;overflow:hidden}
-.story-progress span::after{content:"";position:absolute;inset:0;background:#e2c9ff;transform-origin:left;transform:scaleX(var(--stage-fill,0));transition:transform .12s linear}
+.story-progress span::after{content:"";position:absolute;inset:0;background:#e3f7d2;transform-origin:left;transform:scaleX(var(--stage-fill,0));transition:transform .12s linear}
 .method-tabs button{transition:color .4s}
 .method-panel[data-stage] .method-diagram span{transition:background .45s,box-shadow .45s}
-.method-panel[data-stage] .method-diagram span:first-child{box-shadow:0 0 24px #e0c3ff30}
+.method-panel[data-stage] .method-diagram span:first-child{box-shadow:0 0 24px #dff6cd30}
 @media(min-width:1100px) and (min-height:720px) and (prefers-reduced-motion:no-preference){
  body:not(.motion-paused) .method.motion-story{padding:0;min-height:180svh}
  body:not(.motion-paused) .method-sticky{position:sticky;top:var(--header);padding:66px var(--pad) 48px;min-height:calc(100svh - var(--header))}
@@ -52,15 +52,15 @@ body.motion-paused *,body.motion-paused *::before,body.motion-paused *::after{sc
 .worlds .world-content h3{font-size:clamp(44px,5.2vw,82px);font-weight:800;line-height:.99;margin:25px 0 28px;letter-spacing:-.045em;color:#003766}
 .worlds .world-content p{font-size:21px;line-height:1.5;max-width:480px;margin-bottom:35px}
 .worlds .world-content .button{background:transparent;border:0;border-bottom:1px solid #004a87;padding:12px 0;border-radius:0;gap:45px}
-.worlds .world-content .button:hover{background:none;color:#7c37dd;border-color:#7c37dd;transform:none}
+.worlds .world-content .button:hover{background:none;color:#86c553;border-color:#86c553;transform:none}
 .worlds .digital-world{grid-template-columns:1fr 1.15fr;margin:0 calc(var(--pad)*-1);padding:100px var(--pad);background:#003766;color:#fff;gap:8%}
 .worlds .digital-world .world-art{order:2;background:#052b4c}
 .worlds .digital-world .world-content{order:1}
-.worlds .digital-world .world-content>.eyebrow{color:#b786ff}
+.worlds .digital-world .world-content>.eyebrow{color:#bfed9a}
 .worlds .digital-world .world-content h3{color:#fff}
 .worlds .digital-world .world-content p{color:#d3e1ed}
 .worlds .digital-world .world-content .button{color:#fff;border-color:#ffffff80}
-.worlds .digital-world .world-content .button:hover{color:#b786ff;border-color:#b786ff}
+.worlds .digital-world .world-content .button:hover{color:#bfed9a;border-color:#bfed9a}
 .footer{background:#fafafa;padding-block:55px}
 @media(max-width:1100px){
  .worlds .world-card{gap:6%}

@@ -69,7 +69,10 @@
       const scale = compact ? .82 : 1, [width, height, y] = assetBoxes[key], image = node.querySelector('.node-asset');
       const assetY = y * scale + (compact && key === 'hydrogen' ? 7 : 0), hitY = assetY - 3;
       hit.setAttribute('x', compact ? -87 : -105); hit.setAttribute('y', hitY);
-      hit.setAttribute('width', compact ? 174 : 210); hit.setAttribute('height', g.labelY + 13 - hitY);
+      const labelBox = node.querySelector('.node-label').getBBox();
+      hit.setAttribute('x', Math.min(compact ? -87 : -105, labelBox.x - 6));
+      hit.setAttribute('width', Math.max(compact ? 174 : 210, labelBox.width + 12));
+      hit.setAttribute('height', Math.max(g.labelY + 13, labelBox.y + labelBox.height + 6) - hitY);
       image.setAttribute('x', -width * scale / 2); image.setAttribute('width', width * scale);
       image.setAttribute('height', height * scale); image.setAttribute('y', assetY);
     });
@@ -91,9 +94,9 @@
   svg.classList.add('ecosystem-3d');
   const defs = svg.querySelector('defs');
   const surface = element('linearGradient', {id: 'hub-surface-3d', x1: 0, y1: 0, x2: 0, y2: 1});
-  [[0, '#a56ded'], [.48, '#7c37dd'], [1, '#51209b']].forEach(([offset, color]) => surface.append(element('stop', {offset, 'stop-color': color})));
+  [[0, '#aada82'], [.48, '#86c553'], [1, '#5a8a33']].forEach(([offset, color]) => surface.append(element('stop', {offset, 'stop-color': color})));
   const side = element('linearGradient', {id: 'hub-side-3d', x1: 0, y1: 0, x2: 1, y2: 0});
-  [[0, '#381368'], [.55, '#6c2fbc'], [1, '#8b46d5']].forEach(([offset, color]) => side.append(element('stop', {offset, 'stop-color': color})));
+  [[0, '#3b5d20'], [.55, '#72a945'], [1, '#8ac15e']].forEach(([offset, color]) => side.append(element('stop', {offset, 'stop-color': color})));
   defs.append(surface, side);
   const windMask = element('mask', {id: 'wind-label-clearance', maskUnits: 'userSpaceOnUse', x: 0, y: 0});
   windMask.append(element('rect', {fill: '#fff'}), element('rect', {id: 'wind-label-cutout', fill: '#000'}));
@@ -110,7 +113,7 @@
   const hub = svg.querySelector('.central-node');
   const label = hub.querySelector('.central-label');
   hub.replaceChildren(element('path', {class: 'hub-left', fill: 'url(#hub-side-3d)'}),
-    element('path', {class: 'hub-right', fill: '#542394'}),
+    element('path', {class: 'hub-right', fill: '#598535'}),
     element('path', {class: 'hub-surface', fill: 'url(#hub-surface-3d)'}),
     element('path', {class: 'hub-outline', fill: 'none'}), label);
   label.setAttribute('y', 9);
@@ -121,6 +124,8 @@
     const image = element('image', {class: 'node-asset', href: `assets/ecosystem-3d/${node.dataset.node}.webp`,
       preserveAspectRatio: 'xMidYMax meet', 'aria-hidden': 'true', decoding: 'async'});
     old.replaceWith(image);
+    // Keep the hit surface above decorative layers, including the complete label.
+    node.append(node.querySelector('.node-hit'));
   });
   const observer = new IntersectionObserver(entries => svg.classList.toggle('ecosystem-in-view', entries[0].isIntersecting));
   observer.observe(svg);

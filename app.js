@@ -157,6 +157,8 @@ function selectTechnology(key,{focus=false}={}){
   multiline($('#tech-title'),data.title);emphasize($('#tech-description'),data.description,data.keywords);emphasize($('#tech-detail'),data.detail,data.keywords);emphasize($('#tech-connection'),data.connection,data.keywords);
   $('#tech-cta').firstChild.textContent=data.cta+' ';$('#tech-cta').dataset.interest=data.interest;
   $('.system-explorer').dataset.active=key;
+  const selectedTab=$(`#tab-${key}`);
+  $('#map-selection').textContent=`Selezionato: ${selectedTab.textContent.trim()}`;
   $$('[data-node]').forEach(node=>{const selected=node.dataset.node===key;node.classList.toggle('active',selected);node.setAttribute('aria-pressed',String(selected));});
   $$('[data-route]').forEach(route=>route.classList.toggle('active',route.dataset.route===key));
 }
@@ -195,8 +197,12 @@ function layoutEnergyMap(){
   $$('[data-route]').forEach(route=>{const [x,y]=positions[route.dataset.route];route.setAttribute('d',`M${x} ${y} ${center[0]} ${center[1]}`);});
 }
 mapLayoutQuery.addEventListener('change',layoutEnergyMap);layoutEnergyMap();
+const energyMap=$('.ecosystem');
+energyMap.addEventListener('click',event=>{
+  const node=event.target.closest('[data-node]');
+  if(node&&energyMap.contains(node))selectTechnology(node.dataset.node);
+});
 $$('[data-node]').forEach(node=>{
-  node.addEventListener('click',()=>selectTechnology(node.dataset.node));
   node.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTechnology(node.dataset.node);}});
   const preview=(active)=>$$('[data-route]').filter(route=>route.dataset.route===node.dataset.node).forEach(route=>route.classList.toggle('hovered',active));
   node.addEventListener('pointerenter',()=>preview(true));node.addEventListener('pointerleave',()=>preview(false));

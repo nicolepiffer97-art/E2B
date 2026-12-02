@@ -10,7 +10,7 @@
   const clamp = (n, a = 0, b = 1) => Math.max(a, Math.min(b, n));
   const mix = (a, b, t) => a + (b - a) * t;
   const smooth = t => t * t * t * (t * (t * 6 - 15) + 10);
-  const palette = [[0, [0, 74, 135]], [.17, [49, 132, 189]], [.48, [98, 84, 217]], [.75, [124, 55, 221]], [1, [124, 55, 221]]];
+  const palette = [[0, [0, 74, 135]], [.17, [49, 132, 189]], [.48, [75, 165, 152]], [.75, [134, 197, 83]], [1, [134, 197, 83]]];
   function colorAt(t) {
     const upper = palette.findIndex(stop => stop[0] >= t);
     const a = palette[Math.max(0, upper - 1)], b = palette[Math.max(0, upper)];
@@ -70,7 +70,7 @@
     const id = 'energy-field-' + surfaces.length;
     const defs = element('defs');
     const gradient = element('linearGradient', {id: id + '-ink', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 1000, y2: 0});
-    [[0, '#004a87', .04], [.17, '#3184bd', .78], [.48, '#6254d9', 1], [.75, '#7c37dd', .9], [1, '#7c37dd', .08]].forEach(([offset, color, opacity]) => {
+    [[0, '#004a87', .04], [.17, '#3184bd', .78], [.48, '#93c66b', 1], [.75, '#86c553', .9], [1, '#86c553', .08]].forEach(([offset, color, opacity]) => {
       gradient.append(element('stop', {offset, 'stop-color': color, 'stop-opacity': opacity}));
     });
     const blur = element('filter', {id: id + '-soft', filterUnits: 'userSpaceOnUse', x: -12, y: -12});
@@ -93,7 +93,7 @@
     const pulseGradients = [];
     const pulsePaths = Array.from({length: 6}, (_, i) => {
       const gradient = element('linearGradient', {id: id + '-pulse-' + i, gradientUnits: 'userSpaceOnUse'});
-      const stops = [0, .65, 1].map(offset => element('stop', {offset, 'stop-color': '#7c37dd', 'stop-opacity': offset === .65 ? 1 : 0}));
+      const stops = [0, .65, 1].map(offset => element('stop', {offset, 'stop-color': '#86c553', 'stop-opacity': offset === .65 ? 1 : 0}));
       gradient.append(...stops); defs.append(gradient);
       pulseGradients.push({gradient, stops});
       const pulse = path('energy-flow-pulse');
