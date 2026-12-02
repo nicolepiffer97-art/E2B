@@ -685,3 +685,5 @@ a.brand-row:focus-visible{outline-offset:5px}
 .method-diagram span{border-color:var(--ink)}
 .method .section-label .section-bar{background:var(--ink)}
 .nav-cta:hover,.nav-cta:focus-visible,.button-outline-white:hover,.button-outline-white:focus-visible,.button-outline-blue:hover,.button-outline-blue:focus-visible,.brief-form>.button-white:hover,.brief-form>.button-white:focus-visible{color:var(--ink)}
+
+.method .method-panel>.method-output-label,.method .method-outputs,.method .method-outputs li{color:var(--ink)}
