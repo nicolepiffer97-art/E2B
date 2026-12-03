@@ -42,14 +42,14 @@ body.motion-paused *,body.motion-paused *::before,body.motion-paused *::after{sc
 
 /* Approved transfer: Green, Digital and footer only (24 November 2026). */
 .worlds .world-grid{display:block}
-.worlds .world-card{display:grid;grid-template-columns:1.15fr 1fr;gap:8%;background:transparent;color:#003766;overflow:visible;align-items:center;margin-bottom:120px}
+.worlds .world-card{display:grid;grid-template-columns:1.15fr 1fr;gap:8%;background:transparent;color:var(--blue);overflow:visible;align-items:center;margin-bottom:120px}
 .worlds .energy-world{background:#fafafa;margin:0 calc(var(--pad)*-1) 120px;padding:0 var(--pad)}
 .worlds .world-card.energy-focus{box-shadow:none}
 .worlds .world-art{height:75svh;min-height:500px;max-height:900px;overflow:hidden;border-radius:2px;background:#dce6ec}
 .worlds .world-art img{display:block;width:100%;height:100%;object-fit:cover;transition:none;will-change:transform}
 .worlds .world-content{padding:0;position:relative}
 .worlds .world-content>.eyebrow{font-size:14px;letter-spacing:.04em}
-.worlds .world-content h3{font-size:clamp(44px,5.2vw,82px);font-weight:800;line-height:.99;margin:25px 0 28px;letter-spacing:-.045em;color:#003766}
+.worlds .world-content h3{font-size:clamp(44px,5.2vw,82px);font-weight:800;line-height:.99;margin:25px 0 28px;letter-spacing:-.045em;color:var(--blue)}
 .worlds .world-content p{font-size:21px;line-height:1.5;max-width:480px;margin-bottom:35px}
 .worlds .world-content .button{background:transparent;border:0;border-bottom:1px solid #004a87;padding:12px 0;border-radius:0;gap:45px}
 .worlds .world-content .button:hover{background:none;color:#86c553;border-color:#86c553;transform:none}
