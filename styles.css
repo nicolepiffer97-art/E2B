@@ -109,8 +109,8 @@ em{font-style:normal;color:var(--green)}
 .block-three{left:67%;top:73px}
 .world-card:hover .server-block{transform:skewY(25deg) translateY(-8px)}
 .digital-line{width:100%;height:100px;position:absolute;border:4px solid #86c553;transform:rotate(-27deg) skewX(30deg);left:35%;top:155px}
-.method{background:#fff;color:var(--ink)}
-.method h2,.method h3{color:var(--green)}
+.method{background:var(--paper);color:var(--ink)}
+.method h2,.method h3{color:var(--blue)}
 .method .section-heading>p{color:#ebf5e3}
 .method-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:10%;margin-top:60px}
 .method-tabs{display:flex;flex-direction:column}
@@ -661,7 +661,7 @@ a.brand-row:focus-visible{outline-offset:5px}
 @media(prefers-reduced-motion:reduce){.energy-flow-pulse,.energy-flow-local,.energy-flow-response{display:none}}
 @media print{.energy-wave{display:none}}
 
-/* White method section: green headings, navy body text. */
+/* Light grey method section, blue headings and green phase accents. */
 .method{color:var(--ink)}
 .method .section-heading>p,.method-panel>p,.method-outputs,.method-output-label{color:var(--ink)}
 .method-tabs button{color:var(--green);border-color:#cdd7df;opacity:1}
