@@ -149,16 +149,15 @@ function emphasize(element,text,phrases){
     const strong=document.createElement('strong');strong.textContent=part;return strong;
   }));
 }
-function selectTechnology(key,{focus=false}={}){
+function selectTechnology(key){
   const data=technologies[key];if(!data)return;
-  $$('.system-tabs [role="tab"]').forEach(button=>{const selected=button.dataset.tech===key;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;if(selected&&focus)button.focus();});
-  $('#technology-panel').setAttribute('aria-labelledby',`tab-${key}`);
+  $('#technology-panel').setAttribute('aria-labelledby',`node-${key}`);
   $('#tech-category').textContent=data.category;$('#tech-icon use').setAttribute('href',`#energy-icon-${key}`);
   multiline($('#tech-title'),data.title);emphasize($('#tech-description'),data.description,data.keywords);emphasize($('#tech-detail'),data.detail,data.keywords);emphasize($('#tech-connection'),data.connection,data.keywords);
   $('#tech-cta').firstChild.textContent=data.cta+' ';$('#tech-cta').dataset.interest=data.interest;
   $('.system-explorer').dataset.active=key;
-  const selectedTab=$(`#tab-${key}`);
-  $('#map-selection').textContent=`Selezionato: ${selectedTab.textContent.trim()}`;
+  const selectedNode=$(`#node-${key}`);
+  $('#map-selection').textContent=`Selezionato: ${selectedNode.querySelector('.node-label').textContent.trim()}`;
   $$('[data-node]').forEach(node=>{const selected=node.dataset.node===key;node.classList.toggle('active',selected);node.setAttribute('aria-pressed',String(selected));});
   $$('[data-route]').forEach(route=>route.classList.toggle('active',route.dataset.route===key));
 }
@@ -181,7 +180,6 @@ function enableTabs(selector,attribute,select){
     });
   });
 }
-enableTabs('.system-tabs [role="tab"]','tech',selectTechnology);
 enableTabs('.method-tabs [role="tab"]','method',selectMethod);
 
 const mapLayoutQuery=matchMedia('(max-width:600px)');
