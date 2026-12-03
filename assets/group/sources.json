@@ -1,0 +1,23 @@
+{
+  "source_page": "https://www.e2k-group.com/",
+  "assets": [
+    {
+      "file": "engineering-2k.png",
+      "source": "https://www.e2k-group.com/wp-content/uploads/2025/03/e2kgroup_logo_engineering_2025_grey.png",
+      "width": 286,
+      "height": 114
+    },
+    {
+      "file": "e2k-datacenters.png",
+      "source": "https://www.e2k-group.com/wp-content/uploads/2026/10/e2k_datacenters_logo_grey_ok.png",
+      "width": 984,
+      "height": 463
+    },
+    {
+      "file": "fnr.png",
+      "source": "https://www.e2k-group.com/wp-content/uploads/2025/03/e2kgroup_logo_fnr_full_2025_grey.png",
+      "width": 220,
+      "height": 100
+    }
+  ]
+}

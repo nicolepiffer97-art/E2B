@@ -134,7 +134,7 @@ em{font-style:normal;color:var(--green)}
 .group-intro>p{font-size:18px;max-width:440px;color:#466073}
 .group-intro h2{margin-bottom:35px}
 .group-intro .quiet-link{font-size:15px;line-height:var(--leading-body);display:inline-block;margin-top:28px;text-decoration:underline;text-underline-offset:5px}
-.brand-row{border-top:1px solid var(--line);padding:22px 0}
+.brand-row{border-top:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:140px minmax(0,1fr);column-gap:32px;align-items:center}
 .brand-row h3{font-size:26px;letter-spacing:-.03em;margin-bottom:9px}
 .brand-row p{font-size:16px;color:#526a7d}
 .selected-brand{border-top:2px solid var(--green);padding:26px;background:#f3f8ee;margin:0 -22px;padding:26px 22px}
@@ -351,7 +351,7 @@ h3,h4,.method-tabs button{line-height:var(--leading-title)}
 .method-tabs button{padding-right:8px}
 
 /* The entire group row links to the corresponding company website. */
-a.brand-row{display:block;transition:background .2s}
+a.brand-row{display:grid;transition:background .2s}
 a.brand-row h3{transition:color .2s}
 a.brand-row:hover h3,a.brand-row:focus-visible h3{color:var(--green);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 a.brand-row:focus-visible{outline-offset:5px}
@@ -676,3 +676,11 @@ a.brand-row:focus-visible{outline-offset:5px}
 
 .contact :focus-visible{outline-color:var(--green)}
 .contact.energy-focus .section-label .section-bar{background:var(--green);box-shadow:none}
+
+/* Official group marks sit beside the company descriptions. */
+.brand-logo{display:flex;align-items:center;justify-content:flex-start;min-width:0}
+.brand-logo img{display:block;width:100%;height:auto;max-height:90px;object-fit:contain;object-position:left center}
+.brand-copy{min-width:0}
+@media(min-width:961px) and (max-width:1200px){.brand-row{grid-template-columns:105px minmax(0,1fr);column-gap:22px}}
+@media(max-width:600px){.brand-row{grid-template-columns:88px minmax(0,1fr);column-gap:20px;align-items:start}.brand-logo{padding-top:27px}.brand-row h3{font-size:24px}.brand-row p{font-size:16px}.brand-focus{font-size:12px}.brand-logo img{max-height:70px}}
+@media(max-width:360px){.brand-row{grid-template-columns:70px minmax(0,1fr);column-gap:16px}.brand-row h3{font-size:22px}}
