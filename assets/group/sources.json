@@ -1,23 +1,22 @@
 {
-  "source_page": "https://www.e2k-group.com/",
   "assets": [
     {
-      "file": "engineering-2k.png",
-      "source": "https://www.e2k-group.com/wp-content/uploads/2025/03/e2kgroup_logo_engineering_2025_grey.png",
-      "width": 286,
-      "height": 114
+      "file": "engineering-2k.svg",
+      "source": "Original SVG supplied by the user",
+      "original_filename": "Logo_Engineering2K_Blue.svg",
+      "sha256": "0d4af1b565b600c5e3ca374c3f42077b1f7da82ce74bdf4239ead9577fff2916"
     },
     {
-      "file": "e2k-datacenters.png",
-      "source": "https://www.e2k-group.com/wp-content/uploads/2026/10/e2k_datacenters_logo_grey_ok.png",
-      "width": 984,
-      "height": 463
+      "file": "e2k-datacenters.svg",
+      "source": "Original SVG supplied by the user",
+      "original_filename": "Logo_E2K_Datacenters_BlueOrange.svg",
+      "sha256": "b99b30d3667584ad01ca7a8117ca2bb45d722cf3ad0ad3b46d869e0254742e5a"
     },
     {
-      "file": "fnr.png",
-      "source": "https://www.e2k-group.com/wp-content/uploads/2025/03/e2kgroup_logo_fnr_full_2025_grey.png",
-      "width": 220,
-      "height": 100
+      "file": "fnr.svg",
+      "source": "Original SVG supplied by the user",
+      "original_filename": "F&R_Logo_Blue.svg",
+      "sha256": "7f0917457d0b8ba427efaf7230da690b623a414e143d173d7460ed4673622d0e"
     }
   ]
 }
