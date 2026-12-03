@@ -1,0 +1,2 @@
+# Keep supplied company vector assets byte-identical to their source files.
+assets/group/*.svg -text
