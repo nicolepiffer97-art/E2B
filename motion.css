@@ -13,10 +13,10 @@ main>section{--focus:0}
 body.motion-ready .reveal{transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
 body.motion-ready .reveal.pending{transform:translateY(28px)}
 .story-progress{display:flex;gap:6px;width:100%;margin-top:28px;height:2px}
-.story-progress span{flex:1;background:#ffffff30;position:relative;overflow:hidden}
-.story-progress span::after{content:"";position:absolute;inset:0;background:#e3f7d2;transform-origin:left;transform:scaleX(var(--stage-fill,0));transition:transform .12s linear}
+.story-progress span{flex:1;background:#cdd7df;position:relative;overflow:hidden}
+.story-progress span::after{content:"";position:absolute;inset:0;background:var(--green);transform-origin:left;transform:scaleX(var(--stage-fill,0));transition:transform .12s linear}
 .method-tabs button{transition:color .4s}
-.method-panel[data-stage] .method-diagram span{transition:background .45s,box-shadow .45s}
+.method-panel[data-stage] .method-diagram span{transition:opacity .45s,box-shadow .45s}
 .method-panel[data-stage] .method-diagram span:first-child{box-shadow:0 0 24px #dff6cd30}
 @media(min-width:1100px) and (min-height:720px) and (prefers-reduced-motion:no-preference){
  body:not(.motion-paused) .method.motion-story{padding:0;min-height:180svh}

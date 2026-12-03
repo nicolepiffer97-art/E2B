@@ -1,4 +1,4 @@
-:root{--blue:#004a87;--navy:#003766;--ink:#082c4a;--green:#86c553;--green-soft:#99ce7a;--green-light:#bfed9a;--paper:#f3f5f7;--line:#cdd7df;--pad:clamp(24px,5.55vw,96px);--header:94px;--leading-title:1.05;--leading-body:1.55;--leading-ui:1.35}
+:root{--blue:#004a87;--navy:#003766;--ink:#082c4a;--green:#86c553;--green-light:#bfed9a;--paper:#f3f5f7;--line:#cdd7df;--pad:clamp(24px,5.55vw,96px);--header:94px;--leading-title:1.05;--leading-body:1.55;--leading-ui:1.35}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 20px)}
 body{margin:0;color:var(--ink);background:#fff;font-family:Corbel,Calibri,"Segoe UI",sans-serif;font-size:18px;line-height:var(--leading-body)}
@@ -109,7 +109,8 @@ em{font-style:normal;color:var(--green)}
 .block-three{left:67%;top:73px}
 .world-card:hover .server-block{transform:skewY(25deg) translateY(-8px)}
 .digital-line{width:100%;height:100px;position:absolute;border:4px solid #86c553;transform:rotate(-27deg) skewX(30deg);left:35%;top:155px}
-.method{background:var(--green-soft);color:white}
+.method{background:#fff;color:var(--ink)}
+.method h2,.method h3{color:var(--green)}
 .method .section-heading>p{color:#ebf5e3}
 .method-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:10%;margin-top:60px}
 .method-tabs{display:flex;flex-direction:column}
@@ -121,10 +122,10 @@ em{font-style:normal;color:var(--green)}
 .method-tabs button[aria-selected="true"]>i{transform:rotate(45deg)}
 .method-panel{padding:10px 0;display:flex;flex-direction:column}
 .method-diagram{height:105px;display:flex;align-items:center;gap:32px;padding-inline:12px;margin-bottom:22px;overflow:hidden;flex-shrink:0}
-.method-diagram span{flex:0 0 55px;width:55px;height:55px;border:2px solid #e0f2d2;transform:rotate(45deg);transition:background .5s;margin:0}
-.method-diagram span:first-child{background:#fff}
-.method-panel[data-stage="build"] .method-diagram span:nth-child(-n+2){background:white}
-.method-panel[data-stage="operate"] .method-diagram span{background:white}
+.method-diagram span{flex:0 0 55px;width:55px;height:55px;border:0;background:var(--green);transform:rotate(45deg);transition:opacity .5s;margin:0;opacity:.3}
+.method-diagram span:first-child{opacity:1}
+.method-panel[data-stage="build"] .method-diagram span:nth-child(-n+2){opacity:1}
+.method-panel[data-stage="operate"] .method-diagram span{opacity:1}
 .method-panel h3{font-size:30px;line-height:var(--leading-title);margin-bottom:20px;letter-spacing:-.035em}
 .method-panel>p{font-size:18px;color:#f0f9ea;max-width:470px}
 .method-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
@@ -142,7 +143,7 @@ em{font-style:normal;color:var(--green)}
 .group-note{font-size:14px;line-height:var(--leading-body);color:#526a7d;margin-top:20px}
 .contact{background:var(--blue);color:white;display:grid;grid-template-columns:1.15fr 1fr;gap:10%}
 .contact h2{font-size:clamp(46px,5vw,82px);margin-bottom:28px}
-.contact h2 em{color:var(--green-light)}
+.contact h2 em{color:var(--green)}
 .contact-intro>p{max-width:460px;font-size:19px;color:#d9e5ee}
 .contact-signature{display:flex;gap:25px;align-items:center;font-size:68px;letter-spacing:-.06em;margin-top:55px;line-height:1;font-weight:700}
 .contact-signature span{border-left:1px solid #ffffff66;padding-left:25px;font-size:14px;letter-spacing:0;line-height:var(--leading-body);font-weight:400}
@@ -159,8 +160,8 @@ em{font-style:normal;color:var(--green)}
 .phase-options label{position:relative;display:flex;cursor:pointer}
 .phase-options input{position:absolute;opacity:0;width:100%;height:100%;margin:0}
 .phase-options span{border:1px solid #89a8c1;font-size:14px;padding:10px 13px;border-radius:2px;transition:background .2s,color .2s}
-.phase-options input:checked+span{background:var(--green-light);color:#17345d;border-color:var(--green-light)}
-.phase-options input:focus-visible+span{outline:3px solid #c0eb9d;outline-offset:4px}
+.phase-options input:checked+span{background:var(--green);color:var(--ink);border-color:var(--green)}
+.phase-options input:focus-visible+span{outline:3px solid var(--green);outline-offset:4px}
 .brief-form .button{margin-top:24px;width:100%}
 .form-note{font-size:13px;color:#c7d8e7;line-height:var(--leading-body);margin-top:15px!important}
 .brief-result{padding:22px;background:#003660;border:1px solid #89a8c1;margin-top:24px}
@@ -360,7 +361,7 @@ a.brand-row:focus-visible{outline-offset:5px}
 .hero-description{font-size:clamp(18px,1.55vw,24px);max-width:650px}
 .section-bar{display:block;flex:0 0 30px;width:30px;height:2px;background:var(--green)}
 .method .section-bar{background:#fff}
-.contact .section-bar{background:var(--green-light)}
+.contact .section-bar{background:var(--green)}
 
 /* A complete, readable exploration frame, without clipped or scrolling panels. */
 .system{padding-block:32px}
@@ -487,11 +488,11 @@ a.brand-row:focus-visible{outline-offset:5px}
 
 /* Method outputs are an editorial list, not button-like chips. */
 .method-diagram{height:70px;gap:24px;padding-inline:9px;margin-bottom:18px}
-.method-diagram span{flex-basis:32px;width:32px;height:32px;border-width:1.5px}
+.method-diagram span{flex-basis:32px;width:32px;height:32px}
 .method-panel .method-output-label{font-size:14px;text-transform:uppercase;letter-spacing:.05em;margin:24px 0 10px;color:#fff}
-.method-outputs{list-style:none;padding:0;margin:0;max-width:520px}
-.method-outputs li{position:relative;padding:8px 0 8px 20px;font-size:16px;line-height:1.5;color:white}
-.method-outputs li:before{content:"";position:absolute;width:5px;height:5px;background:#dff3d0;left:0;top:18px}
+.method-outputs{list-style:disc;padding:0 0 0 20px;margin:0;max-width:520px}
+.method-outputs li{position:relative;padding:8px 0;font-size:16px;line-height:1.5;color:var(--ink)}
+.method-outputs li::marker{color:var(--green)}
 
 /* E2B and the group: energy lifecycle versus each company's primary focus. */
 .group-intro h2{font-size:clamp(40px,4.2vw,66px)}
@@ -609,7 +610,8 @@ a.brand-row:focus-visible{outline-offset:5px}
 
 /* Align method explanations with the first rule of the phase list. */
 @media(min-width:961px){
- .method-panel{position:relative;padding-top:0}
+ .method-panel{position:relative;align-self:start;padding:0}
+ .method-panel h3{margin-top:-.15em}
  .method-panel .method-diagram{position:absolute;left:0;bottom:calc(100% + 18px);width:100%;margin:0}
 }
 
@@ -659,15 +661,18 @@ a.brand-row:focus-visible{outline-offset:5px}
 @media(prefers-reduced-motion:reduce){.energy-flow-pulse,.energy-flow-local,.energy-flow-response{display:none}}
 @media print{.energy-wave{display:none}}
 
-/* Preserve legibility on the green method background using the existing navy. */
+/* White method section: green headings, navy body text. */
 .method{color:var(--ink)}
 .method .section-heading>p,.method-panel>p,.method-outputs,.method-output-label{color:var(--ink)}
-.method-tabs button{color:var(--ink);border-color:#082c4a55;opacity:.72}
-.method-tabs button:last-child{border-color:#082c4a55}
-.method-tabs button[aria-selected="true"]{color:var(--ink);opacity:1;font-weight:800}
+.method-tabs button{color:var(--green);border-color:#cdd7df;opacity:1}
+.method-tabs button:last-child{border-color:#cdd7df}
+.method-tabs button[aria-selected="true"]{color:var(--green);opacity:1;font-weight:800}
 .method-tabs button[aria-selected="true"]>span{font-weight:400}
-.method-diagram span{border-color:var(--ink)}
-.method .section-label .section-bar{background:var(--ink)}
+
+.method .section-label .section-bar{background:var(--green)}
 .nav-cta:hover,.nav-cta:focus-visible,.button-outline-white:hover,.button-outline-white:focus-visible,.button-outline-blue:hover,.button-outline-blue:focus-visible,.brief-form>.button-white:hover,.brief-form>.button-white:focus-visible{color:var(--ink)}
 
 .method .method-panel>.method-output-label,.method .method-outputs,.method .method-outputs li{color:var(--ink)}
+
+.contact :focus-visible{outline-color:var(--green)}
+.contact.energy-focus .section-label .section-bar{background:var(--green);box-shadow:none}
