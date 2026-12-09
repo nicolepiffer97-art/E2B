@@ -3,10 +3,10 @@ const technologies = {
   "solar": {
     "name": "Fotovoltaico",
     "category": "Produzione rinnovabile",
-    "title": "Dalla luce,\nenergia per il sito.",
-    "description": "Progettiamo impianti su tetto e a terra per produrre energia vicino a dove serve.",
-    "detail": "Dimensioniamo l’impianto a partire dai consumi, dallo spazio disponibile e dalle possibilità di accumulo.",
-    "connection": "Usare più energia autoprodotta può ridurre i prelievi dalla rete.",
+    "title": "Dalla luce,\nenergia a costo certo.",
+    "description": "Su tetto o a terra, dalle centinaia di kW alle grandi centrali. Progettiamo per massimizzare la produzione e contenere il costo dell’energia lungo la vita dell’impianto.",
+    "detail": "La selezione dei componenti e gli obiettivi di rendimento si definiscono in progetto e a contratto.",
+    "connection": "Autoconsumo per ridurre la bolletta o vendita dell’energia con un PPA di lungo periodo.",
     "cta": "Parliamo di fotovoltaico",
     "interest": "Fotovoltaico",
     "keywords": []
@@ -14,10 +14,10 @@ const technologies = {
   "wind": {
     "name": "Eolico",
     "category": "Produzione rinnovabile",
-    "title": "Il vento diventa\nenergia utile.",
-    "description": "Integriamo produzione eolica, rete e accumulo. Seguiamo il progetto dalle caratteristiche del sito alla connessione.",
+    "title": "Il vento diventa\nrendita.",
+    "description": "Integriamo impianti eolici con rete e accumulo, con un solo interlocutore dal sito alla connessione.",
     "detail": "Il vento può produrre anche nelle ore in cui il fotovoltaico non è attivo.",
-    "connection": "Una fonte complementare al solare, per coprire più ore di consumo con energia rinnovabile.",
+    "connection": "Una fonte complementare al solare: più energia rinnovabile e più ore coperte.",
     "cta": "Parliamo di eolico",
     "interest": "Eolico",
     "keywords": []
@@ -25,10 +25,10 @@ const technologies = {
   "bess": {
     "name": "BESS",
     "category": "Accumulo energetico",
-    "title": "L’energia, quando\nserve di più.",
-    "description": "I sistemi a batteria (BESS) accumulano energia per renderla disponibile quando i consumi salgono o quando la produzione rinnovabile scende.",
-    "detail": "Dimensioniamo potenza e capacità in base al profilo del sito e alle esigenze di esercizio.",
-    "connection": "Più autoconsumo e più flessibilità nella gestione dei picchi.",
+    "title": "L’energia, quando\nvale di più.",
+    "description": "I sistemi a batteria (BESS) accumulano energia per usarla o venderla quando vale di più, gestire i picchi e valutare l’accesso ai servizi di rete.",
+    "detail": "Dimensioniamo potenza e capacità sui consumi e sul modello di esercizio.",
+    "connection": "Più autoconsumo, meno esposizione ai picchi di prezzo e possibili nuovi ricavi dai servizi di rete.",
     "cta": "Parliamo di accumulo",
     "interest": "BESS / Accumulo",
     "keywords": []
@@ -37,9 +37,9 @@ const technologies = {
     "name": "Biometano",
     "category": "Trasformazione energetica",
     "title": "Dagli scarti,\nnuovo valore.",
-    "description": "I residui agricoli e organici possono diventare gas rinnovabile. Seguiamo processo, impianto e collegamenti come parti di un unico progetto.",
-    "detail": "La disponibilità delle materie prime e gli utilizzi del gas guidano il dimensionamento.",
-    "connection": "Da residuo da gestire a risorsa energetica.",
+    "description": "Trasformiamo residui agricoli e organici in gas rinnovabile. Una regia unica segue processo, impianto e gestione.",
+    "detail": "La disponibilità dei residui e gli impieghi del gas guidano il dimensionamento.",
+    "connection": "Uno scarto può generare energia e ricavi, secondo i volumi disponibili e il mercato di vendita.",
     "cta": "Parliamo di biometano",
     "interest": "Biometano",
     "keywords": []
@@ -47,10 +47,10 @@ const technologies = {
   "hydrogen": {
     "name": "Idrogeno",
     "category": "Prospettive energetiche",
-    "title": "Idrogeno verde: una\nprospettiva da esplorare.",
-    "description": "Esploriamo il ruolo dell’idrogeno verde nei sistemi energetici e negli usi industriali.",
-    "detail": "Valutiamo dove si può integrare con produzione rinnovabile, impianti e consumi.",
-    "connection": "Capire dove l’idrogeno può avere senso, prima di scegliere una soluzione.",
+    "title": "Idrogeno verde: la\nprossima frontiera.",
+    "description": "Con partner selezionati esploriamo il ruolo dell’idrogeno verde nei sistemi energetici e negli usi industriali.",
+    "detail": "Valutiamo dove si può integrare con rinnovabili, impianti e consumi, per farci trovare pronti quando la tecnologia sarà matura.",
+    "connection": "Capire dove l’idrogeno può avere senso prima di scegliere una soluzione.",
     "cta": "Parliamo di idrogeno",
     "interest": "Idrogeno — approfondimento",
     "keywords": []
@@ -58,10 +58,10 @@ const technologies = {
   "digital": {
     "name": "Data center",
     "category": "Integrazione energetica del digitale",
-    "title": "Energia rinnovabile\nper i data center.",
-    "description": "Progettiamo rinnovabili, accumulo e connessioni a partire dai requisiti di continuità dell’infrastruttura digitale.",
-    "detail": "Il sistema energetico si dimensiona sui consumi e sulle condizioni di esercizio del sito.",
-    "connection": "Integrare più rinnovabili senza perdere di vista la continuità di servizio.",
+    "title": "Il digitale corre\nsull’energia.",
+    "description": "Progettiamo rinnovabili, accumulo e connessioni sui requisiti di continuità del data center. Valutiamo PPA dedicati e, dove pertinente, l’opzione della tokenizzazione.",
+    "detail": "L’obiettivo è rendere verificabile l’origine dell’energia e valutare nuovi modi per partecipare all’investimento.",
+    "connection": "Più energia rinnovabile a costi prevedibili, con la continuità del sito al centro del progetto.",
     "cta": "Parliamo di integrazione",
     "interest": "Integrazione energetica data center",
     "keywords": []
@@ -70,9 +70,9 @@ const technologies = {
     "name": "E2B",
     "category": "Regia di progetto",
     "title": "E2B, il regista.",
-    "description": "Un solo interlocutore per progettare, costruire e gestire un sistema energetico.",
-    "detail": "Colleghiamo le tecnologie ai bisogni del sito, dalla prima valutazione alla gestione.",
-    "connection": "Scelte coordinate su costi, prestazioni e continuità lungo tutto il progetto.",
+    "description": "Un solo interlocutore per progettare, costruire, gestire e portare l’energia sul mercato.",
+    "detail": "Colleghiamo tecnologie e fabbisogni per scegliere come produrre, usare o vendere l’energia.",
+    "connection": "Scelte coordinate su costi, rendimento e continuità, dalla progettazione alla gestione.",
     "cta": "Parliamo del tuo progetto",
     "interest": "Sistema multi-tecnologia",
     "keywords": []
@@ -81,31 +81,31 @@ const technologies = {
 const phases={
   "design": {
     "title": "Progettiamo per il rendimento.",
-    "copy": "Partiamo da consumi, obiettivi e vincoli del sito. Confrontiamo le configurazioni e valutiamo costi e produzione attesa prima di andare in cantiere.",
+    "copy": "Ogni scelta tecnica parte da una domanda: quanto valore può generare? Confrontiamo le configurazioni, stimiamo produzione e costi e ottimizziamo il costo dell’energia prima del cantiere.",
     "outputs": [
-      "Confronto fra le soluzioni e stima della produzione.",
+      "Confronto fra soluzioni e stima della produzione.",
       "Dimensionamento di generazione, accumulo e connessioni.",
       "Requisiti per costruzione e gestione."
     ],
     "form": "Progettazione"
   },
   "build": {
-    "title": "Costruiamo e mettiamo in servizio.",
-    "copy": "Coordiniamo forniture, cantiere e collegamenti. Seguiamo installazione, collaudo e messa in servizio per accompagnare il passaggio all’esercizio.",
+    "title": "Costruiamo con ingegneria interna e filiera diretta.",
+    "copy": "L’esperienza del team e le risorse interne ci aiutano a coordinare i cantieri, contenere i costi e decidere in fretta. La filiera diretta dal gruppo in Cina accorcia la catena delle forniture. Seguiamo installazione, collaudo e messa in servizio.",
     "outputs": [
-      "Coordinamento di forniture e cantiere.",
-      "Installazione e collaudo dei sistemi.",
-      "Messa in servizio e passaggio alla gestione."
+      "Cina → cantiere: forniture dirette, dogana e adempimenti CBAM.",
+      "Selezione dei componenti e valutazione dei requisiti Tier 1.",
+      "Collaudo, messa in servizio e passaggio alla gestione."
     ],
     "form": "Costruzione"
   },
   "operate": {
-    "title": "Gestiamo per mantenere le prestazioni.",
-    "copy": "Monitoriamo produzione, accumulo e consumi per individuare scostamenti, programmare la manutenzione e migliorare l’esercizio con i dati reali dell’impianto.",
+    "title": "Gestiamo per far rendere l’impianto.",
+    "copy": "Monitoriamo produzione, accumulo e consumi, programmiamo la manutenzione e ottimizziamo l’impianto sui dati reali. Il Performance Ratio (PR) traduce gli obiettivi di rendimento in un parametro da definire a contratto.",
     "outputs": [
       "Monitoraggio delle prestazioni.",
-      "Pianificazione di manutenzione e interventi.",
-      "Ottimizzazione basata sui dati di esercizio."
+      "Manutenzione e ottimizzazione sui dati di esercizio.",
+      "Soglia di PR garantito da confermare a contratto."
     ],
     "form": "Conduzione"
   }
@@ -128,7 +128,7 @@ function selectTechnology(key){
   $('#technology-panel').setAttribute('aria-labelledby',`node-${key}`);
   $('#tech-category').textContent=data.category;$('#tech-category').classList.toggle('copy-review',key==='hub'||key==='hydrogen');$('#tech-icon').style.visibility=key==='hub'?'hidden':'';$('#tech-icon use').setAttribute('href',`#energy-icon-${key}`);
   multiline($('#tech-title'),data.title);emphasize($('#tech-description'),data.description,data.keywords);emphasize($('#tech-detail'),data.detail,data.keywords);emphasize($('#tech-connection'),data.connection,data.keywords);
-  $('#tech-cta').firstChild.textContent=data.cta+' ';$('#tech-cta').dataset.interest=data.interest;$('#tech-cta').classList.toggle('copy-review',key==='hub');
+  $('#tech-cta').querySelector('.tech-cta-text').textContent=data.cta;$('#tech-cta').dataset.interest=data.interest;$('#tech-cta').querySelector('.tech-cta-text').classList.toggle('copy-review',key==='hub');
   $('.system-explorer').dataset.active=key;
   $('#map-selection').textContent=`Selezionato: ${data.name}`;
   $('#node-hub').setAttribute('aria-pressed',String(key==='hub'));
@@ -260,3 +260,26 @@ if('ResizeObserver' in window){
 }
 document.fonts?.ready.then(scheduleCurrentNav);
 scheduleCurrentNav();
+
+// Count up once when a stats strip comes into view. Render final values
+// without JS or when the visitor prefers reduced motion.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const format = new Intl.NumberFormat('it-IT');
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    observer.unobserve(entry.target);
+    const counters = Array.from(entry.target.querySelectorAll('[data-count]'));
+    const duration = 1150;
+    let start;
+    const frame = timestamp => {
+      start ??= timestamp;
+      const progress = Math.min(1, (timestamp - start) / duration);
+      const ease = 1 - (1 - progress) ** 2.4;
+      counters.forEach(el => { el.textContent = format.format(Math.round(Number(el.dataset.count) * ease)); });
+      if (progress < 1) requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }), { threshold: .22 });
+  document.querySelectorAll('.review-stat-grid').forEach(group => observer.observe(group));
+})();
