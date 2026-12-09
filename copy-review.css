@@ -33,34 +33,36 @@
 .review-stat dd small{font-size:.46em;letter-spacing:0}
 .review-group-stats{margin-top:32px}
 .review-model-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-/* Full-bleed within the site grid; two comparable floating intervals. */
-.review-lcoe{--chart-label:clamp(10rem,18vw,16rem);--chart-gap:clamp(1rem,3vw,3rem);--chart-edge:.8rem;--chart-line:#004a8724;color:var(--blue)}
-.review-lcoe figcaption{display:grid;gap:12px;margin-bottom:clamp(18px,2.4vw,36px)}
-.review-lcoe figcaption h3{font-size:clamp(28px,3.8vw,58px);letter-spacing:-.04em;margin:0}
-.review-lcoe figcaption p{max-width:80ch;margin:0}
-.review-lcoe figcaption .review-chart-metric{font-size:.875rem;line-height:1.4;margin-top:8px;font-weight:700}
-.review-range-list{margin:0;display:grid;gap:clamp(12px,1.3vw,19px)}
-.review-range-row,.review-range-axis{display:grid;grid-template-columns:var(--chart-label) minmax(0,1fr);column-gap:var(--chart-gap);align-items:center}
-.review-range-row dt{font-weight:700;font-size:clamp(.95rem,1.45vw,1.22rem);line-height:1.2}
+/* An estimate chart on a labelled 40–140 €/MWh scale: no bar from zero. */
+.review-lcoe{--chart-label:clamp(7.5rem,10vw,11rem);--chart-gap:.9rem;--chart-edge:.8rem;--chart-line:#004a8724;color:var(--blue)}
+.review-lcoe figcaption{display:grid;align-content:start;margin-bottom:clamp(12px,1.4vw,19px)}
+.review-lcoe figcaption h3{letter-spacing:-.04em;margin:0}
+.review-lcoe figcaption .review-chart-metric{line-height:1.4;font-weight:700}
+.review-chart-body{min-width:0}
+.review-range-list{margin:0;display:grid;gap:14px}
+.review-range-row,.review-range-axis{display:grid;grid-template-columns:var(--chart-label) minmax(0,1fr);column-gap:var(--chart-gap);align-items:end}
+.review-range-row dt{font-weight:700;line-height:1.2;transform:translateY(-2px)}
 .review-range-row dd{margin:0;min-width:0}
 .review-range-plot{padding-inline:var(--chart-edge);min-width:0}
-.review-range-track{height:clamp(38px,4.35vw,64px);position:relative;background:linear-gradient(90deg,transparent,#004a870c 48%,#004a870e);border-radius:100px}
-.review-range-track::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--chart-line),var(--chart-line)) left/1px 100% no-repeat,linear-gradient(var(--chart-line),var(--chart-line)) center/1px 100% no-repeat,linear-gradient(var(--chart-line),var(--chart-line)) right/1px 100% no-repeat;opacity:.65}
-.review-range-band{position:absolute;inset-inline-start:var(--start);inline-size:var(--width);inset-block:0;border-radius:999px;background:var(--range-fill);display:flex;align-items:center;justify-content:space-between;padding-inline:clamp(.5rem,1.45vw,1.35rem);color:var(--range-label)}
-.review-range-row--solar{--range-fill:linear-gradient(95deg,#9bd66c,#86c553);--range-label:#003660}
-.review-range-row--gas{--range-fill:linear-gradient(95deg,#327db7,#004a87);--range-label:#fff}
-.review-range-end{font-size:clamp(.85rem,1.45vw,1.22rem);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
-.review-range-axis{margin:.65rem 0 0;align-items:start;font-size:.81rem;color:#406582;font-variant-numeric:tabular-nums}
-.review-range-axis>div{grid-column:2;display:flex;justify-content:space-between;padding-inline:var(--chart-edge)}
-.review-range-axis span:first-child{transform:translateX(-50%)}
-.review-range-axis span:last-child{transform:translateX(50%)}
-.review-lcoe-notes{margin-top:clamp(12px,1.55vw,24px);font-size:.875rem;line-height:1.48}
+.vision-layout .review-range-track{height:54px;position:relative;border-bottom:1px solid var(--chart-line)}
+.review-range-track::before{content:"";position:absolute;inset:calc(100% - 11px) 0 0;pointer-events:none;background:linear-gradient(to right,var(--chart-line) 1px,transparent 1px) left center/25% 100% repeat-x,linear-gradient(var(--chart-line),var(--chart-line)) right/1px 100% no-repeat}
+.review-chart-value{position:absolute;top:0;left:var(--label-at);transform:translateX(-50%);white-space:nowrap;font-size:1.03rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.review-range-row--gas .review-chart-value{transform:translateX(-70%);text-align:center}
+.review-chart-value small{display:block;font-weight:600;font-size:.73rem;margin-top:3px}
+.review-chart-point{position:absolute;left:var(--at);bottom:5px;width:13px;height:13px;border:2px solid #fff;border-radius:50%;background:#004a87;box-shadow:0 0 0 1px #004a87;transform:translateX(-50%)}
+.review-range-row--solar .review-chart-point{background:#86c553;box-shadow:0 0 0 1px #548035}
+.review-chart-interval{position:absolute;left:var(--start);width:var(--width);bottom:6px;height:11px;border:1px solid #004a87;border-radius:999px;background:#a4c7e4}
+.review-gas-range{text-align:right;font-size:.77rem;line-height:1.25;margin-top:6px;font-weight:700}
+.review-range-axis{margin:.65rem 0 0;font-size:.81rem;color:#406582;font-variant-numeric:tabular-nums}
+.review-range-axis>div{grid-column:2;display:grid;grid-template-columns:repeat(4,1fr) 0;margin-inline:var(--chart-edge)}
+.review-range-axis span{width:max-content;transform:translateX(-50%)}
+.review-lcoe-notes{margin-top:12px;line-height:1.48}
 .review-lcoe-notes p{margin:0;max-width:90ch}
 .review-group-stats>a,.footer a.copy-review{text-decoration:underline;text-underline-offset:.18em}
 @media(max-width:680px){
   .review-lcoe{--chart-edge:.65rem}
   .review-range-row,.review-range-axis{grid-template-columns:minmax(0,1fr)}
-  .review-range-row dt{padding:0 0 .45rem}
+  .review-range-row dt{padding:0 0 .4rem;transform:none}
   .review-range-axis>div{grid-column:1}
 }
 .copy-review-page .footer{--review-red:#ff9da8}
@@ -166,9 +168,6 @@
 .vision-layout .review-lcoe figcaption h3{font-size:clamp(21px,2vw,31px);line-height:1.12}
 .vision-layout .review-lcoe figcaption .review-chart-metric{margin:0;font-size:.81rem}
 .vision-layout .review-range-row dt{font-size:clamp(.83rem,1.08vw,1.05rem)}
-.vision-layout .review-range-track{height:clamp(31px,3vw,46px)}
-.vision-layout .review-range-band{padding-inline:clamp(.4rem,.8vw,.9rem)}
-.vision-layout .review-range-end{font-size:clamp(.82rem,1.05vw,1rem)}
 .vision-layout .review-lcoe-notes{font-size:.82rem;margin-top:12px}
 .vision-frame>.integration-flow[data-horizontal]{margin-top:calc(var(--wave-clearance) - var(--vision-gap));padding-top:var(--wave-clearance)}
 .vision-frame>.integration-flow[data-horizontal] .energy-wave{top:-36px;left:0;width:100%;height:84px}
@@ -198,18 +197,9 @@
 .copy-review-page #territori .world-content .button:is(:hover,:focus-visible){color:var(--blue);background:var(--green);border-color:var(--green)}
 @media(max-width:740px){.copy-review-page #territori .world-grid{grid-template-columns:minmax(0,1fr);gap:clamp(32px,7vw,50px)}}
 
-/* Italian cost estimates, drawn on one baseline. The lighter end is the gas range. */
-.vision-layout .review-range-band{inset-inline-start:0;justify-content:flex-end}
-.vision-layout .review-range-band.review-range-uncertain{--range-fill:linear-gradient(90deg,#327db7 0%,#004a87 92.3077%,#609bc8 92.3077%,#609bc8 100%)}
-.review-range-uncertain .review-range-end{margin-inline-end:8%}
-
-/* Make the watermark a distinct lane: no type ever crosses the icon. */
+/* Keep the previous full-size blue watermark; constrain only the copy. */
 .copy-review-page .technology-panel{--tech-copy:72%}
-.copy-review-page .tech-watermark{width:26%;height:auto;aspect-ratio:1;right:2%;opacity:.25}
-@media(max-width:480px){
-  .copy-review-page .technology-panel{--tech-copy:78%}
-  .copy-review-page .tech-watermark{width:21%;right:2%}
-}
+@media(max-width:480px){.copy-review-page .technology-panel{--tech-copy:78%}}
 
 /* The project titles are subordinate to the shared section heading. */
 .copy-review-page #territori .world-content h3{font-size:clamp(23px,2.4vw,36px);line-height:1.13;font-weight:650;letter-spacing:-.025em}
@@ -233,3 +223,27 @@
 .copy-review-page .footer-wordmark span{display:inline;white-space:nowrap;max-width:none}
 @media(max-width:480px){.copy-review-page .footer-wordmark{gap:11px}}
 @media(min-width:741px){.copy-review-page #territori .world-grid{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}}
+
+
+@media(min-width:901px){
+  .vision-frame .vision-layout{grid-template-rows:auto auto 1fr;column-gap:var(--vision-col);row-gap:clamp(14px,1.5vw,23px);align-items:start}
+  .vision-layout>.vision-editorial{display:grid;grid-row:1 / 4;grid-template-rows:subgrid;align-self:stretch}
+  .vision-layout>.vision-editorial>.vision-heading{display:contents}
+  .vision-layout>.vision-editorial>.vision-heading>*{grid-column:1}
+  .vision-frame .vision-editorial .vision-copy{margin:0;grid-column:1;align-content:start}
+  .vision-layout>.review-lcoe{display:grid;grid-column:2;grid-row:2 / 4;grid-template-rows:subgrid;align-self:stretch}
+  .vision-layout>.review-lcoe figcaption{margin-bottom:0}
+}
+.copy-review-page .review-models{background:#507c39}
+.copy-review-page .review-models #modelli-title,
+.copy-review-page .review-models .section-label .copy-review{color:#fff!important}
+.copy-review-page .review-models .section-bar{background:#fff}
+.copy-review-page .review-models>.button{border-color:#fff;color:#fff}
+.copy-review-page .review-models>.button .copy-review{color:#fff!important}
+.copy-review-page .review-model-grid{grid-auto-rows:1fr}
+.copy-review-page .model-watermark{right:10px;bottom:10px}
+.copy-review-page #metodo .method-sticky,
+.copy-review-page #metodo .method-panel{min-height:0}
+/* The existing crop, scale and gradient stay intact on the right, clear of the text lane. */
+.copy-review-page .technology-panel>.tech-watermark-layer{position:absolute;inset:0;max-width:none;z-index:0;pointer-events:none;mask-image:linear-gradient(to right,transparent var(--icon-clear,71.5%),#000 calc(var(--icon-clear,71.5%) + 4%))}
+@media(max-width:480px){.copy-review-page .technology-panel{--icon-clear:76%}}
