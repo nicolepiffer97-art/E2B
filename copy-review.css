@@ -79,3 +79,33 @@
   .review-model-grid{grid-template-columns:1fr}
   .copy-review-page .hero h1{font-size:clamp(30px,8vw,48px)}
 }
+
+/* Vision: one content frame and a consistent reading order. */
+.vision-frame{--vision-col:clamp(20px,3vw,44px);--vision-gap:clamp(24px,4.2vw,58px);width:100%;margin-inline:auto;max-width:1280px;display:grid;grid-template-columns:minmax(0,1fr);row-gap:var(--vision-gap)}
+.vision-frame>.section-label{margin:0 0 calc(var(--vision-gap) * -.5)}
+.vision-frame .vision-layout{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--vision-col);row-gap:var(--vision-gap);align-items:start}
+.vision-frame .vision-heading{grid-column:1 / span 6;display:grid;gap:clamp(12px,1.8vw,22px);min-width:0}
+.vision-frame .vision-heading h2{margin:0;font-size:clamp(43px,5.25vw,80px);line-height:1.04}
+.vision-subtitle{margin:0;max-width:27ch;font-size:clamp(20px,2.1vw,30px);font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.vision-frame .vision-copy{grid-column:7 / -1;max-width:none;min-width:0;display:grid;gap:clamp(12px,1.35vw,18px)}
+.vision-frame .vision-copy>p{margin:0;max-width:65ch}
+.vision-frame .vision-copy .lead{font-size:clamp(19px,1.5vw,23px);line-height:1.44}
+.vision-frame .vision-copy>p:not(.lead){font-size:clamp(16px,1.2vw,18px)}
+.vision-frame>.review-lcoe{width:100%;max-width:none;margin:0}
+.vision-frame>.integration-flow{margin:0;column-gap:var(--vision-col);padding-top:0;align-items:start}
+.vision-frame .integration-step{min-width:0;padding:40px 0 0}
+.vision-frame .integration-step h3{margin:0 0 12px}
+.vision-frame .integration-step p{max-width:38ch;margin:0}
+.vision-frame .integration-flow .energy-wave{top:-29px}
+.vision-frame>.review-section-cta{margin:0}
+@media(max-width:899px){
+  .vision-frame .vision-layout{grid-template-columns:minmax(0,1fr);row-gap:20px}
+  .vision-frame .vision-heading,.vision-frame .vision-copy{grid-column:1}
+}
+@media(max-width:700px){
+  .vision-frame>.integration-flow{grid-template-columns:minmax(0,1fr);padding:0;row-gap:23px}
+  .vision-frame .integration-step{padding:0}
+  .vision-frame .integration-step h3{font-size:27px;margin-bottom:8px}
+  .vision-frame .integration-step p{font-size:16px;max-width:60ch}
+  .vision-frame .integration-flow .energy-wave{top:0;left:-23px;width:25px}
+}
