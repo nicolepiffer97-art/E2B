@@ -3,136 +3,109 @@ const technologies = {
   "solar": {
     "name": "Fotovoltaico",
     "category": "Produzione rinnovabile",
-    "title": "Dalla luce,\nnuova energia.",
-    "description": "Progettiamo, costruiamo e conduciamo infrastrutture fotovoltaiche, mettendo in relazione produzione elettrica, connessioni e fabbisogni del sito. Il fotovoltaico diventa parte di un sistema che può integrare accumulo e diverse utenze energetiche.",
-    "detail": "La progettazione considera le caratteristiche dell’area, l’integrazione impiantistica e le esigenze di esercizio. Configurazione, dimensionamento e modalità di collegamento si definiscono sul singolo progetto.",
-    "connection": "Produzione fotovoltaica, accumulo e utilizzi finali: tre elementi da progettare insieme.",
+    "title": "Dalla luce,\nenergia per il sito.",
+    "description": "Progettiamo impianti su tetto e a terra per produrre energia vicino a dove serve.",
+    "detail": "Dimensioniamo l’impianto a partire dai consumi, dallo spazio disponibile e dalle possibilità di accumulo.",
+    "connection": "Usare più energia autoprodotta può ridurre i prelievi dalla rete.",
     "cta": "Parliamo di fotovoltaico",
     "interest": "Fotovoltaico",
-    "keywords": [
-      "progettiamo, costruiamo e conduciamo",
-      "produzione elettrica",
-      "accumulo",
-      "integrazione impiantistica",
-      "dimensionamento"
-    ]
+    "keywords": []
   },
   "wind": {
     "name": "Eolico",
     "category": "Produzione rinnovabile",
-    "title": "Il vento diventa\ninfrastruttura.",
-    "description": "L’eolico entra nell’ecosistema E2B come infrastruttura di produzione da connettere al contesto energetico del progetto. Progettazione, costruzione e conduzione tengono insieme impianto, collegamenti elettrici e relazione con gli altri elementi del sistema.",
-    "detail": "Le scelte tecniche partono dalle caratteristiche del sito e dalle esigenze di utilizzo dell’energia. L’integrazione con rete e accumulo si valuta in funzione della configurazione prevista.",
-    "connection": "Produzione eolica, connessioni elettriche e accumulo, secondo le esigenze del progetto.",
+    "title": "Il vento diventa\nenergia utile.",
+    "description": "Integriamo produzione eolica, rete e accumulo. Seguiamo il progetto dalle caratteristiche del sito alla connessione.",
+    "detail": "Il vento può produrre anche nelle ore in cui il fotovoltaico non è attivo.",
+    "connection": "Una fonte complementare al solare, per coprire più ore di consumo con energia rinnovabile.",
     "cta": "Parliamo di eolico",
     "interest": "Eolico",
-    "keywords": [
-      "produzione",
-      "progettazione, costruzione e conduzione",
-      "collegamenti elettrici",
-      "rete e accumulo",
-      "caratteristiche del sito"
-    ]
+    "keywords": []
   },
   "bess": {
     "name": "BESS",
     "category": "Accumulo energetico",
-    "title": "L’energia trova\nil suo tempo.",
-    "description": "I sistemi BESS accumulano energia elettrica per renderla disponibile in momenti diversi dalla produzione. E2B li considera una componente dell’infrastruttura energetica, da integrare con fonti rinnovabili, rete e fabbisogni delle utenze.",
-    "detail": "Capacità, potenza e logiche di funzionamento dipendono dagli obiettivi del sito. Il progetto mette in relazione collegamenti, controllo e condizioni di esercizio, fino alla conduzione del sistema.",
-    "connection": "Rinnovabili, accumulo e consumi: una gestione coordinata dei diversi fabbisogni.",
+    "title": "L’energia, quando\nserve di più.",
+    "description": "I sistemi a batteria (BESS) accumulano energia per renderla disponibile quando i consumi salgono o quando la produzione rinnovabile scende.",
+    "detail": "Dimensioniamo potenza e capacità in base al profilo del sito e alle esigenze di esercizio.",
+    "connection": "Più autoconsumo e più flessibilità nella gestione dei picchi.",
     "cta": "Parliamo di accumulo",
     "interest": "BESS / Accumulo",
-    "keywords": [
-      "accumulano energia elettrica",
-      "fonti rinnovabili",
-      "capacità, potenza",
-      "logiche di funzionamento",
-      "conduzione"
-    ]
+    "keywords": []
   },
   "bio": {
     "name": "Biometano",
     "category": "Trasformazione energetica",
-    "title": "Nuovi cicli,\nnuovo valore.",
-    "description": "Il biometano amplia il campo delle infrastrutture per la transizione energetica. E2B affronta il progetto con una visione unitaria di processo, integrazione impiantistica e operatività, dalla progettazione alla costruzione e alla conduzione.",
-    "detail": "La configurazione tiene conto delle caratteristiche del sito e delle esigenze di utilizzo. L’eventuale integrazione con CHP è un tema da approfondire: fattibilità e responsabilità operative vanno verificate sul singolo impianto.",
-    "connection": "Produzione, trattamento e infrastrutture di utilizzo, con interfacce coordinate lungo il processo.",
+    "title": "Dagli scarti,\nnuovo valore.",
+    "description": "I residui agricoli e organici possono diventare gas rinnovabile. Seguiamo processo, impianto e collegamenti come parti di un unico progetto.",
+    "detail": "La disponibilità delle materie prime e gli utilizzi del gas guidano il dimensionamento.",
+    "connection": "Da residuo da gestire a risorsa energetica.",
     "cta": "Parliamo di biometano",
     "interest": "Biometano",
-    "keywords": [
-      "integrazione impiantistica",
-      "progettazione",
-      "costruzione",
-      "conduzione",
-      "interfacce",
-      "connessioni"
-    ]
+    "keywords": []
   },
   "hydrogen": {
     "name": "Idrogeno",
-    "category": "Ambito prospettico / da approfondire",
-    "title": "Progettare\nnuove possibilità.",
-    "description": "L’idrogeno è un ambito prospettico negli appunti di indirizzo E2B. Il possibile ruolo nel sistema energetico va approfondito in relazione a produzione, integrazione impiantistica e impieghi finali.",
-    "detail": "Competenze, partner, fattibilità e perimetro operativo sono da verificare prima di presentare una soluzione commerciale o un progetto di riferimento.",
-    "connection": "Produzione, sistemi di gestione e impieghi finali: una filiera da leggere nel suo insieme.",
+    "category": "Prospettive energetiche",
+    "title": "Idrogeno verde: una\nprospettiva da esplorare.",
+    "description": "Esploriamo il ruolo dell’idrogeno verde nei sistemi energetici e negli usi industriali.",
+    "detail": "Valutiamo dove si può integrare con produzione rinnovabile, impianti e consumi.",
+    "connection": "Capire dove l’idrogeno può avere senso, prima di scegliere una soluzione.",
     "cta": "Parliamo di idrogeno",
     "interest": "Idrogeno — approfondimento",
-    "keywords": [
-      "produzione",
-      "sistemi impiantistici",
-      "impieghi finali",
-      "fonti energetiche disponibili",
-      "ingegneria",
-      "condizioni operative"
-    ]
+    "keywords": []
   },
   "digital": {
     "name": "Data center",
     "category": "Integrazione energetica del digitale",
-    "title": "Il digitale ha\nuna base energetica.",
-    "description": "Il perimetro energetico del data center comprende produzione, accumulo e connessioni elettriche con i fabbisogni del sito. E2B mette in relazione queste componenti con i requisiti dell’infrastruttura digitale, secondo le responsabilità definite nel progetto.",
-    "detail": "Dimensionamento, continuità di servizio e condizioni di esercizio richiedono un coordinamento con le competenze dedicate al data center. Configurazione, prestazioni e responsabilità vanno definite e documentate per il singolo sito.",
-    "connection": "Infrastruttura digitale, rinnovabili e storage: connessioni progettate per le esigenze del sito.",
+    "title": "Energia rinnovabile\nper i data center.",
+    "description": "Progettiamo rinnovabili, accumulo e connessioni a partire dai requisiti di continuità dell’infrastruttura digitale.",
+    "detail": "Il sistema energetico si dimensiona sui consumi e sulle condizioni di esercizio del sito.",
+    "connection": "Integrare più rinnovabili senza perdere di vista la continuità di servizio.",
     "cta": "Parliamo di integrazione",
     "interest": "Integrazione energetica data center",
-    "keywords": [
-      "rinnovabili",
-      "accumulo",
-      "fabbisogni",
-      "continuità",
-      "competenze dedicate al data center"
-    ]
+    "keywords": []
+  },
+  "hub": {
+    "name": "E2B",
+    "category": "Regia di progetto",
+    "title": "E2B, il regista.",
+    "description": "Un solo interlocutore per progettare, costruire e gestire un sistema energetico.",
+    "detail": "Colleghiamo le tecnologie ai bisogni del sito, dalla prima valutazione alla gestione.",
+    "connection": "Scelte coordinate su costi, prestazioni e continuità lungo tutto il progetto.",
+    "cta": "Parliamo del tuo progetto",
+    "interest": "Sistema multi-tecnologia",
+    "keywords": []
   }
 };
 const phases={
   "design": {
-    "title": "Definire impianti, collegamenti e criteri di esercizio.",
-    "copy": "Partiamo dai fabbisogni del sito e dagli obiettivi del progetto. L’ingegneria confronta le configurazioni possibili, dimensiona i componenti e definisce le interfacce fra produzione, accumulo, rete e utenze. Le scelte progettuali diventano requisiti per la costruzione e per la successiva conduzione.",
+    "title": "Progettiamo per il rendimento.",
+    "copy": "Partiamo da consumi, obiettivi e vincoli del sito. Confrontiamo le configurazioni e valutiamo costi e produzione attesa prima di andare in cantiere.",
     "outputs": [
-      "Configurazione tecnica e dimensionamento dei sistemi.",
-      "Schemi di collegamento fra fonti, storage e utenze.",
-      "Requisiti da trasferire alla costruzione e alla conduzione."
+      "Confronto fra le soluzioni e stima della produzione.",
+      "Dimensionamento di generazione, accumulo e connessioni.",
+      "Requisiti per costruzione e gestione."
     ],
     "form": "Progettazione"
   },
   "build": {
-    "title": "Portare il progetto in cantiere e avviare il sistema.",
-    "copy": "La costruzione traduce il progetto in opere, impianti e collegamenti. Coordiniamo le attività di realizzazione e l’integrazione fra i diversi sistemi energetici, seguendo le interfacce definite in progettazione. Il percorso comprende la messa in servizio e il passaggio alla fase operativa.",
+    "title": "Costruiamo e mettiamo in servizio.",
+    "copy": "Coordiniamo forniture, cantiere e collegamenti. Seguiamo installazione, collaudo e messa in servizio per accompagnare il passaggio all’esercizio.",
     "outputs": [
-      "Coordinamento delle attività di realizzazione.",
-      "Integrazione di impianti e collegamenti energetici.",
-      "Messa in servizio e passaggio alla conduzione."
+      "Coordinamento di forniture e cantiere.",
+      "Installazione e collaudo dei sistemi.",
+      "Messa in servizio e passaggio alla gestione."
     ],
     "form": "Costruzione"
   },
   "operate": {
-    "title": "Seguire l’impianto mentre lavora.",
-    "copy": "Conduciamo i sistemi energetici e leggiamo i dati di esercizio per individuare scostamenti e necessità di intervento. Il monitoraggio collega produzione, accumulo e consumi; i riscontri operativi aiutano a impostare le ottimizzazioni. Attività e responsabilità sono definite sul singolo impianto.",
+    "title": "Gestiamo per mantenere le prestazioni.",
+    "copy": "Monitoriamo produzione, accumulo e consumi per individuare scostamenti, programmare la manutenzione e migliorare l’esercizio con i dati reali dell’impianto.",
     "outputs": [
-      "Monitoraggio delle condizioni di funzionamento.",
-      "Individuazione degli scostamenti e delle necessità di intervento.",
-      "Ottimizzazione sulla base dei dati di esercizio."
+      "Monitoraggio delle prestazioni.",
+      "Pianificazione di manutenzione e interventi.",
+      "Ottimizzazione basata sui dati di esercizio."
     ],
     "form": "Conduzione"
   }
@@ -141,6 +114,7 @@ const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 function multiline(el,value){el.replaceChildren(...value.split('\n').flatMap((line,i)=>i?[document.createElement('br'),document.createTextNode(line)]:[document.createTextNode(line)]));}
 function emphasize(element,text,phrases){
+  if(!phrases.length){element.textContent=text;return;}
   const tokens=[...phrases].sort((a,b)=>b.length-a.length);
   const escape=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
   const pattern=new RegExp('('+tokens.map(escape).join('|')+')','giu');
@@ -152,12 +126,12 @@ function emphasize(element,text,phrases){
 function selectTechnology(key){
   const data=technologies[key];if(!data)return;
   $('#technology-panel').setAttribute('aria-labelledby',`node-${key}`);
-  $('#tech-category').textContent=data.category;$('#tech-icon use').setAttribute('href',`#energy-icon-${key}`);
+  $('#tech-category').textContent=data.category;$('#tech-category').classList.toggle('copy-review',key==='hub'||key==='hydrogen');$('#tech-icon').style.visibility=key==='hub'?'hidden':'';$('#tech-icon use').setAttribute('href',`#energy-icon-${key}`);
   multiline($('#tech-title'),data.title);emphasize($('#tech-description'),data.description,data.keywords);emphasize($('#tech-detail'),data.detail,data.keywords);emphasize($('#tech-connection'),data.connection,data.keywords);
-  $('#tech-cta').firstChild.textContent=data.cta+' ';$('#tech-cta').dataset.interest=data.interest;
+  $('#tech-cta').firstChild.textContent=data.cta+' ';$('#tech-cta').dataset.interest=data.interest;$('#tech-cta').classList.toggle('copy-review',key==='hub');
   $('.system-explorer').dataset.active=key;
-  const selectedNode=$(`#node-${key}`);
-  $('#map-selection').textContent=`Selezionato: ${selectedNode.querySelector('.node-label').textContent.trim()}`;
+  $('#map-selection').textContent=`Selezionato: ${data.name}`;
+  $('#node-hub').setAttribute('aria-pressed',String(key==='hub'));
   $$('[data-node]').forEach(node=>{const selected=node.dataset.node===key;node.classList.toggle('active',selected);node.setAttribute('aria-pressed',String(selected));});
   $$('[data-route]').forEach(route=>route.classList.toggle('active',route.dataset.route===key));
 }
@@ -206,6 +180,9 @@ $$('[data-node]').forEach(node=>{
   node.addEventListener('pointerenter',()=>preview(true));node.addEventListener('pointerleave',()=>preview(false));
   node.addEventListener('focus',()=>preview(true));node.addEventListener('blur',()=>preview(false));
 });
+const hubButton=$('#node-hub');
+hubButton.addEventListener('click',()=>selectTechnology('hub'));
+hubButton.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTechnology('hub');}});
 selectTechnology('solar');selectMethod('design');
 $$('[data-select]').forEach(link=>link.addEventListener('click',()=>selectTechnology(link.dataset.select)));
 $('#tech-cta').addEventListener('click',()=>{$('#interest').value=$('#tech-cta').dataset.interest;});
@@ -219,8 +196,9 @@ const desktopQuery=matchMedia('(min-width:961px)');desktopQuery.addEventListener
 let briefText='';
 $('#brief-form').addEventListener('submit',event=>{
   event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;
-  const phase=new FormData(form).get('phase');
-  briefText=`E2B — Brief di progetto\n\nAmbito: ${$('#interest').value}\nFase: ${phase}\n\nPunto di partenza:\n${$('#message').value.trim()}\n\nDocumento preparato localmente dal concept E2B. Nessun invio effettuato.`;
+  const fields=new FormData(form);const phase=fields.get('phase');
+  const context=[['Profilo',fields.get('audience')],['Obiettivo',fields.get('goal')]].filter(([,value])=>value).map(([label,value])=>`${label}: ${value}\n`).join('');
+  briefText=`E2B — Brief di progetto\n\n${context}Ambito: ${$('#interest').value}\nFase: ${phase}\n\nPunto di partenza:\n${$('#message').value.trim()}\n\nDocumento preparato localmente dal concept E2B. Nessun invio effettuato.`;
   if(!$('#message').value.trim()){$('#message').setCustomValidity('Descrivi il punto di partenza del progetto.');$('#message').reportValidity();return;}
   $('#brief-summary').textContent=briefText;$('#brief-result').hidden=false;$('#copy-status').textContent='';
   $('#brief-result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'nearest'});

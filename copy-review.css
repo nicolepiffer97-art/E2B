@@ -1,0 +1,21 @@
+/* Branch-only review colors. Existing copy retains the site's palette. */
+.copy-review-page{--review-red:#a41025}
+.copy-review-page :is(.hero,.technology-panel,.contact){--review-red:#ff9da8}
+.copy-review-page :is(.copy-review,.copy-review *){color:var(--review-red)!important}
+.copy-review-page .hero h1>span{white-space:normal;line-height:.96}
+.copy-review-page .hero h1{max-width:12ch;font-size:clamp(34px,6.35vw,99px)}
+.copy-review-page .hero-description{max-width:54ch}
+.review-key{font-size:13px;font-weight:700;color:white;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.review-key span{width:9px;height:9px;border-radius:50%;background:#ff9da8}
+.review-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:16px}
+.review-links a,.review-text-link{text-decoration:underline;text-underline-offset:.2em;font-weight:700}
+.copy-review-page .system .section-heading .review-system-intro{display:block}
+.review-model-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.review-model-grid article{padding:24px;border:1px solid #004a8726}
+.review-model-grid h3{margin:0 0 12px;font-size:clamp(22px,2.1vw,30px)}
+.review-model-grid p{margin:0}
+#node-hub{cursor:pointer;pointer-events:all}
+#node-hub :is(path,text){pointer-events:auto}
+#node-hub:focus-visible{outline:none}
+#node-hub:is(:focus-visible,[aria-pressed=true]) .hub-outline{stroke:#fff;stroke-width:3}
+@media(max-width:680px){.review-model-grid{grid-template-columns:1fr}}
