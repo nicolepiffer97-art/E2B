@@ -126,9 +126,9 @@ function emphasize(element,text,phrases){
 function selectTechnology(key){
   const data=technologies[key];if(!data)return;
   $('#technology-panel').setAttribute('aria-labelledby',`node-${key}`);
-  $('#tech-category').textContent=data.category;$('#tech-category').classList.toggle('copy-review',key==='hub'||key==='hydrogen');$('#tech-icon').style.visibility=key==='hub'?'hidden':'';$('#tech-icon use').setAttribute('href',`#energy-icon-${key}`);
+  $('#tech-category').textContent=data.category;$('#tech-icon').style.visibility=key==='hub'?'hidden':'';$('#tech-icon use').setAttribute('href',`#energy-icon-${key}`);
   multiline($('#tech-title'),data.title);emphasize($('#tech-description'),data.description,data.keywords);emphasize($('#tech-detail'),data.detail,data.keywords);emphasize($('#tech-connection'),data.connection,data.keywords);
-  $('#tech-cta').querySelector('.tech-cta-text').textContent=data.cta;$('#tech-cta').dataset.interest=data.interest;$('#tech-cta').querySelector('.tech-cta-text').classList.toggle('copy-review',key==='hub');
+  $('#tech-cta').querySelector('.tech-cta-text').textContent=data.cta;$('#tech-cta').dataset.interest=data.interest;
   $('.system-explorer').dataset.active=key;
   $('#map-selection').textContent=`Selezionato: ${data.name}`;
   $('#node-hub').setAttribute('aria-pressed',String(key==='hub'));
