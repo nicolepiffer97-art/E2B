@@ -261,7 +261,7 @@
 
 .brief-form #request-email{display:block;width:100%;margin:0;padding:14px 16px;border:1px solid #89a8c1;border-radius:2px;color:#fff;background:#003b6c;font-size:16px}
 .brief-form #request-email-note,.brief-form .request-preview-note,.brief-form #request-status{font-size:.875rem;line-height:1.45;color:#d5e6f4}
-.brief-form #request-email-note{margin:.45rem 0 1.25rem}
+.brief-form #request-email-note{margin:.45rem 0 0}
 .brief-form .request-preview-note{display:none;margin:.9rem 0 0}
 .brief-form[data-request-preview] .request-preview-note{display:block}
 .brief-form .request-actions{display:flex;justify-content:flex-end;margin-top:var(--cta-gap)}
@@ -278,3 +278,10 @@
 
 .copy-review-page #gruppo .group-intro>p{text-wrap:pretty}
 @media(min-width:961px){.copy-review-page #gruppo .group-intro>p{max-width:480px}}
+
+
+/* Treat each question and its control as a pair, with a larger gap between pairs. */
+.brief-form .request-fields{display:grid;gap:clamp(22px,2.1vw,30px)}
+.brief-form .request-field{min-width:0;margin:0}
+.brief-form .request-field>label,.brief-form .request-field>legend{display:block;margin:0 0 8px;padding:0;font-size:15px}
+.brief-form .request-field>select{display:block}
