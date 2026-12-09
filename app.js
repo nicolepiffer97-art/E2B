@@ -197,22 +197,6 @@ navigation.addEventListener('click',event=>{if(event.target.closest('a'))closeMe
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){closeMenu();menuButton.focus();}});
 document.addEventListener('click',event=>{if(!event.target.closest('.header'))closeMenu();});
 const desktopQuery=matchMedia('(min-width:961px)');desktopQuery.addEventListener('change',closeMenu);
-let briefText='';
-$('#brief-form').addEventListener('submit',event=>{
-  event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;
-  const fields=new FormData(form);const phase=fields.get('phase');
-  const context=[['Profilo',fields.get('audience')],['Obiettivo',fields.get('goal')]].filter(([,value])=>value).map(([label,value])=>`${label}: ${value}\n`).join('');
-  briefText=`E2B — Brief di progetto\n\n${context}Ambito: ${$('#interest').value}\nFase: ${phase}\n\nPunto di partenza:\n${$('#message').value.trim()}\n\nDocumento preparato localmente dal concept E2B. Nessun invio effettuato.`;
-  if(!$('#message').value.trim()){$('#message').setCustomValidity('Descrivi il punto di partenza del progetto.');$('#message').reportValidity();return;}
-  $('#brief-summary').textContent=briefText;$('#brief-result').hidden=false;$('#copy-status').textContent='';
-  $('#brief-result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'nearest'});
-});
-$('#message').addEventListener('input',()=>$('#message').setCustomValidity(''));
-$('#download-brief').addEventListener('click',()=>{if(!briefText)return;const url=URL.createObjectURL(new Blob([briefText],{type:'text/plain;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='E2B-Brief-progetto.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-$('#copy-brief').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(briefText);$('#copy-status').textContent='Testo copiato.';}
-  catch{const selection=getSelection(),range=document.createRange();range.selectNodeContents($('#brief-summary'));selection.removeAllRanges();selection.addRange(range);$('#copy-status').textContent='Testo selezionato: usa Ctrl+C o il comando Copia del dispositivo.';}
-});
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 if('IntersectionObserver' in window){
   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('pending');revealObserver.unobserve(entry.target);}}),{threshold:.08});

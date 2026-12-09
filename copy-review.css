@@ -127,9 +127,9 @@
 .copy-review-page :is(.hero,.technology-panel,.contact) .button:is(:hover,:focus-visible){background:var(--green);border-color:var(--green);color:var(--blue)}
 .copy-review-page :is(.hero,.technology-panel,.contact) .button:is(:hover,:focus-visible) .copy-review{color:var(--blue)!important}
 .review-stat-grid{margin-bottom:0}
-.review-stats .review-stat dd{font-family:"proxima-nova","Proxima Nova ExtraBold","Proxima Nova",Arial,sans-serif;font-weight:800;font-synthesis:none;font-size:clamp(40px,6.4vw,96px);letter-spacing:-.045em}
-.review-stats .review-stat dd small{font-size:.54em}
-@media(max-width:360px){.review-stats .review-stat dd{font-size:35px}}
+:is(.review-stats,.review-group-stats) .review-stat dd{font-family:"proxima-nova","Proxima Nova ExtraBold","Proxima Nova",Arial,sans-serif;font-weight:800;font-synthesis:none;font-size:clamp(40px,6.4vw,96px);letter-spacing:-.045em}
+:is(.review-stats,.review-group-stats) .review-stat dd small{font-size:.54em}
+@media(max-width:360px){:is(.review-stats,.review-group-stats) .review-stat dd{font-size:35px}}
 .vision-frame .vision-layout{column-gap:clamp(20px,4vw,72px)}
 .vision-frame .vision-copy>p{max-width:72ch}
 .copy-review-page .system .section-heading{display:grid;justify-content:start;align-items:start;gap:10px;margin-bottom:clamp(20px,3vw,36px)}
@@ -251,5 +251,22 @@
 
 
 .copy-review-page #metodo .method-output-label{font-weight:700}
-.review-group-logo{display:block;width:clamp(116px,13vw,178px);height:auto;margin:22px 0 20px}
+.review-group-logo{display:block;width:clamp(82px,7vw,104px);height:auto;margin:16px 0 17px}
 .review-group-plus{font:inherit}
+
+.brief-form #request-email{display:block;width:100%;margin:0;padding:14px 16px;border:1px solid #89a8c1;border-radius:2px;color:#fff;background:#003b6c;font-size:16px}
+.brief-form #request-email-note,.brief-form .request-preview-note,.brief-form #request-status{font-size:.875rem;line-height:1.45;color:#d5e6f4}
+.brief-form #request-email-note{margin:.45rem 0 1.25rem}
+.brief-form .request-preview-note{display:none;margin:.9rem 0 0}
+.brief-form[data-request-preview] .request-preview-note{display:block}
+.brief-form .request-actions{display:flex;justify-content:flex-end;margin-top:var(--cta-gap)}
+.brief-form .request-actions .button{width:auto;margin:0}
+.brief-form #request-status:empty{margin:0}
+.brief-form #request-status:not(:empty){margin:.6rem 0 0;text-align:right}
+.brief-form #request-submit:disabled{opacity:.55;cursor:default}
+.request-dialog{width:min(28rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);margin:auto;border:0;border-top:4px solid var(--green);border-radius:3px;padding:clamp(22px,5vw,36px);color:var(--blue);background:#fff;box-shadow:0 12px 64px #00264555}
+.request-dialog::backdrop{background:#002645aa}
+.request-dialog h3{margin:0 0 .55rem;font-size:clamp(28px,5vw,38px)}
+.request-dialog #request-dialog-copy{margin:0;line-height:1.5;color:var(--blue)}
+.request-dialog .request-dialog-preview{font-weight:700;font-size:.81rem;letter-spacing:.04em;text-transform:uppercase;margin:0 0 .6rem;color:var(--blue)}
+.request-dialog form{display:flex;justify-content:flex-end;margin-top:1.5rem}
