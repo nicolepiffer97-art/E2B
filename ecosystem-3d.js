@@ -107,7 +107,7 @@
   gridLine.setAttribute('d', 'M44 0H0V44'); gridLine.setAttribute('stroke', '#2b618c'); gridLine.setAttribute('opacity', '.20');
   const network = svg.querySelector('.network-lines');
   const flows = element('g', {class: 'energy-flows', 'aria-hidden': 'true', fill: 'none'});
-  keys.forEach(key => flows.append(element('path', {'data-route': key})));
+  keys.forEach(key => flows.append(element('path', {'data-route': key, pathLength: 100})));
   network.after(flows);
   svg.querySelectorAll('[data-route="wind"]').forEach(route => route.setAttribute('mask', 'url(#wind-label-clearance)'));
   const hub = svg.querySelector('.central-node');

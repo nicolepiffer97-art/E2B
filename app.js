@@ -69,7 +69,7 @@ const technologies = {
   "hub": {
     "name": "E2B",
     "category": "Regia di progetto",
-    "title": "E2B, il regista.",
+    "title": "E2B, il centro del sistema.",
     "description": "Un solo interlocutore per progettare, costruire, gestire e portare l’energia sul mercato.",
     "detail": "Colleghiamo tecnologie e fabbisogni per scegliere come produrre, usare o vendere l’energia.",
     "connection": "Scelte coordinate su costi, rendimento e continuità, dalla progettazione alla gestione.",
