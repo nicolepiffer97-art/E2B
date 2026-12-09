@@ -133,6 +133,7 @@ function selectTechnology(key){
   $('#map-selection').textContent=`Selezionato: ${data.name}`;
   $('#node-hub').setAttribute('aria-pressed',String(key==='hub'));
   $$('[data-node]').forEach(node=>{const selected=node.dataset.node===key;node.classList.toggle('active',selected);node.setAttribute('aria-pressed',String(selected));});
+  $$('[data-platform]').forEach(platform=>platform.classList.toggle('active',platform.dataset.platform===key));
   $$('[data-route]').forEach(route=>route.classList.toggle('active',route.dataset.route===key));
 }
 function selectMethod(key,{focus=false}={}){
@@ -176,7 +177,10 @@ energyMap.addEventListener('click',event=>{
 });
 $$('[data-node]').forEach(node=>{
   node.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTechnology(node.dataset.node);}});
-  const preview=(active)=>$$('[data-route]').filter(route=>route.dataset.route===node.dataset.node).forEach(route=>route.classList.toggle('hovered',active));
+  const preview=(active)=>{
+    $("[data-platform='" + node.dataset.node + "']")?.classList.toggle('hovered',active);
+    $$('[data-route]').filter(route=>route.dataset.route===node.dataset.node).forEach(route=>route.classList.toggle('hovered',active));
+  };
   node.addEventListener('pointerenter',()=>preview(true));node.addEventListener('pointerleave',()=>preview(false));
   node.addEventListener('focus',()=>preview(true));node.addEventListener('blur',()=>preview(false));
 });

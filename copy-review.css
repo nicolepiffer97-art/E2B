@@ -144,3 +144,86 @@
   74%,100%{stroke-dashoffset:-104}
 }
 @media(prefers-reduced-motion:reduce){.copy-review-page .ecosystem-3d .energy-flows path{display:none}}
+
+/* Common spacing rhythm and approved brand colors. */
+.copy-review-page{--section-space:clamp(48px,5.55vw,96px);--cta-gap:clamp(23px,2.1vw,32px)}
+.copy-review-page .hero h1>.hero-pretitle{color:white}
+.copy-review-page .hero h1>.hero-emphasis{color:var(--green)}
+.copy-review-page :is(.hero .review-links,.review-section-cta,.technology-panel>.button,.review-models>.button,.brief-form>.button){margin-top:var(--cta-gap)}
+.copy-review-page .review-model-grid{margin-bottom:0}
+.copy-review-page .contact #brief-form :is(select,label){color:inherit}
+.copy-review-page .method-tabs button>:is(span,i){color:var(--blue)}
+
+/* Vision: title, longer deck and prose at left; chart as a quiet counterpoint. */
+.vision-frame{--vision-col:clamp(28px,5vw,86px);--vision-gap:clamp(30px,4vw,64px);--wave-clearance:clamp(39px,4.35vw,73px);row-gap:var(--vision-gap)}
+.vision-frame .vision-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--vision-col);align-items:end}
+.vision-editorial{min-width:0}
+.vision-frame .vision-heading{display:grid;gap:14px}
+.vision-frame .vision-heading h2{font-size:clamp(42px,5.1vw,82px)}
+.vision-subtitle{max-width:38ch;font-size:clamp(20px,1.8vw,28px)}
+.vision-frame .vision-copy{margin-top:clamp(16px,1.55vw,24px);gap:.8em}
+.vision-frame .vision-copy>p{font-size:clamp(16px,1.25vw,19px);line-height:1.55;max-width:62ch}
+.vision-layout>.review-lcoe{width:100%;margin:0;min-width:0;--chart-label:clamp(7.5rem,10vw,11rem);--chart-gap:.9rem}
+.vision-layout .review-lcoe figcaption{gap:7px;margin-bottom:clamp(12px,1.4vw,19px)}
+.vision-layout .review-lcoe figcaption h3{font-size:clamp(21px,2vw,31px);line-height:1.12}
+.vision-layout .review-lcoe figcaption .review-chart-metric{margin:0;font-size:.81rem}
+.vision-layout .review-range-row dt{font-size:clamp(.83rem,1.08vw,1.05rem)}
+.vision-layout .review-range-track{height:clamp(31px,3vw,46px)}
+.vision-layout .review-range-band{padding-inline:clamp(.4rem,.8vw,.9rem)}
+.vision-layout .review-range-end{font-size:clamp(.82rem,1.05vw,1rem)}
+.vision-layout .review-lcoe-notes{font-size:.82rem;margin-top:12px}
+.vision-frame>.integration-flow[data-horizontal]{margin-top:calc(var(--wave-clearance) - var(--vision-gap));padding-top:var(--wave-clearance)}
+.vision-frame>.integration-flow[data-horizontal] .energy-wave{top:-36px;left:0;width:100%;height:84px}
+.vision-frame>.integration-flow[data-horizontal] .integration-step{padding-top:0}
+@media(max-width:900px){.vision-frame .vision-layout{grid-template-columns:minmax(0,1fr);gap:clamp(27px,4vw,43px)}}
+
+/* One blue treatment after the full icon silhouette has been composited. */
+.copy-review-page .tech-watermark{stroke:none;opacity:.24}
+.ecosystem-3d .map-platform{opacity:.42;transition:opacity .4s}
+.ecosystem-3d .map-platform .node-base{fill:none;stroke:#729dc5;stroke-width:1.25}
+.ecosystem-3d .map-platform.hovered{opacity:.86}
+.ecosystem-3d .map-platform.hovered .node-base{stroke:#d0e9bd;filter:drop-shadow(0 0 4px #a1cc7e88)}
+.ecosystem-3d .map-platform.active{opacity:1}
+.ecosystem-3d .map-platform.active .node-base{fill:#86c553;fill-opacity:.16;stroke:#86c553;stroke-width:2.5}
+@media(prefers-reduced-motion:reduce){.ecosystem-3d .map-platform{transition:none}}
+
+/* One paired editorial section for the Green and Green Digital transformations. */
+.copy-review-page #territori{--pair-gap:clamp(22px,3.8vw,60px)}
+.copy-review-page #territori .world-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--pair-gap);align-items:stretch}
+.copy-review-page #territori .world-card{display:flex;flex-direction:column;align-items:stretch;gap:clamp(17px,2.1vw,30px);margin:0;padding:0;background:transparent;color:var(--blue);min-width:0}
+.copy-review-page #territori .world-art{height:clamp(220px,24vw,390px);min-height:0;max-height:none;order:0}
+.copy-review-page #territori .world-content{display:flex;flex-direction:column;align-items:flex-start;order:1;flex:1;max-width:none;padding:0}
+.copy-review-page #territori .world-content>.eyebrow{color:var(--blue)}
+.copy-review-page #territori .world-content h3{font-size:clamp(34px,3.65vw,57px);color:var(--blue);margin:12px 0 14px}
+.copy-review-page #territori .world-content p{color:var(--blue);font-size:clamp(17px,1.4vw,21px);margin:0 0 var(--cta-gap)}
+.copy-review-page #territori .world-content .button{margin-top:auto;color:var(--blue);border:1px solid var(--blue);border-radius:2px;gap:20px;padding:12px 18px;font-size:16px}
+.copy-review-page #territori .world-content .button:is(:hover,:focus-visible){color:var(--blue);background:var(--green);border-color:var(--green)}
+@media(max-width:740px){.copy-review-page #territori .world-grid{grid-template-columns:minmax(0,1fr);gap:clamp(32px,7vw,50px)}}
+
+/* E2B's energy remit, connected to the three complementary group capabilities. */
+.copy-review-page .group-layout{display:block}
+.copy-review-page .group-intro p{max-width:74ch}
+.group-perimeter{--perimeter-line:#72ad46;--branch-height:26px;margin:clamp(30px,4vw,56px) 0 0;padding:clamp(22px,3vw,44px);background:#f0f5f8;display:grid;gap:0}
+.group-perimeter figcaption h3{font-size:clamp(25px,2.8vw,42px)}
+.group-perimeter figcaption p{max-width:78ch;margin:9px 0 clamp(22px,2.6vw,36px)}
+.perimeter-hub{position:relative;display:grid;gap:3px;justify-items:center;justify-self:center;padding:14px 22px 18px;text-align:center;background:var(--blue);color:#fff;border-radius:4px;line-height:1.25}
+.perimeter-hub strong{font-family:"proxima-nova",Arial,sans-serif;font-size:clamp(24px,3vw,45px);font-weight:800;line-height:1}
+.perimeter-hub small{color:#d7e8f4;font-size:.81rem}
+.perimeter-hub::after{content:"";position:absolute;top:100%;left:50%;height:var(--branch-height);border-left:1px solid var(--perimeter-line)}
+.perimeter-branches{list-style:none;padding:0;margin:var(--branch-height) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,32px);position:relative}
+.perimeter-branches::before{content:"";position:absolute;top:0;left:calc((100% - 2*clamp(12px,2.4vw,32px))/6);right:calc((100% - 2*clamp(12px,2.4vw,32px))/6);border-top:1px solid var(--perimeter-line)}
+.perimeter-branches li{position:relative;padding-top:var(--branch-height);min-width:0}
+.perimeter-branches li::before{content:"";position:absolute;top:0;left:50%;height:var(--branch-height);border-left:1px solid var(--perimeter-line)}
+.perimeter-branches li>:is(a,div){display:grid;align-content:start;gap:6px;min-height:100%;padding:clamp(12px,1.65vw,24px);background:#fff;border-top:2px solid var(--green)}
+.perimeter-branches strong{font-family:"proxima-nova",Arial,sans-serif;font-size:clamp(19px,1.9vw,29px);line-height:1.12}
+.perimeter-branches span{font-size:clamp(15px,1.3vw,18px);line-height:1.42}
+.perimeter-branches a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:720px){
+  .group-perimeter{--branch-height:20px}
+  .perimeter-hub{justify-self:start;justify-items:start;text-align:left}
+  .perimeter-hub::after{left:10px}
+  .perimeter-branches{margin:var(--branch-height) 0 0 10px;padding-left:17px;border-left:1px solid var(--perimeter-line);grid-template-columns:minmax(0,1fr);gap:9px}
+  .perimeter-branches::before{display:none}
+  .perimeter-branches li{padding-top:0}
+  .perimeter-branches li::before{left:-17px;top:21px;width:17px;height:0;border-left:0;border-top:1px solid var(--perimeter-line)}
+}
