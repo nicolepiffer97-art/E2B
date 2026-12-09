@@ -33,7 +33,7 @@
 .review-stat dd small{font-size:.46em;letter-spacing:0}
 .review-group-stats{margin-top:32px}
 .review-model-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-/* Single-color cost bars on a shared 40–140 €/MWh scale. */
+/* Show only the reported interval or point on the shared cost scale. */
 .review-lcoe{--chart-label:clamp(7.5rem,10vw,11rem);--chart-gap:.9rem;--chart-edge:.8rem;--chart-line:#004a8724;color:var(--blue)}
 .review-lcoe figcaption{display:grid;align-content:start;margin-bottom:clamp(12px,1.4vw,19px)}
 .review-lcoe figcaption h3{letter-spacing:-.04em;margin:0}
@@ -42,24 +42,20 @@
 .review-range-list{margin:0;display:grid;gap:12px}
 .review-range-row,.review-range-axis{display:grid;grid-template-columns:var(--chart-label) minmax(0,1fr);column-gap:var(--chart-gap);align-items:center}
 .review-range-row dt{font-weight:700;line-height:1.2}
+.review-range-row dt small{display:block;color:#406582;font-weight:600;font-size:.81rem;margin-top:3px}
 .review-range-row dd{margin:0;min-width:0}
-.review-range-plot{padding-inline:var(--chart-edge);min-width:0}
-.review-range-track{position:relative;height:34px;background:#004a870a;border-radius:999px}
-.review-range-row--gas .review-range-plot{padding-block:27px 22px}
-.review-range-fill{position:absolute;inset-block:0;left:0;width:var(--end);border-radius:999px}
-.review-range-row--solar .review-range-fill{background:var(--green)}
-.review-range-row--gas .review-range-fill{background:var(--blue)}
-.review-range-min-tick{position:absolute;left:80%;bottom:0;height:9px;width:1px;background:#fff}
-.review-range-solar-label{position:absolute;left:calc(17% + .55rem);top:50%;transform:translateY(-50%);white-space:nowrap;font-size:1rem;font-weight:800}
-.review-range-average{position:absolute;top:50%;left:85%;color:#fff;font-size:.81rem;white-space:nowrap;line-height:1}
-.review-range-average b{position:absolute;bottom:22px;left:0;transform:translateX(-50%);border-radius:999px;padding:5px 8px;background:var(--blue)}
-.review-range-average i{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;top:0;left:0;transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--blue)}
-.review-range-limit{position:absolute;top:100%;font-size:.77rem;line-height:1.2;white-space:nowrap;font-weight:700;padding-top:5px}
-.review-range-limit--min{right:20%}
-.review-range-limit--max{left:83%;text-align:right;width:17%}
-.review-range-limit::before{content:"";position:absolute;top:0;width:1px;height:5px;background:var(--blue)}
-.review-range-limit--min::before{right:0}
-.review-range-limit--max::before{left:41.176%}
+.review-range-plot{padding:27px var(--chart-edge) 20px;min-width:0}
+.review-range-track{position:relative;height:26px}
+.review-range-track::before{content:"";position:absolute;inset:50% 0 auto;height:1px;background:var(--chart-line)}
+.review-range-fill{position:absolute;inset-block:0;left:var(--start);width:var(--width);border-radius:999px;background:var(--blue)}
+.review-range-marker{position:absolute;top:50%;left:var(--at);color:var(--blue);font-size:.82rem;white-space:nowrap;line-height:1}
+.review-range-marker b{position:absolute;bottom:18px;left:0;transform:translateX(-50%);border-radius:999px;padding:4px 7px;background:#fff}
+.review-range-marker i{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;top:0;left:0;transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--blue)}
+.review-range-row--solar .review-range-marker i{width:13px;height:13px;background:var(--green);box-shadow:0 0 0 2px #fff}
+.review-range-limit{position:absolute;top:100%;font-size:.79rem;line-height:1.2;white-space:nowrap;font-weight:700;padding-top:5px}
+.review-range-limit--min{right:20%;transform:translateX(50%)}
+.review-range-limit--max{left:90%;transform:translateX(-50%)}
+.review-range-limit::before{content:"";position:absolute;top:0;left:50%;width:1px;height:5px;background:var(--blue)}
 .review-range-axis{margin:.25rem 0 0;font-size:.81rem;color:#406582;font-variant-numeric:tabular-nums}
 .review-range-axis>div{grid-column:2;display:grid;grid-template-columns:repeat(4,1fr) 0;margin-inline:var(--chart-edge);border-top:1px solid var(--chart-line);padding-top:4px}
 .review-range-axis span{width:max-content;transform:translateX(-50%)}
