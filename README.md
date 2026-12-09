@@ -27,7 +27,8 @@ ma il browser non trasmette i campi e non parte alcuna email.
 Prima di attivarlo occorre approvare il servizio e la casella aziendale
 che riceverà il lead, configurare la risposta automatica per il campo
 `email` e verificare l’informativa privacy per il flusso reale.
-Non inserire credenziali nel frontend.
+Non inserire credenziali nel frontend. Validare anche sul server profilo,
+obiettivo, ambito, fase ed email: il punto di partenza è facoltativo.
 
 Per attivare un gestore reale, rimuovere `data-request-preview`
 e impostare `data-request-endpoint` sul form: l’endpoint HTTPS riceve

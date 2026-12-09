@@ -12,7 +12,6 @@
   const endpoint = form.dataset.requestEndpoint?.trim();
   let active = false;
   submit.disabled = false;
-  message.addEventListener('input', () => message.setCustomValidity(''));
   dialog.addEventListener('close', () => submit.focus());
 
   function showConfirmation(simulated) {
@@ -28,7 +27,6 @@
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (active) return;
-    if (!message.value.trim()) message.setCustomValidity('Descrivi il punto di partenza del progetto.');
     if (!form.reportValidity()) return;
     status.textContent = '';
     if (demo) {
@@ -48,7 +46,9 @@
       if (url.protocol !== 'https:') throw new Error('Invalid request endpoint');
       const fields = new FormData(form);
       fields.set('email', String(fields.get('email')).trim());
-      fields.set('message', message.value.trim());
+      const optionalMessage = message.value.trim();
+      if (optionalMessage) fields.set('message', optionalMessage);
+      else fields.delete('message');
       const response = await fetch(url.href, {
         method: 'POST',
         headers: { Accept: 'application/json' },
