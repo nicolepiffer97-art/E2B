@@ -5,8 +5,6 @@
 .copy-review-page .hero h1>span{white-space:normal;line-height:.96}
 .copy-review-page .hero h1{max-width:12ch;font-size:clamp(34px,6.35vw,99px)}
 .copy-review-page .hero-description{max-width:54ch}
-.review-key{font-size:13px;font-weight:700;color:white;margin-bottom:16px;display:flex;align-items:center;gap:8px}
-.review-key span{width:9px;height:9px;border-radius:50%;background:#ff9da8}
 .review-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:16px}
 .review-links a,.review-text-link{text-decoration:underline;text-underline-offset:.2em;font-weight:700}
 .copy-review-page .system .section-heading .review-system-intro{display:block}
@@ -200,30 +198,38 @@
 .copy-review-page #territori .world-content .button:is(:hover,:focus-visible){color:var(--blue);background:var(--green);border-color:var(--green)}
 @media(max-width:740px){.copy-review-page #territori .world-grid{grid-template-columns:minmax(0,1fr);gap:clamp(32px,7vw,50px)}}
 
-/* E2B's energy remit, connected to the three complementary group capabilities. */
-.copy-review-page .group-layout{display:block}
-.copy-review-page .group-intro p{max-width:74ch}
-.group-perimeter{--perimeter-line:#72ad46;--branch-height:26px;margin:clamp(30px,4vw,56px) 0 0;padding:clamp(22px,3vw,44px);background:#f0f5f8;display:grid;gap:0}
-.group-perimeter figcaption h3{font-size:clamp(25px,2.8vw,42px)}
-.group-perimeter figcaption p{max-width:78ch;margin:9px 0 clamp(22px,2.6vw,36px)}
-.perimeter-hub{position:relative;display:grid;gap:3px;justify-items:center;justify-self:center;padding:14px 22px 18px;text-align:center;background:var(--blue);color:#fff;border-radius:4px;line-height:1.25}
-.perimeter-hub strong{font-family:"proxima-nova",Arial,sans-serif;font-size:clamp(24px,3vw,45px);font-weight:800;line-height:1}
-.perimeter-hub small{color:#d7e8f4;font-size:.81rem}
-.perimeter-hub::after{content:"";position:absolute;top:100%;left:50%;height:var(--branch-height);border-left:1px solid var(--perimeter-line)}
-.perimeter-branches{list-style:none;padding:0;margin:var(--branch-height) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,32px);position:relative}
-.perimeter-branches::before{content:"";position:absolute;top:0;left:calc((100% - 2*clamp(12px,2.4vw,32px))/6);right:calc((100% - 2*clamp(12px,2.4vw,32px))/6);border-top:1px solid var(--perimeter-line)}
-.perimeter-branches li{position:relative;padding-top:var(--branch-height);min-width:0}
-.perimeter-branches li::before{content:"";position:absolute;top:0;left:50%;height:var(--branch-height);border-left:1px solid var(--perimeter-line)}
-.perimeter-branches li>:is(a,div){display:grid;align-content:start;gap:6px;min-height:100%;padding:clamp(12px,1.65vw,24px);background:#fff;border-top:2px solid var(--green)}
-.perimeter-branches strong{font-family:"proxima-nova",Arial,sans-serif;font-size:clamp(19px,1.9vw,29px);line-height:1.12}
-.perimeter-branches span{font-size:clamp(15px,1.3vw,18px);line-height:1.42}
-.perimeter-branches a:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:3px}
-@media(max-width:720px){
-  .group-perimeter{--branch-height:20px}
-  .perimeter-hub{justify-self:start;justify-items:start;text-align:left}
-  .perimeter-hub::after{left:10px}
-  .perimeter-branches{margin:var(--branch-height) 0 0 10px;padding-left:17px;border-left:1px solid var(--perimeter-line);grid-template-columns:minmax(0,1fr);gap:9px}
-  .perimeter-branches::before{display:none}
-  .perimeter-branches li{padding-top:0}
-  .perimeter-branches li::before{left:-17px;top:21px;width:17px;height:0;border-left:0;border-top:1px solid var(--perimeter-line)}
+/* Italian cost estimates, drawn on one baseline. The lighter end is the gas range. */
+.vision-layout .review-range-band{inset-inline-start:0;justify-content:flex-end}
+.vision-layout .review-range-band.review-range-uncertain{--range-fill:linear-gradient(90deg,#327db7 0%,#004a87 92.3077%,#609bc8 92.3077%,#609bc8 100%)}
+.review-range-uncertain .review-range-end{margin-inline-end:8%}
+
+/* Make the watermark a distinct lane: no type ever crosses the icon. */
+.copy-review-page .technology-panel{--tech-copy:72%}
+.copy-review-page .tech-watermark{width:26%;height:auto;aspect-ratio:1;right:2%;opacity:.25}
+@media(max-width:480px){
+  .copy-review-page .technology-panel{--tech-copy:78%}
+  .copy-review-page .tech-watermark{width:21%;right:2%}
 }
+
+/* The project titles are subordinate to the shared section heading. */
+.copy-review-page #territori .world-content h3{font-size:clamp(23px,2.4vw,36px);line-height:1.13;font-weight:650;letter-spacing:-.025em}
+.copy-review-page #territori .world-content p{max-width:none;width:100%;font-size:clamp(16px,1.3vw,20px)}
+.copy-review-page #territori .digital-world .world-content p{max-width:none}
+
+/* The commercial models get a deliberate color break and their own icon set. */
+.copy-review-page .review-models{background:var(--green);--review-red:#2c5724;color:#214324}
+.copy-review-page .review-models .section-bar{background:#285828}
+.copy-review-page .review-model-grid{gap:clamp(12px,1.55vw,24px)}
+.copy-review-page .review-model-grid article{isolation:isolate;position:relative;overflow:hidden;padding:clamp(18px,2vw,30px);min-height:clamp(220px,19vw,286px);background:#fff;border:0}
+.copy-review-page .review-model-grid article>*:not(svg){position:relative;z-index:1}
+.copy-review-page .review-model-grid article p{line-height:1.45}
+.copy-review-page .model-watermark{position:absolute;z-index:0;right:-14px;bottom:-17px;width:clamp(100px,11vw,162px);aspect-ratio:1;opacity:.16;pointer-events:none}
+.copy-review-page .review-models>.button{border-color:#214324}
+.copy-review-page .review-models>.button:is(:hover,:focus-visible){background:#214324;color:#fff;border-color:#214324}
+.copy-review-page .review-models>.button:is(:hover,:focus-visible) .copy-review{color:#fff!important}
+@media(max-width:680px){.copy-review-page .review-model-grid article{min-height:180px}}
+
+@media(min-width:961px){.copy-review-page .method-panel{top:-6px}}
+.copy-review-page .footer-wordmark span{display:inline;white-space:nowrap;max-width:none}
+@media(max-width:480px){.copy-review-page .footer-wordmark{gap:11px}}
+@media(min-width:741px){.copy-review-page #territori .world-grid{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}}
