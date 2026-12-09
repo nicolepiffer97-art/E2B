@@ -33,7 +33,7 @@
 .review-stat dd small{font-size:.46em;letter-spacing:0}
 .review-group-stats{margin-top:32px}
 .review-model-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-/* Cost bars share a scale starting at €40; only the dark blue end band is the gas interval. */
+/* Single-color cost bars on a shared 40–140 €/MWh scale. */
 .review-lcoe{--chart-label:clamp(7.5rem,10vw,11rem);--chart-gap:.9rem;--chart-edge:.8rem;--chart-line:#004a8724;color:var(--blue)}
 .review-lcoe figcaption{display:grid;align-content:start;margin-bottom:clamp(12px,1.4vw,19px)}
 .review-lcoe figcaption h3{letter-spacing:-.04em;margin:0}
@@ -46,23 +46,25 @@
 .review-range-plot{padding-inline:var(--chart-edge);min-width:0}
 .review-range-track{position:relative;height:34px;background:#004a870a;border-radius:999px}
 .review-range-row--gas .review-range-plot{padding-block:27px 22px}
-.review-range-fill,.review-range-end-band{position:absolute;inset-block:0;left:0;width:var(--end);border-radius:999px}
+.review-range-fill{position:absolute;inset-block:0;left:0;width:var(--end);border-radius:999px}
 .review-range-row--solar .review-range-fill{background:var(--green)}
-.review-range-row--gas .review-range-fill{background:#75a7cd}
-.review-range-end-band{left:80%;width:10%;border-radius:0 999px 999px 0;background:var(--blue);border-start-start-radius:2px;border-end-start-radius:2px}
+.review-range-row--gas .review-range-fill{background:var(--blue)}
+.review-range-min-tick{position:absolute;left:80%;bottom:0;height:9px;width:1px;background:#fff}
 .review-range-solar-label{position:absolute;left:calc(17% + .55rem);top:50%;transform:translateY(-50%);white-space:nowrap;font-size:1rem;font-weight:800}
 .review-range-average{position:absolute;top:50%;left:85%;color:#fff;font-size:.81rem;white-space:nowrap;line-height:1}
 .review-range-average b{position:absolute;bottom:22px;left:0;transform:translateX(-50%);border-radius:999px;padding:5px 8px;background:var(--blue)}
 .review-range-average i{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;top:0;left:0;transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--blue)}
 .review-range-limit{position:absolute;top:100%;font-size:.77rem;line-height:1.2;white-space:nowrap;font-weight:700;padding-top:5px}
 .review-range-limit--min{right:20%}
-.review-range-limit--max{left:90%;transform:translateX(-50%)}
+.review-range-limit--max{left:83%;text-align:right;width:17%}
 .review-range-limit::before{content:"";position:absolute;top:0;width:1px;height:5px;background:var(--blue)}
 .review-range-limit--min::before{right:0}
-.review-range-limit--max::before{left:50%}
+.review-range-limit--max::before{left:41.176%}
 .review-range-axis{margin:.25rem 0 0;font-size:.81rem;color:#406582;font-variant-numeric:tabular-nums}
 .review-range-axis>div{grid-column:2;display:grid;grid-template-columns:repeat(4,1fr) 0;margin-inline:var(--chart-edge);border-top:1px solid var(--chart-line);padding-top:4px}
 .review-range-axis span{width:max-content;transform:translateX(-50%)}
+.review-range-unit{grid-column:2;justify-self:end;padding-inline-end:var(--chart-edge);line-height:1;font-size:.73rem}
+@media(max-width:680px){.review-range-unit{grid-column:1}}
 .review-lcoe-notes{margin-top:12px;line-height:1.48}
 .review-lcoe-notes p{margin:0;max-width:90ch}
 .review-group-stats>a,.footer a.copy-review{text-decoration:underline;text-underline-offset:.18em}
@@ -211,11 +213,11 @@
 /* The project titles are subordinate to the shared section heading. */
 .copy-review-page #territori .world-content h3{font-size:clamp(23px,2.4vw,36px);line-height:1.13;font-weight:650;letter-spacing:-.025em}
 .copy-review-page #territori .world-content p{width:100%;font-size:clamp(16px,1.3vw,20px)}
-.copy-review-page #territori .world-content p,.copy-review-page #territori .digital-world .world-content p{max-width:43ch}
+.copy-review-page #territori .world-content p{max-width:46ch}
+.copy-review-page #territori .digital-world .world-content p{max-width:52ch}
 
 /* The commercial models get a deliberate color break and their own icon set. */
-.copy-review-page .review-models{background:var(--green);--review-red:#2c5724;color:#214324}
-.copy-review-page .review-models .section-bar{background:#285828}
+.copy-review-page .review-models{background:var(--green);--review-red:var(--blue);color:var(--blue)}
 .copy-review-page .review-model-grid{gap:clamp(12px,1.55vw,24px)}
 .copy-review-page .review-model-grid article{isolation:isolate;position:relative;overflow:hidden;padding:clamp(18px,2vw,30px);min-height:clamp(220px,19vw,286px);background:#fff;border:0}
 .copy-review-page .review-model-grid article>*:not(svg){position:relative;z-index:1}
@@ -237,15 +239,12 @@
   .vision-layout>.review-lcoe{display:grid;grid-column:2;grid-row:2 / 4;grid-template-rows:subgrid;align-self:stretch}
   .vision-layout>.review-lcoe figcaption{margin-bottom:0}
 }
-.copy-review-page .review-models{background:var(--green)}
 .copy-review-page .review-models #modelli-title,
 .copy-review-page .review-models .section-label .copy-review{color:#fff!important}
 .copy-review-page .review-models .section-bar{background:#fff}
-.copy-review-page .review-models>.button{background:var(--blue);border-color:#fff;color:#fff}
+.copy-review-page .review-models>.button{background:transparent;border-color:#fff;color:#fff}
 .copy-review-page .review-models>.button .copy-review{color:inherit!important}
-.copy-review-page .review-models>.button:is(:hover,:focus-visible){background:#fff;border-color:#fff;color:var(--green);-webkit-text-stroke:.35px var(--blue)}
-.copy-review-page .review-models #modelli-title,
-.copy-review-page .review-models .section-label{text-shadow:0 1px 2px var(--blue)}
+.copy-review-page .review-models>.button:is(:hover,:focus-visible){background:#fff;border-color:#fff;color:var(--green)}
 .copy-review-page .review-model-grid{grid-auto-rows:1fr}
 .copy-review-page .model-watermark{right:10px;bottom:10px}
 .copy-review-page #metodo .method-sticky,
