@@ -358,6 +358,6 @@
   .copy-review-page{--review-section-title-size:clamp(39px,6.8vw,58px)}
 }
 @media(max-width:600px){
-  .copy-review-page{--review-section-title-size:clamp(28px,10vw,43px)}
+  .copy-review-page{--review-section-title-size:clamp(30px,10.5vw,45px)}
   .copy-review-page #contact-title .contact-title-line{white-space:nowrap}
 }
