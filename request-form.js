@@ -11,6 +11,24 @@
   const demo = form.hasAttribute('data-request-preview');
   const endpoint = form.dataset.requestEndpoint?.trim();
   let active = false;
+  const otherFields = ['audience', 'goal'].map(name => ({
+    select: byId(name),
+    input: byId(name + '-other')
+  }));
+
+  for (const { select, input } of otherFields) {
+    const sync = () => {
+      const isOther = select.value === 'Altro';
+      input.parentElement.hidden = !isOther;
+      input.disabled = !isOther;
+      input.required = isOther;
+    };
+    select.addEventListener('change', sync);
+    form.addEventListener('reset', () => queueMicrotask(sync));
+    window.addEventListener('pageshow', sync);
+    sync();
+  }
+
   submit.disabled = false;
   dialog.addEventListener('close', () => submit.focus());
 
@@ -46,6 +64,9 @@
       if (url.protocol !== 'https:') throw new Error('Invalid request endpoint');
       const fields = new FormData(form);
       fields.set('email', String(fields.get('email')).trim());
+      for (const { input } of otherFields) {
+        if (!input.disabled) fields.set(input.name, input.value.trim());
+      }
       const optionalMessage = message.value.trim();
       if (optionalMessage) fields.set('message', optionalMessage);
       else fields.delete('message');
