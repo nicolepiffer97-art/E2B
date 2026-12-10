@@ -248,11 +248,17 @@
 .copy-review-page .model-watermark{right:10px;bottom:10px}
 .copy-review-page #metodo .method-sticky,
 .copy-review-page #metodo .method-panel{min-height:0}
-/* Keep the whole large silhouette behind the copy, without intercepting interaction. */
+/* Use the original three-quarter crop on desktop; keep the silhouette whole on narrow layouts. */
 .copy-review-page .technology-panel>.tech-watermark-layer{position:absolute;inset:0;max-width:none;z-index:0;pointer-events:none;container-type:size}
-.copy-review-page .technology-panel .tech-watermark{width:min(clamp(300px,31vw,460px),calc(100% - 24px));height:auto;aspect-ratio:1;right:12px;top:50%;transform:translateY(-50%);opacity:.16;overflow:visible}
-@supports(width:1cqh){.copy-review-page .technology-panel .tech-watermark{width:min(clamp(300px,31vw,460px),calc(100% - 24px),calc(100cqh - 24px))}}
-@media(max-width:600px){.copy-review-page .technology-panel{--tech-copy:100%}}
+.copy-review-page .technology-panel .tech-watermark{--tech-icon-size:clamp(300px,31vw,460px);width:min(var(--tech-icon-size),calc(100% - 24px));height:auto;aspect-ratio:1;right:12px;top:50%;transform:translateY(-50%);opacity:.16;overflow:visible}
+@supports(width:1cqh){.copy-review-page .technology-panel .tech-watermark{width:min(var(--tech-icon-size),calc(100% - 24px),calc(100cqh - 24px))}}
+@media(min-width:961px){
+  .copy-review-page .technology-panel .tech-watermark{--tech-icon-size:clamp(320px,31vw,460px);width:var(--tech-icon-size);right:calc(var(--tech-icon-size) * -.25);opacity:.24}
+}
+@media(max-width:600px){
+  .copy-review-page .technology-panel{--tech-copy:100%}
+  .copy-review-page .technology-panel .tech-watermark{--tech-icon-size:clamp(174px,49vw,225px)}
+}
 
 
 .copy-review-page #metodo .method-output-label{font-family:"proxima-nova","Proxima Nova",Arial,sans-serif;font-weight:800}
