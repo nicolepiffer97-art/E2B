@@ -316,7 +316,7 @@
 /* Smaller screens keep the footer's brand, message and return link in predictable rows. */
 @media(max-width:960px){
   .copy-review-page .footer{
-    display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"brand back" "tagline back";
+    display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"brand back" "tagline .";
     align-items:center;gap:12px clamp(18px,4vw,36px);padding-block:clamp(28px,5vw,40px)
   }
   .copy-review-page .footer-wordmark{grid-area:brand;justify-self:start;gap:clamp(10px,2.4vw,18px);font-size:clamp(33px,5vw,40px)}
@@ -324,14 +324,11 @@
   .copy-review-page .footer>div{grid-area:tagline;order:0;width:auto;border:0;padding:0;line-height:1.45;font-size:.875rem}
   .copy-review-page .footer .back-top{grid-area:back;justify-self:end;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 }
-@media(max-width:600px){
-  .copy-review-page .footer{grid-template-areas:"brand brand" "rule rule" "tagline back";row-gap:12px}
-  .copy-review-page .footer::before{content:"";grid-area:rule;border-top:1px solid var(--line);margin-top:5px}
-}
-@media(max-width:440px){
-  .copy-review-page .footer{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "rule" "tagline" "back";row-gap:8px}
-  .copy-review-page .footer .back-top{justify-self:start;margin-top:1px}
-  .copy-review-page .footer::before{margin-block:6px 4px}
+@media(max-width:767px),(max-width:960px) and (max-height:500px) and (pointer:coarse){
+  .copy-review-page .footer{grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"brand back";align-items:center;gap:14px;padding-block:20px}
+  .copy-review-page .footer-wordmark{min-height:44px;min-width:44px}
+  .copy-review-page .footer-wordmark span,.copy-review-page .footer>div{display:none}
+  .copy-review-page .footer .back-top{margin:0;gap:7px;line-height:1.15}
 }
 
 /* On narrow screens the left tips may extend past the SVG box, but not past the hero. */
