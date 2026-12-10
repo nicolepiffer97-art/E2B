@@ -248,15 +248,11 @@
 .copy-review-page .model-watermark{right:10px;bottom:10px}
 .copy-review-page #metodo .method-sticky,
 .copy-review-page #metodo .method-panel{min-height:0}
-/* A dedicated icon lane keeps the complete silhouette clear of the text. */
-.copy-review-page .technology-panel>.tech-watermark-layer{position:absolute;inset:0;max-width:none;z-index:0;pointer-events:none}
-.copy-review-page .technology-panel .tech-watermark{width:24%;height:auto;aspect-ratio:1;right:3.5%;overflow:visible}
-@media(min-width:601px) and (max-width:960px){.copy-review-page .technology-panel .tech-watermark{width:min(24%,176px)}}
-@media(max-width:600px){
-  .copy-review-page .technology-panel{--tech-copy:100%}
-  .copy-review-page .technology-panel .technology-heading{max-width:calc(100% - 78px)}
-  .copy-review-page .technology-panel .tech-watermark{width:clamp(54px,16vw,84px);top:18px;right:16px;transform:none}
-}
+/* Keep the whole large silhouette behind the copy, without intercepting interaction. */
+.copy-review-page .technology-panel>.tech-watermark-layer{position:absolute;inset:0;max-width:none;z-index:0;pointer-events:none;container-type:size}
+.copy-review-page .technology-panel .tech-watermark{width:min(clamp(300px,31vw,460px),calc(100% - 24px));height:auto;aspect-ratio:1;right:12px;top:50%;transform:translateY(-50%);opacity:.16;overflow:visible}
+@supports(width:1cqh){.copy-review-page .technology-panel .tech-watermark{width:min(clamp(300px,31vw,460px),calc(100% - 24px),calc(100cqh - 24px))}}
+@media(max-width:600px){.copy-review-page .technology-panel{--tech-copy:100%}}
 
 
 .copy-review-page #metodo .method-output-label{font-family:"proxima-nova","Proxima Nova",Arial,sans-serif;font-weight:800}
@@ -286,7 +282,7 @@
 
 
 /* Treat each question and its control as a pair, with a larger gap between pairs. */
-.brief-form .request-fields{display:grid;gap:clamp(18px,1.8vw,25px)}
+.brief-form .request-fields{display:grid;gap:clamp(15px,1.45vw,20px)}
 .brief-form .request-field{min-width:0;margin:0}
 .brief-form .request-field>label,.brief-form .request-field>legend{display:block;margin:0 0 8px;padding:0;font-size:15px}
 .brief-form .request-field>select{display:block}
@@ -304,3 +300,9 @@
   .copy-review-page .system-map .ecosystem-3d .node-label{font-size:30px}
   .copy-review-page .review-system-intro br{display:none}
 }
+
+
+/* Shorter controls, without reducing legibility or the touch targets. */
+.copy-review-page .brief-form :is(.request-field>select,#request-email){padding-block:8px;min-height:44px}
+.copy-review-page .brief-form .request-field>textarea{padding:9px 14px;min-height:80px}
+.copy-review-page .brief-form .request-field .phase-options span{display:grid;place-items:center;min-height:44px;padding-block:6px}
