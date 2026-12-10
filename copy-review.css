@@ -312,3 +312,24 @@
 .copy-review-page .brief-form :is(.request-field>select,#request-email){padding-block:8px;min-height:44px}
 .copy-review-page .brief-form .request-field>textarea{padding:9px 14px;min-height:80px}
 .copy-review-page .brief-form .request-field .phase-options span{display:grid;place-items:center;min-height:44px;padding-block:6px}
+
+/* Smaller screens keep the footer's brand, message and return link in predictable rows. */
+@media(max-width:960px){
+  .copy-review-page .footer{
+    display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"brand back" "tagline back";
+    align-items:center;gap:12px clamp(18px,4vw,36px);padding-block:clamp(28px,5vw,40px)
+  }
+  .copy-review-page .footer-wordmark{grid-area:brand;justify-self:start;gap:clamp(10px,2.4vw,18px);font-size:clamp(33px,5vw,40px)}
+  .copy-review-page .footer-wordmark span{font-size:.875rem;white-space:nowrap}
+  .copy-review-page .footer>div{grid-area:tagline;order:0;width:auto;border:0;padding:0;line-height:1.45;font-size:.875rem}
+  .copy-review-page .footer .back-top{grid-area:back;justify-self:end;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+}
+@media(max-width:600px){
+  .copy-review-page .footer{grid-template-areas:"brand brand" "rule rule" "tagline back";row-gap:12px}
+  .copy-review-page .footer::before{content:"";grid-area:rule;border-top:1px solid var(--line);margin-top:5px}
+}
+@media(max-width:440px){
+  .copy-review-page .footer{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "rule" "tagline" "back";row-gap:8px}
+  .copy-review-page .footer .back-top{justify-self:start;margin-top:1px}
+  .copy-review-page .footer::before{margin-block:6px 4px}
+}
