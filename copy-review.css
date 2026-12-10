@@ -350,3 +350,14 @@
 
 .brief-form .request-other{margin-top:10px}
 .brief-form .request-other[hidden]{display:none}
+
+/* Primary section headings share the same type scale at each viewport. */
+.copy-review-page{--review-section-title-size:clamp(42px,4.45vw,72px)}
+.copy-review-page :is(#vision-title,#system-title,#worlds-title,#modelli-title,#method-title,#group-title,#contact-title){font-size:var(--review-section-title-size)}
+@media(max-width:960px){
+  .copy-review-page{--review-section-title-size:clamp(39px,6.8vw,58px)}
+}
+@media(max-width:600px){
+  .copy-review-page{--review-section-title-size:clamp(28px,10vw,43px)}
+  .copy-review-page #contact-title .contact-title-line{white-space:nowrap}
+}
