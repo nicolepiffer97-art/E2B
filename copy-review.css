@@ -271,10 +271,10 @@
 .brief-form #request-email-note{margin:.45rem 0 0}
 .brief-form .request-preview-note{display:none;margin:.9rem 0 0}
 .brief-form[data-request-preview] .request-preview-note{display:block}
-.brief-form .request-actions{display:flex;justify-content:flex-end;margin-top:var(--cta-gap)}
+.brief-form .request-actions{display:flex;justify-content:flex-start;margin-top:var(--cta-gap)}
 .brief-form .request-actions .button{width:auto;margin:0}
 .brief-form #request-status:empty{margin:0}
-.brief-form #request-status:not(:empty){margin:.6rem 0 0;text-align:right}
+.brief-form #request-status:not(:empty){margin:.6rem 0 0;text-align:left}
 .brief-form #request-submit:disabled{opacity:.55;cursor:default}
 .request-dialog{width:min(28rem,calc(100vw - 2rem));max-height:calc(100vh - 2rem);margin:auto;border:0;border-top:4px solid var(--green);border-radius:3px;padding:clamp(22px,5vw,36px);color:var(--blue);background:#fff;box-shadow:0 12px 64px #00264555}
 .request-dialog::backdrop{background:#002645aa}
@@ -332,4 +332,21 @@
   .copy-review-page .footer{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "rule" "tagline" "back";row-gap:8px}
   .copy-review-page .footer .back-top{justify-self:start;margin-top:1px}
   .copy-review-page .footer::before{margin-block:6px 4px}
+}
+
+/* On narrow screens the left tips may extend past the SVG box, but not past the hero. */
+@media(max-width:960px){
+  .copy-review-page .hero-art{height:min(110%,238vw);top:0;bottom:0;margin-block:auto}
+  .copy-review-page .hero-art svg{overflow:visible}
+}
+
+/* Compact phone buttons, with a comfortable 44 × 44 CSS px touch target. */
+@media(max-width:600px){
+  .copy-review-page .button,
+  .copy-review-page .header nav .nav-cta,
+  .copy-review-page #territori .world-content .button{
+    min-height:44px;min-width:44px;padding:8px 13px;gap:14px;font-size:.9375rem;
+  }
+  .copy-review-page .button .button-mark{font-size:20px}
+  .copy-review-page .header nav .nav-cta{align-self:flex-start;max-width:100%}
 }
