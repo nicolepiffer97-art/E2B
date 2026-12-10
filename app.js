@@ -136,13 +136,32 @@ function selectTechnology(key){
   $$('[data-platform]').forEach(platform=>platform.classList.toggle('active',platform.dataset.platform===key));
   $$('[data-route]').forEach(route=>route.classList.toggle('active',route.dataset.route===key));
 }
+function renderMethodCopy(data, heading, copy, outputs){
+  heading.textContent=data.title;copy.textContent=data.copy;
+  outputs.replaceChildren(...data.outputs.map(text=>{const item=document.createElement('li');item.textContent=text;return item;}));
+}
 function selectMethod(key,{focus=false}={}){
   const data=phases[key];if(!data)return;
   $$('.method-tabs [role="tab"]').forEach(button=>{const selected=button.dataset.method===key;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;if(selected&&focus)button.focus();});
-  $('#method-panel').setAttribute('aria-labelledby',`method-${key}`);$('#method-panel').dataset.stage=key;
-  $('#method-heading').textContent=data.title;$('#method-copy').textContent=data.copy;
-  $('#method-outputs').replaceChildren(...data.outputs.map(text=>{const item=document.createElement('li');item.textContent=text;return item;}));
+  const panel=$('#method-panel');
+  panel.setAttribute('aria-labelledby',`method-${key}`);panel.dataset.stage=key;
+  renderMethodCopy(data,$('#method-heading'),$('#method-copy'),$('#method-outputs'));
 }
+function reserveMethodHeight(){
+  const panel=$('#method-panel'),stack=panel.closest('.method-panel-stack');
+  if(!stack)return;
+  // Invisible samples stay in one grid cell. The tallest phase sets the height at each width.
+  Object.entries(phases).forEach(([key,data])=>{
+    const sample=panel.cloneNode(true);
+    const heading=sample.querySelector('#method-heading'),copy=sample.querySelector('#method-copy'),outputs=sample.querySelector('#method-outputs');
+    renderMethodCopy(data,heading,copy,outputs);
+    sample.removeAttribute('id');sample.removeAttribute('role');sample.removeAttribute('tabindex');sample.removeAttribute('aria-labelledby');
+    sample.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+    sample.classList.add('method-size-sample');sample.setAttribute('aria-hidden','true');sample.inert=true;sample.dataset.stage=key;
+    stack.append(sample);
+  });
+}
+reserveMethodHeight();
 function enableTabs(selector,attribute,select){
   const buttons=$$(selector);
   buttons.forEach((button,index)=>{

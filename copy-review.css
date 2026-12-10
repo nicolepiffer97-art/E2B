@@ -206,9 +206,8 @@
 .copy-review-page #territori .world-content .button:is(:hover,:focus-visible){color:var(--blue);background:var(--green);border-color:var(--green)}
 @media(max-width:740px){.copy-review-page #territori .world-grid{grid-template-columns:minmax(0,1fr);gap:clamp(32px,7vw,50px)}}
 
-/* Keep the previous full-size blue watermark; constrain only the copy. */
+/* Keep text and watermark in their own lanes. */
 .copy-review-page .technology-panel{--tech-copy:72%}
-@media(max-width:480px){.copy-review-page .technology-panel{--tech-copy:78%}}
 
 /* The project titles are subordinate to the shared section heading. */
 .copy-review-page #territori .world-content h3{font-size:clamp(23px,2.4vw,36px);line-height:1.13;font-weight:650;letter-spacing:-.025em}
@@ -249,9 +248,15 @@
 .copy-review-page .model-watermark{right:10px;bottom:10px}
 .copy-review-page #metodo .method-sticky,
 .copy-review-page #metodo .method-panel{min-height:0}
-/* The existing crop, scale and gradient stay intact on the right, clear of the text lane. */
-.copy-review-page .technology-panel>.tech-watermark-layer{position:absolute;inset:0;max-width:none;z-index:0;pointer-events:none;clip-path:inset(0 0 0 var(--icon-clear,70%))}
-@media(max-width:480px){.copy-review-page .technology-panel{--icon-clear:76%}}
+/* A dedicated icon lane keeps the complete silhouette clear of the text. */
+.copy-review-page .technology-panel>.tech-watermark-layer{position:absolute;inset:0;max-width:none;z-index:0;pointer-events:none}
+.copy-review-page .technology-panel .tech-watermark{width:24%;height:auto;aspect-ratio:1;right:3.5%;overflow:visible}
+@media(min-width:601px) and (max-width:960px){.copy-review-page .technology-panel .tech-watermark{width:min(24%,176px)}}
+@media(max-width:600px){
+  .copy-review-page .technology-panel{--tech-copy:100%}
+  .copy-review-page .technology-panel .technology-heading{max-width:calc(100% - 78px)}
+  .copy-review-page .technology-panel .tech-watermark{width:clamp(54px,16vw,84px);top:18px;right:16px;transform:none}
+}
 
 
 .copy-review-page #metodo .method-output-label{font-family:"proxima-nova","Proxima Nova",Arial,sans-serif;font-weight:800}
@@ -281,7 +286,21 @@
 
 
 /* Treat each question and its control as a pair, with a larger gap between pairs. */
-.brief-form .request-fields{display:grid;gap:clamp(22px,2.1vw,30px)}
+.brief-form .request-fields{display:grid;gap:clamp(18px,1.8vw,25px)}
 .brief-form .request-field{min-width:0;margin:0}
 .brief-form .request-field>label,.brief-form .request-field>legend{display:block;margin:0 0 8px;padding:0;font-size:15px}
 .brief-form .request-field>select{display:block}
+
+
+.method-panel-stack{display:grid;min-width:0;align-items:start}
+.method-panel-stack>.method-panel{grid-area:1/1;min-width:0}
+.method-panel-stack>.method-size-sample{visibility:hidden;pointer-events:none}
+@media(max-width:960px){
+  .copy-review-page .system-map>.ecosystem{width:100%;height:auto;aspect-ratio:820/550;flex:none;max-height:none;min-height:0}
+  .copy-review-page .header nav.open{max-height:calc(100dvh - var(--header));overflow:auto;overscroll-behavior:contain}
+}
+@media(max-width:600px){
+  .copy-review-page .system-map>.ecosystem{aspect-ratio:560/460}
+  .copy-review-page .system-map .ecosystem-3d .node-label{font-size:30px}
+  .copy-review-page .review-system-intro br{display:none}
+}

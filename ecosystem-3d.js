@@ -9,7 +9,7 @@
   const outline = points => points.map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ') + 'Z';
   const line = points => points.map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ');
   function geometry(compact) {
-    const center = compact ? [280, 243] : [410, 267.5];
+    const center = compact ? [280, 243] : [410, 297.5];
     const dx = compact ? 190 : 255, dy = dx / 2;
     const positions = {
       solar: [center[0] - dx, center[1] - dy], wind: [center[0], center[1] - dy], bess: [center[0] + dx, center[1] - dy],
@@ -33,7 +33,7 @@
       hydrogen: [[translated(base[0], positions.hydrogen), translated(hub[2], center)]],
       digital: [[outer('digital', 'nw'), inner('se')]]
     };
-    return {compact, center, positions, base, hub, routes, width: compact ? 560 : 820, height: compact ? 460 : 520,
+    return {compact, center, positions, base, hub, routes, width: compact ? 560 : 820, height: compact ? 460 : 550,
       labelY: (compact ? 32 : 41) + 28, thickness: compact ? 14 : 18};
   }
   function element(tag, attributes = {}) {
