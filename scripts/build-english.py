@@ -1,4 +1,4 @@
-"""Regenerate the static English edition after editing Italian copy or locales/en.json.
+"""Generate the English default site from it/ and locales/en.json.
 
 Run with Python 3 from any directory. No dependencies or network access required.
 """
@@ -16,10 +16,10 @@ PAGES = ['index.html', 'privacy/index.html', 'cookies/index.html']
 
 
 class EnglishPage(HTMLParser):
-    def __init__(self, source):
+    def __init__(self, source, destination):
         super().__init__(convert_charrefs=True)
         self.source = source
-        self.directory = posixpath.dirname('en/' + source)
+        self.directory = posixpath.dirname(destination) or '.'
         self.output = []
         self.verbatim = None
         self.missing = set()
@@ -32,8 +32,8 @@ class EnglishPage(HTMLParser):
 
     def language_url(self, language):
         directory = posixpath.dirname(self.source) or '.'
-        if language == 'en':
-            directory = 'en/' + directory
+        if language == 'it':
+            directory = 'it/' + directory
         relative = posixpath.relpath(directory, self.directory)
         return './' if relative == '.' else relative + '/'
 
@@ -57,7 +57,9 @@ class EnglishPage(HTMLParser):
             if name in ['src', 'href'] and value:
                 url = urlsplit(value)
                 if not url.scheme and not url.netloc and Path(url.path).suffix in ['.css', '.js', '.svg', '.jpg', '.webp', '.png', '.woff2']:
-                    set_attribute(name, '../' + value)
+                    resource = posixpath.normpath(posixpath.join('it', posixpath.dirname(self.source), url.path))
+                    relative = posixpath.relpath(resource, self.directory)
+                    set_attribute(name, relative + ('?' + url.query if url.query else '') + ('#' + url.fragment if url.fragment else ''))
 
         if tag == 'html':
             set_attribute('lang', 'en')
@@ -104,18 +106,21 @@ class EnglishPage(HTMLParser):
 
 generated = []
 for source in PAGES:
-    html = (ROOT / source).read_text(encoding='utf-8')
+    html = (ROOT / 'it' / source).read_text(encoding='utf-8')
     # Labels are translated; submitted values stay compatible with the shared form code.
     html = re.sub(r'<option>(.*?)</option>', lambda m: '<option value="' + escape(unescape(m[1]), quote=True) + '">' + m[1] + '</option>', html)
-    parser = EnglishPage(source)
-    parser.feed(html)
-    parser.close()
-    if parser.missing:
-        raise SystemExit('Add English copy to locales/en.json for: ' + json.dumps(sorted(parser.missing), ensure_ascii=True))
-    translated = ''.join(parser.output)
-    if source == 'index.html':
-        translated = translated.replace('<script src="../app.js', '<script src="../locales/en.js?v=1" defer></script><script src="../app.js', 1)
-    generated.append((ROOT / 'en' / source, translated))
+    # Keep /en/ working for existing preview links, while EN selects the site root.
+    for destination in [source, 'en/' + source]:
+        parser = EnglishPage(source, destination)
+        parser.feed(html)
+        parser.close()
+        if parser.missing:
+            raise SystemExit('Add English copy to locales/en.json for: ' + json.dumps(sorted(parser.missing), ensure_ascii=True))
+        translated = ''.join(parser.output)
+        if source == 'index.html':
+            locale = posixpath.relpath('locales/en.js', parser.directory)
+            translated = re.sub(r'(?=<script src="[^"]*app\.js[^\"]*" defer>)', lambda _: '<script src="' + locale + '?v=1" defer></script>', translated, count=1)
+        generated.append((ROOT / destination, translated))
 
 # Write only after every page has complete translations.
 for file, html in generated:
