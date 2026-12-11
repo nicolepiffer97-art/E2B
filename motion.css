@@ -85,7 +85,7 @@ body.motion-paused *,body.motion-paused *::before,body.motion-paused *::after{sc
  .worlds .world-content p{font-size:18px}
  .worlds .digital-world{padding-block:60px}
  .worlds .world-content .button{font-size:16px;gap:25px}
- .footer{padding-block:40px}
+ .footer{padding-block:32px 28px}
 }
 @media(max-width:380px){.worlds .world-content h3{font-size:41px}}
 @media print{.worlds .world-art{height:300px;min-height:0}}
@@ -98,8 +98,8 @@ body.motion-paused *,body.motion-paused *::before,body.motion-paused *::after{sc
 .technology-panel>p,.tech-connection p{font-size:var(--paragraph-size);line-height:var(--leading-body)}
 .worlds .energy-world{margin-bottom:var(--section-space)}
 .worlds .digital-world{padding-block:var(--section-space);margin-bottom:0}
-.footer{padding-block:20px;gap:12px 24px}
-.footer-wordmark{font-size:34px}
+.footer{padding-block:clamp(36px,5vw,56px);gap:0}
+.footer-wordmark{font-size:clamp(34px,4vw,48px)}
 .footer>div{gap:0;border-top:0;padding-top:0}
 @media(min-width:961px) and (max-width:1100px){
  .technology-panel{padding:24px 26px}
