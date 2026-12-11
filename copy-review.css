@@ -347,79 +347,13 @@
 /* Direct contacts in the blue dialogue section. */
 .contact-channels{display:grid;gap:0;margin:28px 0 0;max-width:460px}
 .contact-channels>div{display:grid;gap:2px;padding:12px 0;border-top:1px solid #ffffff38}
-.contact-channels dt{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--green)}
+.contact-channels dt{margin:0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--green)}
 .contact-channels dd{margin:0;font-size:17px;line-height:1.4;color:#fff}
 .contact-channels a{color:#fff;text-decoration:underline;text-underline-offset:.18em;display:inline-flex;align-items:center;min-height:44px}
 .contact-channels a:hover,.contact-channels a:focus-visible{color:var(--green-light)}
 .contact-channels a[href^="tel:"],.contact-channels a[href^="mailto:"]{white-space:nowrap}
 .contact-intro>.contact-channels-note{max-width:46ch;margin:4px 0 0;font-size:15px;line-height:1.45;color:#d5e6f4}
 .contact-intro .contact-signature{margin-top:36px}
-
-/* Structured footer: brand, useful links, legal notes, group details. */
-.copy-review-page .footer{
-  display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
-  gap:0;width:100%;max-width:100%;
-  padding:clamp(36px,5vw,64px) var(--pad) 28px;background:#fafafa;color:var(--blue)
-}
-.copy-review-page .footer>.footer-main,
-.copy-review-page .footer>.footer-base{order:0;width:100%;min-width:0;font-size:15px}
-.copy-review-page .footer-main{
-  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.95fr);
-  gap:clamp(28px,4vw,72px);align-items:start
-}
-.copy-review-page .footer-main:has(> :only-child){grid-template-columns:minmax(0,1fr)}
-.copy-review-page .footer-brand,.copy-review-page .footer-col{min-width:0}
-.copy-review-page .footer-wordmark{
-  display:flex;flex-wrap:wrap;align-items:baseline;width:fit-content;max-width:100%;
-  gap:8px 16px;font-size:clamp(36px,4vw,52px);line-height:1;color:var(--green)
-}
-.copy-review-page .footer-wordmark span{
-  display:inline;max-width:16em;color:var(--blue);font-size:14px;line-height:1.35;white-space:normal
-}
-.copy-review-page .footer-payoff{
-  margin:16px 0 0;max-width:24ch;font-size:clamp(17px,1.5vw,20px);font-weight:650;
-  letter-spacing:-.03em;line-height:1.25;color:var(--blue)
-}
-.copy-review-page .footer-identity{margin:14px 0 0;max-width:38ch;font-size:15px;line-height:1.5;color:var(--blue)}
-.copy-review-page .footer-col h2{
-  display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:13px;font-weight:700;
-  letter-spacing:.08em;line-height:1.3;text-transform:uppercase;color:var(--blue)
-}
-.copy-review-page .footer-col h2::before{content:"";flex:0 0 22px;width:22px;height:2px;background:var(--green)}
-.copy-review-page .footer-links{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.copy-review-page .footer-links a{
-  display:inline;margin:0;font-size:15px;line-height:1.4;text-decoration:underline;text-underline-offset:.18em
-}
-.copy-review-page .footer-links a:hover,.copy-review-page .footer-links a:focus-visible{color:#2d6a14}
-.copy-review-page .footer-link-meta{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:#3e6788}
-.copy-review-page .footer>.footer-base{
-  display:flex;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;
-  gap:18px 32px;margin-top:clamp(28px,4vw,48px);padding-top:22px;border-top:1px solid var(--line)
-}
-.copy-review-page .footer-company{flex:1 1 280px;min-width:min(100%,240px);font-size:13px;line-height:1.5}
-.copy-review-page .footer-company p{margin:0}
-.copy-review-page .footer-company p+p{margin-top:4px}
-.copy-review-page .footer-company a{text-decoration:underline;text-underline-offset:.18em}
-.copy-review-page .footer-company a:hover,.copy-review-page .footer-company a:focus-visible{color:#2d6a14}
-.copy-review-page .footer .back-top{
-  display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:0;
-  font-size:14px;line-height:1.2;white-space:nowrap;text-decoration:underline;text-underline-offset:.18em
-}
-.copy-review-page .footer .back-top:hover,.copy-review-page .footer .back-top:focus-visible{color:#2d6a14}
-@media(max-width:960px){
-  .copy-review-page .footer-main{grid-template-columns:1fr 1fr}
-  .copy-review-page .footer-brand{grid-column:1 / -1}
-  .copy-review-page .footer-payoff,.copy-review-page .footer-identity{max-width:62ch}
-}
-@media(max-width:640px){
-  .copy-review-page .footer{padding-bottom:24px}
-  .copy-review-page .footer-main{grid-template-columns:minmax(0,1fr);gap:28px}
-  .copy-review-page .footer-brand{grid-column:auto}
-  .copy-review-page .footer-wordmark{font-size:clamp(34px,10vw,44px)}
-  .copy-review-page .footer>.footer-base{flex-direction:column;align-items:flex-start}
-  .contact-channels{max-width:none}
-  .contact-channels a[href^="tel:"],.contact-channels a[href^="mailto:"]{white-space:normal}
-}
 
 /* Legal pages share the site header, type and blue/green palette. */
 .legal-home{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:.18em}
