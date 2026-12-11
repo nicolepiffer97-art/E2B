@@ -76,7 +76,6 @@
   .review-range-axis>div{grid-column:1}
 }
 .copy-review-page .footer{--review-red:#ff9da8}
-.copy-review-page .footer div>a{display:inline-block;margin-top:8px}
 .review-sr{position:absolute!important;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:1000px){.review-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){
@@ -225,8 +224,7 @@
 @media(max-width:680px){.copy-review-page .review-model-grid article{min-height:180px}}
 
 @media(min-width:961px){.copy-review-page .method-panel{top:-6px}}
-.copy-review-page .footer-wordmark span{display:inline;white-space:nowrap;max-width:none}
-@media(max-width:480px){.copy-review-page .footer-wordmark{gap:11px}}
+.copy-review-page .footer-wordmark span{display:inline;max-width:16em}
 
 
 @media(min-width:901px){
@@ -313,23 +311,7 @@
 .copy-review-page .brief-form .request-field>textarea{padding:9px 14px;min-height:80px}
 .copy-review-page .brief-form .request-field .phase-options span{display:grid;place-items:center;min-height:44px;padding-block:6px}
 
-/* Smaller screens keep the footer's brand, message and return link in predictable rows. */
-@media(max-width:960px){
-  .copy-review-page .footer{
-    display:grid;grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"brand back" "tagline .";
-    align-items:center;gap:12px clamp(18px,4vw,36px);padding-block:clamp(28px,5vw,40px)
-  }
-  .copy-review-page .footer-wordmark{grid-area:brand;justify-self:start;gap:clamp(10px,2.4vw,18px);font-size:clamp(33px,5vw,40px)}
-  .copy-review-page .footer-wordmark span{font-size:.875rem;white-space:nowrap}
-  .copy-review-page .footer>div{grid-area:tagline;order:0;width:auto;border:0;padding:0;line-height:1.45;font-size:.875rem}
-  .copy-review-page .footer .back-top{grid-area:back;justify-self:end;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
-}
-@media(max-width:767px),(max-width:960px) and (max-height:500px) and (pointer:coarse){
-  .copy-review-page .footer{grid-template-columns:minmax(0,1fr) max-content;grid-template-areas:"brand back";align-items:center;gap:14px;padding-block:20px}
-  .copy-review-page .footer-wordmark{min-height:44px;min-width:44px}
-  .copy-review-page .footer-wordmark span,.copy-review-page .footer>div{display:none}
-  .copy-review-page .footer .back-top{margin:0;gap:7px;line-height:1.15}
-}
+/* Footer layout lives with the contact channels at the end of this file. */
 
 /* On narrow screens the left tips may extend past the SVG box, but not past the hero. */
 @media(max-width:960px){
@@ -361,3 +343,27 @@
   .copy-review-page{--review-section-title-size:clamp(30px,10.5vw,45px)}
   .copy-review-page #contact-title .contact-title-line{white-space:nowrap}
 }
+
+/* Direct contacts in the blue dialogue section. */
+.contact-channels{display:grid;gap:0;margin:28px 0 0;max-width:460px}
+.contact-channels>div{display:grid;gap:2px;padding:12px 0;border-top:1px solid #ffffff38}
+.contact-channels dt{margin:0;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;color:var(--green)}
+.contact-channels dd{margin:0;font-size:17px;line-height:1.4;color:#fff}
+.contact-channels a{color:#fff;text-decoration:underline;text-underline-offset:.18em;display:inline-flex;align-items:center;min-height:44px}
+.contact-channels a:hover,.contact-channels a:focus-visible{color:var(--green-light)}
+.contact-channels a[href^="tel:"],.contact-channels a[href^="mailto:"]{white-space:nowrap}
+.contact-intro>.contact-channels-note{max-width:46ch;margin:4px 0 0;font-size:15px;line-height:1.45;color:#d5e6f4}
+.contact-intro .contact-signature{margin-top:36px}
+
+/* Legal pages share the site header, type and blue/green palette. */
+.legal-home{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:.18em}
+.legal-main{max-width:760px}
+.legal-main h1{margin:0 0 20px;font-size:clamp(36px,5vw,60px);letter-spacing:-.045em;color:var(--blue)}
+.legal-main h2{margin:32px 0 12px;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em;color:var(--blue)}
+.legal-main p,.legal-main li{font-size:18px;line-height:1.55;color:var(--blue)}
+.legal-main p{max-width:65ch}
+.legal-main ul{margin:12px 0 0;padding-left:1.15em}
+.legal-main li+li{margin-top:8px}
+.legal-main a{text-decoration:underline;text-underline-offset:.18em}
+.legal-main a:hover,.legal-main a:focus-visible{color:#2d6a14}
+.legal-main .section-label{margin-bottom:28px}

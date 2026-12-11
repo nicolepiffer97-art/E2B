@@ -110,6 +110,10 @@ const phases={
     "form": "Conduzione"
   }
 };
+if(window.E2BLocale){
+  Object.entries(window.E2BLocale.technologies).forEach(([key,copy])=>Object.assign(technologies[key],copy));
+  Object.entries(window.E2BLocale.phases).forEach(([key,copy])=>Object.assign(phases[key],copy));
+}
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 function multiline(el,value){el.replaceChildren(...value.split('\n').flatMap((line,i)=>i?[document.createElement('br'),document.createTextNode(line)]:[document.createTextNode(line)]));}
@@ -130,7 +134,7 @@ function selectTechnology(key){
   multiline($('#tech-title'),data.title);emphasize($('#tech-description'),data.description,data.keywords);emphasize($('#tech-detail'),data.detail,data.keywords);emphasize($('#tech-connection'),data.connection,data.keywords);
   $('#tech-cta').querySelector('.tech-cta-text').textContent=data.cta;$('#tech-cta').dataset.interest=data.interest;
   $('.system-explorer').dataset.active=key;
-  $('#map-selection').textContent=`Selezionato: ${data.name}`;
+  $('#map-selection').textContent=`${window.E2BLocale?.selectedLabel??'Selezionato'}: ${data.name}`;
   $('#node-hub').setAttribute('aria-pressed',String(key==='hub'));
   $$('[data-node]').forEach(node=>{const selected=node.dataset.node===key;node.classList.toggle('active',selected);node.setAttribute('aria-pressed',String(selected));});
   $$('[data-platform]').forEach(platform=>platform.classList.toggle('active',platform.dataset.platform===key));
@@ -209,13 +213,26 @@ hubButton.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key==
 selectTechnology('solar');selectMethod('design');
 $$('[data-select]').forEach(link=>link.addEventListener('click',()=>selectTechnology(link.dataset.select)));
 $('#tech-cta').addEventListener('click',()=>{$('#interest').value=$('#tech-cta').dataset.interest;});
-const menuButton=$('.menu-toggle'),navigation=$('#navigation');
-function closeMenu(){menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Apri navigazione');navigation.classList.remove('open');}
-menuButton.addEventListener('click',()=>{const open=menuButton.getAttribute('aria-expanded')!=='true';menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Chiudi navigazione':'Apri navigazione');navigation.classList.toggle('open',open);});
-navigation.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menuButton.getAttribute('aria-expanded')==='true'){closeMenu();menuButton.focus();}});
-document.addEventListener('click',event=>{if(!event.target.closest('.header'))closeMenu();});
-const desktopQuery=matchMedia('(min-width:961px)');desktopQuery.addEventListener('change',closeMenu);
+const menuButton=$('.menu-toggle'),navigation=$('#navigation'),siteMenu=$('#site-menu');
+function closeMenu(){if(siteMenu.open)siteMenu.close();}
+menuButton.addEventListener('click',()=>{
+  siteMenu.showModal();
+  menuButton.setAttribute('aria-expanded','true');
+  navigation.querySelector('a').focus();
+});
+siteMenu.querySelector('.menu-close').addEventListener('click',closeMenu);
+siteMenu.addEventListener('click',event=>{if(event.target.closest('a'))closeMenu();});
+siteMenu.addEventListener('keydown',event=>{
+  if(event.key!=='Tab')return;
+  const controls=[...siteMenu.querySelectorAll('a[href],button:not([disabled])')];
+  const first=controls[0],last=controls[controls.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+});
+siteMenu.addEventListener('close',()=>{
+  menuButton.setAttribute('aria-expanded','false');
+  menuButton.focus({preventScroll:true});
+});
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 if('IntersectionObserver' in window){
   const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('pending');revealObserver.unobserve(entry.target);}}),{threshold:.08});
@@ -272,7 +289,7 @@ scheduleCurrentNav();
 // without JS or when the visitor prefers reduced motion.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const format = new Intl.NumberFormat('it-IT');
+  const format = new Intl.NumberFormat(document.documentElement.lang==='en'?'en-GB':'it-IT');
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting) return;
     observer.unobserve(entry.target);

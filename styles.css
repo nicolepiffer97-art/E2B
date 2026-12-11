@@ -223,7 +223,7 @@ to{opacity:1;transform:none}
 .method-tabs button>span{font-size:14px}
 .contact{gap:6%}
 .phase-options span{padding:10px}
-.footer-wordmark span{display:none}
+.footer-wordmark span{max-width:16em}
 }
 @media(max-width:960px){:root{--header:78px;--pad:25px}
 .header{padding-top:0;padding-bottom:0}
@@ -287,10 +287,9 @@ to{opacity:1;transform:none}
 .phase-options{flex-wrap:nowrap}
 .phase-options label{flex:1}
 .phase-options span{width:100%;text-align:center;padding:12px 8px;font-size:14px}
-.footer{flex-wrap:wrap;gap:25px;padding-top:35px;padding-bottom:35px}
+.footer{flex-wrap:wrap;gap:0;padding-top:35px;padding-bottom:28px}
 .footer-wordmark{font-size:40px}
-.footer>div{order:3;width:100%;font-size:13px;border-top:1px solid var(--line);padding-top:22px}
-.back-top{margin-left:auto;font-size:13px}
+.back-top{margin-left:0;font-size:14px}
 dialog{padding:42px 26px 30px}
 dialog h2{font-size:32px}
 dialog p{font-size:16px}

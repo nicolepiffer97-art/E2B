@@ -2,6 +2,7 @@
 (() => {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
+  const assetRoot = new URL('assets/ecosystem-3d/', document.currentScript.src);
   const keys = ['solar', 'wind', 'bess', 'bio', 'hydrogen', 'digital'];
   const midpoint = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const translated = (p, origin) => [p[0] + origin[0], p[1] + origin[1]];
@@ -129,7 +130,7 @@
     const old = node.querySelector('.node-illustration');
     const shadow = element('ellipse', {class: 'node-shadow', cx: 0, cy: 10});
     platform.append(shadow, node.querySelector('.node-base'));
-    const image = element('image', {class: 'node-asset', href: `assets/ecosystem-3d/${node.dataset.node}.webp`,
+    const image = element('image', {class: 'node-asset', href: new URL(`${node.dataset.node}.webp`, assetRoot).href,
       preserveAspectRatio: 'xMidYMax meet', 'aria-hidden': 'true', decoding: 'async'});
     old.replaceWith(image);
     // Keep the hit surface above decorative layers, including the complete label.

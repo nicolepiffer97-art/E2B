@@ -36,3 +36,16 @@ un POST multipart e deve rispondere con JSON `{"ok":true}` solo quando
 ha accettato la richiesta e il servizio di conferma è attivo. Proteggere
 l’invio da spam e abusi sul server; provare consegna e autoresposta con
 indirizzi di test autorizzati prima della pubblicazione.
+
+### Lingue
+
+L’inglese è la versione principale nella cartella radice; l’italiano è in `it/`,
+con le rispettive pagine privacy e cookie. I precedenti link `en/` restano validi.
+Il selettore IT/EN conserva la sezione
+corrente e funziona anche senza JavaScript per passare tra le pagine.
+
+Dopo una modifica ai testi italiani in `it/`, aggiornare `locales/en.json` e lanciare
+`python scripts/build-english.py` per rigenerare le pagine inglesi statiche.
+Lo script segnala i testi privi di traduzione senza sovrascrivere le pagine.
+Le descrizioni interattive di tecnologie e metodo sono in `locales/en.js`.
+I valori del modulo restano uguali nelle due lingue.

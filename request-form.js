@@ -10,6 +10,8 @@
   const message = byId('message');
   const demo = form.hasAttribute('data-request-preview');
   const endpoint = form.dataset.requestEndpoint?.trim();
+  const english = document.documentElement.lang === 'en';
+  const text = (it, en) => english ? en : it;
   let active = false;
   const otherFields = ['audience', 'goal'].map(name => ({
     select: byId(name),
@@ -35,11 +37,11 @@
   function showConfirmation(simulated) {
     byId('request-dialog-preview').hidden = !simulated;
     const message = simulated
-      ? 'Questa è una simulazione: nessun dato è stato inviato e non è partita alcuna email.'
-      : 'Abbiamo ricevuto la tua richiesta. Riceverai una conferma all’indirizzo email che hai indicato.';
+      ? text('Questa è una simulazione: nessun dato è stato inviato e non è partita alcuna email.', 'This is a preview: no data has been sent and no email has been dispatched.')
+      : text('Abbiamo ricevuto la tua richiesta. Riceverai una conferma all’indirizzo email che hai indicato.', 'We have received your enquiry. A confirmation will be sent to the email address you provided.');
     byId('request-dialog-copy').textContent = message;
     if (typeof dialog.showModal === 'function') dialog.showModal();
-    else status.textContent = 'Richiesta inviata. ' + message;
+    else status.textContent = text('Richiesta inviata. ', 'Enquiry submitted. ') + message;
   }
 
   form.addEventListener('submit', async event => {
@@ -52,13 +54,13 @@
       return;
     }
     if (!endpoint) {
-      status.textContent = 'L’invio online non è ancora attivo. La richiesta non è stata inviata.';
+      status.textContent = text('L’invio online non è ancora attivo. La richiesta non è stata inviata.', 'Online submission is not active yet. Your enquiry has not been sent.');
       return;
     }
     active = true;
     submit.disabled = true;
-    label.textContent = 'Invio in corso…';
-    status.textContent = 'Invio in corso…';
+    label.textContent = text('Invio in corso…', 'Sending…');
+    status.textContent = label.textContent;
     try {
       const url = new URL(endpoint, location.href);
       if (url.protocol !== 'https:') throw new Error('Invalid request endpoint');
@@ -84,11 +86,11 @@
       status.textContent = '';
       showConfirmation(false);
     } catch {
-      status.textContent = 'Non siamo riusciti a confermare l’invio. Il testo è ancora nel form.';
+      status.textContent = text('Non siamo riusciti a confermare l’invio. Il testo è ancora nel form.', 'We could not confirm submission. Your text is still in the form.');
     } finally {
       active = false;
       submit.disabled = false;
-      label.textContent = 'Invia la richiesta';
+      label.textContent = text('Invia la richiesta', 'Send enquiry');
     }
   });
 })();
