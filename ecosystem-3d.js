@@ -129,7 +129,7 @@
     const old = node.querySelector('.node-illustration');
     const shadow = element('ellipse', {class: 'node-shadow', cx: 0, cy: 10});
     platform.append(shadow, node.querySelector('.node-base'));
-    const image = element('image', {class: 'node-asset', href: `assets/ecosystem-3d/${node.dataset.node}.webp`,
+    const image = element('image', {class: 'node-asset', href: `${document.documentElement.lang==='en'?'../':''}assets/ecosystem-3d/${node.dataset.node}.webp`,
       preserveAspectRatio: 'xMidYMax meet', 'aria-hidden': 'true', decoding: 'async'});
     old.replaceWith(image);
     // Keep the hit surface above decorative layers, including the complete label.

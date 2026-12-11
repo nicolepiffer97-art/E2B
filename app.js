@@ -110,6 +110,10 @@ const phases={
     "form": "Conduzione"
   }
 };
+if(window.E2BLocale){
+  Object.entries(window.E2BLocale.technologies).forEach(([key,copy])=>Object.assign(technologies[key],copy));
+  Object.entries(window.E2BLocale.phases).forEach(([key,copy])=>Object.assign(phases[key],copy));
+}
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
 function multiline(el,value){el.replaceChildren(...value.split('\n').flatMap((line,i)=>i?[document.createElement('br'),document.createTextNode(line)]:[document.createTextNode(line)]));}
@@ -130,7 +134,7 @@ function selectTechnology(key){
   multiline($('#tech-title'),data.title);emphasize($('#tech-description'),data.description,data.keywords);emphasize($('#tech-detail'),data.detail,data.keywords);emphasize($('#tech-connection'),data.connection,data.keywords);
   $('#tech-cta').querySelector('.tech-cta-text').textContent=data.cta;$('#tech-cta').dataset.interest=data.interest;
   $('.system-explorer').dataset.active=key;
-  $('#map-selection').textContent=`Selezionato: ${data.name}`;
+  $('#map-selection').textContent=`${window.E2BLocale?.selectedLabel??'Selezionato'}: ${data.name}`;
   $('#node-hub').setAttribute('aria-pressed',String(key==='hub'));
   $$('[data-node]').forEach(node=>{const selected=node.dataset.node===key;node.classList.toggle('active',selected);node.setAttribute('aria-pressed',String(selected));});
   $$('[data-platform]').forEach(platform=>platform.classList.toggle('active',platform.dataset.platform===key));
@@ -285,7 +289,7 @@ scheduleCurrentNav();
 // without JS or when the visitor prefers reduced motion.
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const format = new Intl.NumberFormat('it-IT');
+  const format = new Intl.NumberFormat(document.documentElement.lang==='en'?'en-GB':'it-IT');
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
     if (!entry.isIntersecting) return;
     observer.unobserve(entry.target);
