@@ -17,6 +17,11 @@
       "source": "Original SVG supplied by the user",
       "original_filename": "F&R_Logo_Blue.svg",
       "sha256": "7f0917457d0b8ba427efaf7230da690b623a414e143d173d7460ed4673622d0e"
+    },
+    {
+      "file": "e2k-group.webp",
+      "source": "https://www.e2k-group.com/wp-content/uploads/2023/10/e2kgroup_logo_new.png",
+      "sha256": "5bed042ae8e37be12bac4abe66f889fb69f99ace19dbf8031074b9e5e1087c32"
     }
   ]
 }

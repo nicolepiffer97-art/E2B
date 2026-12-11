@@ -19,3 +19,20 @@ Il sito è statico: i file principali sono direttamente modificabili, senza comp
 Il modulo prepara soltanto un brief nel browser e non invia dati. Le fotografie sono illustrative; i crediti sono in `assets/photo-credits.txt`. Adobe Fonts richiede una connessione.
 
 La presentazione, le fotografie degli appunti e i materiali interni di revisione non fanno parte di questa repository.
+
+### Invio delle richieste (branch di anteprima)
+
+Il form è in simulazione (`data-request-preview`): il popup è testabile,
+ma il browser non trasmette i campi e non parte alcuna email.
+Prima di attivarlo occorre approvare il servizio e la casella aziendale
+che riceverà il lead, configurare la risposta automatica per il campo
+`email` e verificare l’informativa privacy per il flusso reale.
+Non inserire credenziali nel frontend. Validare anche sul server profilo,
+obiettivo, ambito, fase ed email: il punto di partenza è facoltativo.
+
+Per attivare un gestore reale, rimuovere `data-request-preview`
+e impostare `data-request-endpoint` sul form: l’endpoint HTTPS riceve
+un POST multipart e deve rispondere con JSON `{"ok":true}` solo quando
+ha accettato la richiesta e il servizio di conferma è attivo. Proteggere
+l’invio da spam e abusi sul server; provare consegna e autoresposta con
+indirizzi di test autorizzati prima della pubblicazione.

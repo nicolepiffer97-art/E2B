@@ -9,7 +9,7 @@
   const outline = points => points.map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ') + 'Z';
   const line = points => points.map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' ');
   function geometry(compact) {
-    const center = compact ? [280, 243] : [410, 267.5];
+    const center = compact ? [280, 243] : [410, 297.5];
     const dx = compact ? 190 : 255, dy = dx / 2;
     const positions = {
       solar: [center[0] - dx, center[1] - dy], wind: [center[0], center[1] - dy], bess: [center[0] + dx, center[1] - dy],
@@ -33,7 +33,7 @@
       hydrogen: [[translated(base[0], positions.hydrogen), translated(hub[2], center)]],
       digital: [[outer('digital', 'nw'), inner('se')]]
     };
-    return {compact, center, positions, base, hub, routes, width: compact ? 560 : 820, height: compact ? 460 : 520,
+    return {compact, center, positions, base, hub, routes, width: compact ? 560 : 820, height: compact ? 460 : 550,
       labelY: (compact ? 32 : 41) + 28, thickness: compact ? 14 : 18};
   }
   function element(tag, attributes = {}) {
@@ -42,6 +42,7 @@
     return node;
   }
   let svg;
+  const platforms = new Map();
   const assetBoxes = {solar: [146, 142, -121], wind: [132, 150, -143], bess: [148, 130, -111],
     bio: [134, 140, -119], hydrogen: [140, 80, -69], digital: [142, 142, -123]};
   function layout(compact) {
@@ -61,9 +62,11 @@
     svg.querySelectorAll('[data-node]').forEach(node => {
       const key = node.dataset.node;
       node.setAttribute('transform', `translate(${g.positions[key].join(' ')})`);
-      node.querySelector('.node-base').setAttribute('d', outline(g.base));
-      node.querySelector('.node-shadow').setAttribute('rx', compact ? 42 : 54);
-      node.querySelector('.node-shadow').setAttribute('ry', compact ? 12 : 15);
+      const platform = platforms.get(key);
+      platform.setAttribute('transform', `translate(${g.positions[key].join(' ')})`);
+      platform.querySelector('.node-base').setAttribute('d', outline(g.base));
+      platform.querySelector('.node-shadow').setAttribute('rx', compact ? 42 : 54);
+      platform.querySelector('.node-shadow').setAttribute('ry', compact ? 12 : 15);
       node.querySelector('.node-label').setAttribute('y', g.labelY);
       const hit = node.querySelector('.node-hit');
       const scale = compact ? .82 : 1, [width, height, y] = assetBoxes[key], image = node.querySelector('.node-asset');
@@ -107,7 +110,7 @@
   gridLine.setAttribute('d', 'M44 0H0V44'); gridLine.setAttribute('stroke', '#2b618c'); gridLine.setAttribute('opacity', '.20');
   const network = svg.querySelector('.network-lines');
   const flows = element('g', {class: 'energy-flows', 'aria-hidden': 'true', fill: 'none'});
-  keys.forEach(key => flows.append(element('path', {'data-route': key})));
+  keys.forEach(key => flows.append(element('path', {'data-route': key, pathLength: 100})));
   network.after(flows);
   svg.querySelectorAll('[data-route="wind"]').forEach(route => route.setAttribute('mask', 'url(#wind-label-clearance)'));
   const hub = svg.querySelector('.central-node');
@@ -117,10 +120,15 @@
     element('path', {class: 'hub-surface', fill: 'url(#hub-surface-3d)'}),
     element('path', {class: 'hub-outline', fill: 'none'}), label);
   label.setAttribute('y', 9);
+  const platformLayer = element('g', {class: 'map-platforms', 'aria-hidden': 'true', 'pointer-events': 'none'});
+  flows.after(platformLayer);
   svg.querySelectorAll('[data-node]').forEach(node => {
+    const platform = element('g', {class: 'map-platform', 'data-platform': node.dataset.node, transform: node.getAttribute('transform')});
+    platformLayer.append(platform);
+    platforms.set(node.dataset.node, platform);
     const old = node.querySelector('.node-illustration');
     const shadow = element('ellipse', {class: 'node-shadow', cx: 0, cy: 10});
-    node.querySelector('.node-base').before(shadow);
+    platform.append(shadow, node.querySelector('.node-base'));
     const image = element('image', {class: 'node-asset', href: `assets/ecosystem-3d/${node.dataset.node}.webp`,
       preserveAspectRatio: 'xMidYMax meet', 'aria-hidden': 'true', decoding: 'async'});
     old.replaceWith(image);

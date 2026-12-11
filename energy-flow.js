@@ -113,7 +113,7 @@
   function measure() {
     measureFrame = 0;
     for (const s of surfaces) {
-      s.vertical = s.primary && narrow.matches;
+      s.vertical = s.primary && narrow.matches && !s.host.hasAttribute("data-horizontal");
       s.width = s.vertical ? 40 : s.svg.clientWidth;
       const steps = s.host.querySelectorAll('.integration-step');
       const last = steps[steps.length - 1];
