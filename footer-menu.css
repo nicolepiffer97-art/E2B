@@ -1,4 +1,17 @@
 /* Compact navigation and company references, shared with the legal pages. */
+:root{
+  /* Footer layout controls: edited by the local preview. */
+  --footer-brand-width:1fr;
+  --footer-contact-width:2.2fr;
+  --footer-resources-width:1fr;
+  --footer-gap:4vw;
+  --footer-brand-position:stretch;
+  --footer-contact-position:center;
+  --footer-resources-position:stretch;
+  --footer-brand-align:left;
+  --footer-contact-align:left;
+  --footer-resources-align:left;
+}
 html{scrollbar-gutter:stable}
 html.restoring-language{visibility:hidden;scroll-behavior:auto;overflow-anchor:none}
 html.restoring-language .reveal{transition:none!important}
@@ -61,11 +74,14 @@ html.restoring-language .reveal.pending{opacity:1!important;transform:none!impor
   background:#f3f5f7;color:var(--blue)
 }
 .copy-review-page .footer>.footer-main{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);
-  align-items:start;gap:32px clamp(28px,4vw,64px);order:0;width:100%;padding:0;border:0;font-size:16px
+  display:grid;grid-template-columns:minmax(0,var(--footer-brand-width)) minmax(0,var(--footer-contact-width)) minmax(0,var(--footer-resources-width));
+  align-items:start;gap:32px var(--footer-gap);order:0;width:100%;padding:0;border:0;font-size:16px
 }
 .copy-review-page .footer-main:has(>:only-child){grid-template-columns:1fr}
-.footer-brand,.footer-contact,.footer-resources{min-width:0}
+.footer-brand,.footer-contact,.footer-resources{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.footer-brand{display:grid;justify-self:var(--footer-brand-position);justify-items:var(--footer-brand-align);text-align:var(--footer-brand-align)}
+.footer-contact{justify-self:var(--footer-contact-position);text-align:var(--footer-contact-align)}
+.footer-resources{justify-self:var(--footer-resources-position);text-align:var(--footer-resources-align)}
 .copy-review-page .footer-wordmark{
   display:flex;align-items:baseline;gap:16px;width:fit-content;font-size:44px;line-height:1;color:var(--green)
 }
@@ -74,13 +90,12 @@ html.restoring-language .reveal.pending{opacity:1!important;transform:none!impor
 .footer-membership{margin:14px 0 0;font-size:14px;line-height:1.4}
 .footer-membership a{text-decoration:underline;text-underline-offset:.18em}
 .footer h2{margin:0 0 12px;font-size:14px;line-height:1.4;letter-spacing:.04em;font-weight:600}
-.footer-contact{text-align:left}
 .footer-contact address{font-size:16px;line-height:1.45;font-style:normal}
 .footer-offices{display:grid;gap:14px}
 .footer-offices dt{font-weight:600}
 .footer-offices dd{margin:0}
 .footer-offices address{margin:3px 0 0}
-.footer-phone{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:14px}
+.footer-phone{display:flex;justify-content:var(--footer-contact-align);flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:14px}
 .footer-links{display:grid;gap:0;list-style:none;padding:0;margin:0}
 .footer-links a{display:inline-block;min-height:32px;padding:3px 0;font-size:16px;line-height:1.4}
 .footer a:hover,.footer a:focus-visible{text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:.18em}
@@ -118,7 +133,7 @@ html.restoring-language .reveal.pending{opacity:1!important;transform:none!impor
   .site-menu{width:min(100%,360px)}
   .footer-payoff{font-size:22px;max-width:25ch}
   .footer-links a{min-height:44px;display:inline-flex;align-items:center;font-size:16px}
-  .footer-resources>.footer-links{display:flex;flex-wrap:wrap;gap:0 20px}
+  .footer-resources>.footer-links{display:flex;justify-content:var(--footer-resources-align);flex-wrap:wrap;gap:0 20px}
   .footer-contact address{font-size:16px}
   .footer h2{margin-bottom:8px}
   .copy-review-page .footer>.footer-base{margin-top:24px;gap:8px}

@@ -49,3 +49,11 @@ Dopo una modifica al sito, aggiornare i testi italiani in `it/` e le traduzioni 
 Lo script segnala i testi privi di traduzione senza sovrascrivere le pagine.
 Le descrizioni interattive di tecnologie e metodo sono in `locales/en.js`.
 I valori del modulo restano uguali nelle due lingue.
+
+### Editor del footer
+
+Avviare `python scripts/preview.py` e aprire `http://127.0.0.1:8875/?layout=1`.
+L’editor consente di regolare larghezze e spaziatura delle colonne su desktop,
+oltre alla posizione e all’allineamento dei blocchi. Scegliere «Salva sul branch»
+per registrare le impostazioni in `footer-menu.css`, condiviso fra EN e IT.
+Le modifiche salvate restano nella copia di lavoro, pronte per la revisione.
