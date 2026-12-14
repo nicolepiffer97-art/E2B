@@ -133,6 +133,9 @@ const technologyPanel = $('#technology-panel');
 const technologyTrack = $('#technology-cards');
 const methodPanel = $('#method-panel');
 const methodTrack = $('.method-panel-stack');
+const methodLayout = $('.method-layout');
+const methodTitle = $('#method-title');
+const desktopMethod = matchMedia('(min-width:961px)');
 const technologyKeys = Object.keys(technologies);
 const technologyPrevious = $('.tech-previous');
 const technologyNext = $('.tech-next');
@@ -246,9 +249,33 @@ function buildMobileCards() {
     methodTrack.append(card);
   }
   $('.tech-details').dataset.swipeReady = '';
-  $('.method-layout').dataset.swipeReady = '';
+  methodLayout.dataset.swipeReady = '';
   listenForSwipe(technologyTrack, selectTechnology);
   listenForSwipe(methodTrack, selectMethod);
+}
+
+function alignDesktopMethod() {
+  if (!desktopMethod.matches) return;
+  methodLayout.dataset.desktopAligned = '';
+  const previous = parseFloat(methodLayout.style.getPropertyValue('--method-clearance')) || 0;
+  const diamonds = [...methodPanel.querySelectorAll('.method-diagram span')].map(node => node.getBoundingClientRect());
+  const top = Math.min(...diamonds.map(box => box.top)) - previous;
+  const left = Math.min(...diamonds.map(box => box.left));
+  const right = Math.max(...diamonds.map(box => box.right));
+  const gap = 12;
+  const range = document.createRange();
+  const walker = document.createTreeWalker(methodTitle, NodeFilter.SHOW_TEXT);
+  let clearance = 0;
+  // Preserve the original alignment when no line extends into the diagram's column.
+  while (walker.nextNode()) {
+    range.selectNodeContents(walker.currentNode);
+    for (const line of range.getClientRects()) {
+      if (line.right + gap > left && line.left < right + gap) {
+        clearance = Math.max(clearance, Math.ceil(line.bottom + gap - top));
+      }
+    }
+  }
+  if (clearance !== previous) methodLayout.style.setProperty('--method-clearance', clearance + 'px');
 }
 
 function syncMobileCards() {
@@ -308,6 +335,14 @@ hubButton.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key==
 buildMobileCards();
 syncMobileCards();
 mobileCards.addEventListener('change', syncMobileCards);
+desktopMethod.addEventListener('change', alignDesktopMethod);
+if ('ResizeObserver' in window) {
+  const titleObserver = new ResizeObserver(alignDesktopMethod);
+  titleObserver.observe(methodTitle);
+  titleObserver.observe(methodPanel.querySelector('.method-diagram'));
+}
+document.fonts?.ready.then(alignDesktopMethod);
+alignDesktopMethod();
 for (const [button, step] of [[technologyPrevious, -1], [technologyNext, 1]]) {
   button.addEventListener('click', () => selectTechnology(technologyKeys[technologyKeys.indexOf(explorer.dataset.active) + step]));
 }

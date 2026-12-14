@@ -312,6 +312,12 @@
 .method-panel-stack{display:grid;min-width:0;align-items:start}
 .method-panel-stack>.method-panel{grid-area:1/1;min-width:0}
 .method-panel-stack>.method-size-sample{visibility:hidden;pointer-events:none}
+@media(min-width:961px){
+  .method-layout[data-desktop-aligned]{padding-block-start:var(--method-clearance,0px)}
+  .method-layout[data-desktop-aligned] .method-panel{position:relative;top:-6px}
+  .method-layout[data-desktop-aligned] .method-panel h3{margin-top:-.15em}
+  .method-layout[data-desktop-aligned] .method-diagram{position:absolute;left:0;bottom:calc(100% + 18px);width:100%;margin:0}
+}
 @media(max-width:960px){
   .copy-review-page .system-map>.ecosystem{width:100%;height:auto;aspect-ratio:820/550;flex:none;max-height:none;min-height:0}
   .copy-review-page .header nav.open{max-height:calc(100dvh - var(--header));overflow:auto;overscroll-behavior:contain}
