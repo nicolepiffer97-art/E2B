@@ -388,7 +388,7 @@
 .tech-swipe{display:none}
 
 @media(max-width:600px){
-  .copy-review-page .vision-frame{overflow-x:clip}
+  .copy-review-page #visione{overflow-x:clip}
   .vision-frame>.integration-flow[data-horizontal] .energy-wave{
     --energy-amplitude:.68;
     left:50%;width:1024px;transform:translateX(-50%);
