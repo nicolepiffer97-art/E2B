@@ -317,6 +317,12 @@
   .copy-review-page .header nav.open{max-height:calc(100dvh - var(--header));overflow:auto;overscroll-behavior:contain}
 }
 @media(max-width:600px){
+  .copy-review-page #sistema .system-explorer{
+    --ecosystem-gutter:clamp(14px,4vw,20px);
+    margin-inline:calc(-1 * var(--pad)) calc(-1 * var(--content-end));border-inline:0;
+  }
+  .copy-review-page #sistema .system-map{padding-inline:0}
+  .copy-review-page #sistema :is(.map-caption,.technology-panel){padding-inline:var(--ecosystem-gutter)}
   .copy-review-page .system-map>.ecosystem{aspect-ratio:560/460}
   .copy-review-page .system-map .ecosystem-3d .node-label{font-size:30px}
   .copy-review-page .review-system-intro br{display:none}
