@@ -226,7 +226,7 @@
   "Il punto di partenza (facoltativo)": "Your starting point (optional)",
   "Contesto, obiettivi, esigenze del progetto…": "Context, goals and project requirements...",
   "Modalità anteprima: puoi provare il form. Nessun dato viene inviato e non parte nessuna email.": "Preview mode: you can try the form. No data is sent and no email is dispatched.",
-  "Invia la richiesta": "Send enquiry",
+  "Invia la richiesta": "Send form",
   "Simulazione dell’anteprima": "Preview simulation",
   "Richiesta inviata": "Enquiry submitted",
   "Informazioni e contatti": "Information and contact details",
@@ -328,5 +328,9 @@
   "Puoi consultare, bloccare o eliminare i cookie per singolo sito nelle impostazioni di privacy del tuo browser.": "You can view, block or delete cookies for individual websites in your browser’s privacy settings.",
   "Informativa privacy — E2B": "Privacy policy - E2B",
   "Informativa privacy di E2B per la navigazione e il modulo di contatto in anteprima.": "E2B privacy policy for browsing the preview and using its contact form.",
-  "Informativa sui cookie e sui servizi esterni utilizzati dall’anteprima E2B.": "E2B preview cookie policy and information about external services."
+  "Informativa sui cookie e sui servizi esterni utilizzati dall’anteprima E2B.": "E2B preview cookie policy and information about external services.",
+  "Tecnologia precedente": "Previous technology",
+  "Tecnologia successiva": "Next technology",
+  "←": "←",
+  "→": "→"
 }

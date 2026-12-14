@@ -12,9 +12,10 @@
   function geometry(compact) {
     const center = compact ? [280, 243] : [410, 297.5];
     const dx = compact ? 190 : 255, dy = dx / 2;
+    const axisGap = dy + (compact ? 24 : 22);
     const positions = {
-      solar: [center[0] - dx, center[1] - dy], wind: [center[0], center[1] - dy], bess: [center[0] + dx, center[1] - dy],
-      bio: [center[0] - dx, center[1] + dy], hydrogen: [center[0], center[1] + dy], digital: [center[0] + dx, center[1] + dy]
+      solar: [center[0] - dx, center[1] - dy], wind: [center[0], center[1] - axisGap], bess: [center[0] + dx, center[1] - dy],
+      bio: [center[0] - dx, center[1] + dy], hydrogen: [center[0], center[1] + axisGap], digital: [center[0] + dx, center[1] + dy]
     };
     const base = diamond(compact ? 64 : 82, compact ? 32 : 41);
     const hub = diamond(compact ? 54 : 64, compact ? 27 : 32);
@@ -71,7 +72,7 @@
       node.querySelector('.node-label').setAttribute('y', g.labelY);
       const hit = node.querySelector('.node-hit');
       const scale = compact ? .82 : 1, [width, height, y] = assetBoxes[key], image = node.querySelector('.node-asset');
-      const assetY = y * scale + (compact && key === 'hydrogen' ? 7 : 0), hitY = assetY - 3;
+      const assetY = y * scale + (key === 'hydrogen' ? (compact ? 7 : 12) : 0), hitY = assetY - 3;
       hit.setAttribute('x', compact ? -87 : -105); hit.setAttribute('y', hitY);
       const labelBox = node.querySelector('.node-label').getBBox();
       hit.setAttribute('x', Math.min(compact ? -87 : -105, labelBox.x - 6));

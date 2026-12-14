@@ -90,7 +90,7 @@
     } finally {
       active = false;
       submit.disabled = false;
-      label.textContent = text('Invia la richiesta', 'Send enquiry');
+      label.textContent = text('Invia la richiesta', 'Send form');
     }
   });
 })();

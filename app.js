@@ -127,13 +127,75 @@ function emphasize(element,text,phrases){
     const strong=document.createElement('strong');strong.textContent=part;return strong;
   }));
 }
-function selectTechnology(key){
-  const data=technologies[key];if(!data)return;
-  $('#technology-panel').setAttribute('aria-labelledby',`node-${key}`);
-  $('#tech-category').textContent=data.category;$('#tech-icon').style.visibility=key==='hub'?'hidden':'';$('#tech-icon use').setAttribute('href',`#energy-icon-${key}`);
-  multiline($('#tech-title'),data.title);emphasize($('#tech-description'),data.description,data.keywords);emphasize($('#tech-detail'),data.detail,data.keywords);emphasize($('#tech-connection'),data.connection,data.keywords);
-  $('#tech-cta').querySelector('.tech-cta-text').textContent=data.cta;$('#tech-cta').dataset.interest=data.interest;
-  $('.system-explorer').dataset.active=key;
+const mobileCards = matchMedia('(max-width:600px)');
+const explorer = $('.system-explorer');
+const technologyPanel = $('#technology-panel');
+const technologyTrack = $('#technology-cards');
+const methodPanel = $('#method-panel');
+const methodTrack = $('.method-panel-stack');
+const technologyKeys = Object.keys(technologies);
+const technologyPrevious = $('.tech-previous');
+const technologyNext = $('.tech-next');
+
+function setActiveCard(track, key, scroll) {
+  for (const card of track.querySelectorAll('[data-card-key]')) {
+    const active = mobileCards.matches && card.dataset.cardKey === key;
+    card.inert = !active;
+    card.setAttribute('aria-hidden', String(!active));
+    if (active && scroll) {
+      const offset = card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+      if (Math.abs(offset) > 1) track.scrollTo({left: track.scrollLeft + offset, behavior: 'instant'});
+    }
+  }
+}
+
+function listenForSwipe(track, select) {
+  const cards = [...track.querySelectorAll('[data-card-key]')];
+  function selectVisibleCard() {
+    if (!mobileCards.matches) return;
+    const left = track.getBoundingClientRect().left;
+    const distance = card => Math.abs(card.getBoundingClientRect().left - left);
+    const closest = cards.reduce((best, card) => distance(card) < distance(best) ? card : best);
+    select(closest.dataset.cardKey, {scroll: false});
+  }
+  if ('onscrollend' in track) {
+    track.addEventListener('scrollend', selectVisibleCard);
+  } else {
+    let scrollTimer;
+    track.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(selectVisibleCard, 100);
+    }, {passive: true});
+  }
+}
+
+function renderTechnology(panel, key, prefix = '') {
+  const data = technologies[key];
+  const field = name => panel.querySelector(`#${prefix}tech-${name}`);
+  const icon = field('icon');
+  field('category').textContent = data.category;
+  icon.style.visibility = key === 'hub' ? 'hidden' : '';
+  icon.querySelector('use').setAttribute('href', `#energy-icon-${key}`);
+  multiline(field('title'), data.title);
+  for (const part of ['description', 'detail', 'connection']) {
+    emphasize(field(part), data[part], data.keywords);
+  }
+  const action = field('cta');
+  action.querySelector('.tech-cta-text').textContent = data.cta;
+  action.dataset.interest = data.interest;
+}
+
+function selectTechnology(key, {scroll = true} = {}) {
+  const data = technologies[key];
+  if (!data) return;
+  technologyPanel.setAttribute('aria-labelledby', `node-${key}`);
+  renderTechnology(technologyPanel, key);
+  explorer.dataset.active = key;
+  setActiveCard(technologyTrack, key, scroll);
+  const index = technologyKeys.indexOf(key);
+  $('.tech-current').textContent = `${data.name} · ${index + 1} / ${technologyKeys.length}`;
+  technologyPrevious.disabled = index === 0;
+  technologyNext.disabled = index === technologyKeys.length - 1;
   $('#map-selection').textContent=`${window.E2BLocale?.selectedLabel??'Selezionato'}: ${data.name}`;
   $('#node-hub').setAttribute('aria-pressed',String(key==='hub'));
   $$('[data-node]').forEach(node=>{const selected=node.dataset.node===key;node.classList.toggle('active',selected);node.setAttribute('aria-pressed',String(selected));});
@@ -144,28 +206,61 @@ function renderMethodCopy(data, heading, copy, outputs){
   heading.textContent=data.title;copy.textContent=data.copy;
   outputs.replaceChildren(...data.outputs.map(text=>{const item=document.createElement('li');item.textContent=text;return item;}));
 }
-function selectMethod(key,{focus=false}={}){
-  const data=phases[key];if(!data)return;
-  $$('.method-tabs [role="tab"]').forEach(button=>{const selected=button.dataset.method===key;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;if(selected&&focus)button.focus();});
-  const panel=$('#method-panel');
-  panel.setAttribute('aria-labelledby',`method-${key}`);panel.dataset.stage=key;
-  renderMethodCopy(data,$('#method-heading'),$('#method-copy'),$('#method-outputs'));
-}
-function reserveMethodHeight(){
-  const panel=$('#method-panel'),stack=panel.closest('.method-panel-stack');
-  if(!stack)return;
-  // Invisible samples stay in one grid cell. The tallest phase sets the height at each width.
-  Object.entries(phases).forEach(([key,data])=>{
-    const sample=panel.cloneNode(true);
-    const heading=sample.querySelector('#method-heading'),copy=sample.querySelector('#method-copy'),outputs=sample.querySelector('#method-outputs');
-    renderMethodCopy(data,heading,copy,outputs);
-    sample.removeAttribute('id');sample.removeAttribute('role');sample.removeAttribute('tabindex');sample.removeAttribute('aria-labelledby');
-    sample.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
-    sample.classList.add('method-size-sample');sample.setAttribute('aria-hidden','true');sample.inert=true;sample.dataset.stage=key;
-    stack.append(sample);
+function selectMethod(key, {focus = false, scroll = true} = {}) {
+  const data = phases[key];
+  if (!data) return;
+  $$('.method-tabs [role="tab"]').forEach(button => {
+    const selected = button.dataset.method === key;
+    button.setAttribute('aria-selected', String(selected));
+    button.tabIndex = selected ? 0 : -1;
+    if (selected && focus) button.focus();
   });
+  methodPanel.setAttribute('aria-labelledby', `method-${key}`);
+  methodPanel.dataset.stage = key;
+  renderMethodCopy(data, $('#method-heading'), $('#method-copy'), $('#method-outputs'));
+  setActiveCard(methodTrack, key, scroll);
 }
-reserveMethodHeight();
+
+function buildMobileCards() {
+  for (const key of technologyKeys) {
+    const prefix = `card-${key}-`;
+    const card = technologyPanel.cloneNode(true);
+    card.id = `${prefix}technology`;
+    card.dataset.cardKey = key;
+    card.setAttribute('aria-labelledby', `${prefix}tech-title`);
+    card.querySelectorAll('[id]').forEach(node => { node.id = prefix + node.id; });
+    card.querySelector('[mask]').setAttribute('mask', `url(#${prefix}tech-watermark-shape)`);
+    renderTechnology(card, key, prefix);
+    technologyTrack.append(card);
+  }
+  // The same cards reserve space in the desktop grid and become slides on mobile.
+  for (const [key, data] of Object.entries(phases)) {
+    const card = methodPanel.cloneNode(true);
+    renderMethodCopy(data, card.querySelector('#method-heading'), card.querySelector('#method-copy'), card.querySelector('#method-outputs'));
+    card.id = `method-card-${key}`;
+    card.setAttribute('aria-labelledby', `method-${key}`);
+    card.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
+    card.classList.add('method-size-sample');
+    card.dataset.cardKey = key;
+    card.dataset.stage = key;
+    methodTrack.append(card);
+  }
+  $('.tech-details').dataset.swipeReady = '';
+  $('.method-layout').dataset.swipeReady = '';
+  listenForSwipe(technologyTrack, selectTechnology);
+  listenForSwipe(methodTrack, selectMethod);
+}
+
+function syncMobileCards() {
+  const mobile = mobileCards.matches;
+  $('.method-tabs').setAttribute('aria-orientation', mobile ? 'horizontal' : 'vertical');
+  $$('.method-tabs [data-method]').forEach(tab => {
+    tab.setAttribute('aria-controls', mobile ? `method-card-${tab.dataset.method}` : 'method-panel');
+  });
+  $$('.ecosystem [aria-controls]').forEach(node => node.setAttribute('aria-controls', mobile ? 'technology-cards' : 'technology-panel'));
+  selectTechnology(explorer.dataset.active);
+  selectMethod(methodPanel.dataset.stage || 'design');
+}
 function enableTabs(selector,attribute,select){
   const buttons=$$(selector);
   buttons.forEach((button,index)=>{
@@ -180,10 +275,9 @@ function enableTabs(selector,attribute,select){
 }
 enableTabs('.method-tabs [role="tab"]','method',selectMethod);
 
-const mapLayoutQuery=matchMedia('(max-width:600px)');
 function layoutEnergyMap(){
-  if(window.E2BEcosystem){window.E2BEcosystem.layout(mapLayoutQuery.matches);return;}
-  const compact=mapLayoutQuery.matches;
+  if(window.E2BEcosystem){window.E2BEcosystem.layout(mobileCards.matches);return;}
+  const compact=mobileCards.matches;
   const positions=compact?{solar:[90,72],wind:[280,72],bess:[470,72],bio:[90,348],hydrogen:[280,348],digital:[470,348]}:{solar:[155,100],wind:[410,100],bess:[665,100],bio:[155,380],hydrogen:[410,380],digital:[665,380]};
   const center=compact?[280,210]:[410,240];
   $('.ecosystem').setAttribute('viewBox',compact?'0 0 560 460':'0 0 820 500');
@@ -192,7 +286,8 @@ function layoutEnergyMap(){
   $$('[data-node]').forEach(node=>{const [x,y]=positions[node.dataset.node];node.setAttribute('transform',`translate(${x} ${y})`);});
   $$('[data-route]').forEach(route=>{const [x,y]=positions[route.dataset.route];route.setAttribute('d',`M${x} ${y} ${center[0]} ${center[1]}`);});
 }
-mapLayoutQuery.addEventListener('change',layoutEnergyMap);layoutEnergyMap();
+mobileCards.addEventListener('change', layoutEnergyMap);
+layoutEnergyMap();
 const energyMap=$('.ecosystem');
 energyMap.addEventListener('click',event=>{
   const node=event.target.closest('[data-node]');
@@ -210,9 +305,17 @@ $$('[data-node]').forEach(node=>{
 const hubButton=$('#node-hub');
 hubButton.addEventListener('click',()=>selectTechnology('hub'));
 hubButton.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();selectTechnology('hub');}});
-selectTechnology('solar');selectMethod('design');
+buildMobileCards();
+syncMobileCards();
+mobileCards.addEventListener('change', syncMobileCards);
+for (const [button, step] of [[technologyPrevious, -1], [technologyNext, 1]]) {
+  button.addEventListener('click', () => selectTechnology(technologyKeys[technologyKeys.indexOf(explorer.dataset.active) + step]));
+}
 $$('[data-select]').forEach(link=>link.addEventListener('click',()=>selectTechnology(link.dataset.select)));
-$('#tech-cta').addEventListener('click',()=>{$('#interest').value=$('#tech-cta').dataset.interest;});
+$('.tech-details').addEventListener('click', event => {
+  const action = event.target.closest('a[data-interest]');
+  if (action) $('#interest').value = action.dataset.interest;
+});
 const menuButton=$('.menu-toggle'),navigation=$('#navigation'),siteMenu=$('#site-menu');
 const openMenuLabel=menuButton.getAttribute('aria-label');
 const closeMenuLabel=document.documentElement.lang==='it'?'Chiudi menu':'Close menu';

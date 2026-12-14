@@ -119,6 +119,7 @@
       const last = steps[steps.length - 1];
       s.height = s.vertical ? Math.max(80, last.offsetTop + last.offsetHeight + 8) : s.primary ? 84 : 40;
       s.length = s.vertical ? s.height : s.width;
+      s.amplitude = Number(getComputedStyle(s.svg).getPropertyValue('--energy-amplitude')) || 1;
       s.svg.style.height = s.height + 'px';
       s.svg.setAttribute('viewBox', '0 0 ' + s.width + ' ' + s.height);
       s.gradient.setAttribute('x2', s.vertical ? 0 : s.width);
@@ -147,7 +148,7 @@
     const attraction = p.normal * 1.15 + noise(t * 11 + seed, time * .7 + seed) * (strand ? 10 : 2.5) * scale;
     const limit = s.vertical ? 12 : s.primary ? 26 : 13;
     const offset = limit * Math.tanh(envelope * ((base + spread) * scale * (1 + focus * .12) + attraction * field) / limit);
-    return s.vertical ? [20 + offset, t * s.length] : [t * s.length, (s.primary ? 36 : 20) + offset];
+    return s.vertical ? [20 + offset, t * s.length] : [t * s.length, (s.primary ? 36 : 20) + offset * s.amplitude];
   }
   function emit(s, origin, kind) {
     if (reduced.matches) return;

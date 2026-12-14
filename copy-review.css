@@ -378,3 +378,72 @@
 .legal-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .legal-nav a:is([aria-current],:hover,:focus-visible){text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px}
 .request-preview-note a{text-decoration:underline;text-underline-offset:.18em}
+
+/* Keep the company label, logo and description in reading order. */
+.brand-row>.brand-focus{grid-column:2;grid-row:1;align-self:end}
+.brand-row>.brand-logo{grid-column:1;grid-row:1 / 3}
+.brand-row>.brand-copy{grid-column:2;grid-row:2;align-self:start}
+
+.tech-details{display:grid;min-width:0}
+.tech-swipe{display:none}
+
+@media(max-width:600px){
+  .copy-review-page .vision-frame{overflow-x:clip}
+  .vision-frame>.integration-flow[data-horizontal] .energy-wave{
+    --energy-amplitude:.68;
+    left:50%;width:1024px;transform:translateX(-50%);
+  }
+
+  .tech-details[data-swipe-ready]>#technology-panel,
+  .method-layout[data-swipe-ready] #method-panel{display:none}
+  .tech-details[data-swipe-ready]>.tech-swipe{display:block;min-width:0}
+  .tech-controls{
+    display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;
+    padding:4px 8px;border-top:1px solid #ffffff35;background:var(--navy);color:#fff;
+  }
+  .tech-controls button{
+    display:grid;place-items:center;min-height:44px;font-size:23px;line-height:1;
+    color:#fff;background:transparent;border:0;border-radius:2px;
+  }
+  .tech-controls button:is(:hover,:focus-visible):not(:disabled){background:var(--green);color:var(--blue)}
+  .tech-controls button:disabled{opacity:.42;cursor:default}
+  .tech-current{font-size:.875rem;line-height:1.35;text-align:center}
+
+  .swipe-track,.method-layout[data-swipe-ready]>.method-panel-stack{
+    display:grid;grid-auto-flow:column;grid-auto-columns:100%;align-items:stretch;gap:12px;
+    min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
+  }
+  .swipe-track>[data-card-key],.method-layout[data-swipe-ready] .method-size-sample{
+    min-width:0;scroll-snap-align:start;scroll-snap-stop:always;
+  }
+  .tech-swipe .technology-panel{justify-content:flex-start}
+
+  .copy-review-page .method-layout[data-swipe-ready]{gap:12px;margin-top:24px}
+  .method-layout[data-swipe-ready]>.method-tabs{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  }
+  .copy-review-page .method-layout[data-swipe-ready] .method-tabs button{
+    display:block;min-height:44px;padding:7px 3px;border:1px solid var(--line);border-radius:2px;
+    font:600 clamp(.78rem,3.55vw,.98rem)/1.2 Corbel,Calibri,"Segoe UI",sans-serif;
+    letter-spacing:0;text-align:center;color:var(--blue);overflow-wrap:anywhere;
+  }
+  .copy-review-page .method-layout[data-swipe-ready] .method-tabs button[aria-selected="true"]{
+    border-color:var(--green);background:var(--green);font-weight:700;color:var(--blue);
+  }
+  .method-layout[data-swipe-ready] .method-tabs button>:is(span,i){display:none}
+  .copy-review-page .method-layout[data-swipe-ready] .method-size-sample{
+    grid-area:auto;visibility:visible;pointer-events:auto;
+    padding:18px;border:1px solid var(--line);border-radius:2px;background:#fff;
+  }
+  .method-layout[data-swipe-ready] .method-diagram{height:50px;margin-bottom:12px;gap:17px}
+  .method-layout[data-swipe-ready] .method-diagram span{flex-basis:24px;width:24px;height:24px}
+  .method-layout[data-swipe-ready] .method-panel h3{margin:0 0 12px;font-size:clamp(23px,6.1vw,30px)}
+  .method-layout[data-swipe-ready] .method-panel>p{font-size:16px;line-height:1.45}
+  .method-layout[data-swipe-ready] .method-outputs{font-size:15px}
+
+  .copy-review-page #gruppo .brand-row{grid-template-columns:minmax(0,1fr);align-items:start}
+  .brand-row>:is(.brand-focus,.brand-logo,.brand-copy){grid-column:auto;grid-row:auto}
+  .brand-row>.brand-focus{margin:0 0 6px}
+  .brand-row>.brand-logo{width:clamp(112px,33vw,150px);padding:0;margin:0 0 10px}
+  .brand-row>.brand-logo img{max-height:58px}
+}
