@@ -1,7 +1,7 @@
 // Position the translated page before painting it, without a native fragment jump.
 (() => {
   const root = document.documentElement;
-  const storageKey = 'e2b:language-position';
+  const positionPrefix = '#e2b-reading=';
   // The static editions share their structure. Positions within each block account for wrapping differences.
   const blocks = () => [...document.querySelectorAll(
     'main, main > section, main h1, main h2, main h3, main figure, main .world-card, main .technology-panel, main .request-field, footer'
@@ -9,16 +9,40 @@
   const readingLine = () => (document.querySelector('.header')?.getBoundingClientRect().bottom ?? 0) + 20;
 
   let arrival;
-  try {
-    const saved = JSON.parse(sessionStorage.getItem(storageKey));
-    if (saved?.path === location.pathname) {
-      sessionStorage.removeItem(storageKey);
-      if (Date.now() - saved.time < 30000) arrival = saved;
+  if (location.hash.startsWith(positionPrefix)) {
+    try {
+      const position = JSON.parse(decodeURIComponent(location.hash.slice(positionPrefix.length)));
+      if (Number.isInteger(position.index) && Number.isFinite(position.fraction) &&
+          Number.isFinite(position.pageFraction) && /^(#.*)?$/.test(position.hash)) {
+        arrival = position;
+        root.classList.add('restoring-language');
+      }
+    } catch {
+      // Ignore incomplete or malformed position links.
     }
-  } catch {
-    // Language links also work when session storage is disabled.
   }
-  if (arrival) root.classList.add('restoring-language');
+
+  function capturePosition() {
+    const line = readingLine();
+    const pageBottom = root.scrollHeight - innerHeight;
+    const edge = scrollY <= 1 ? 'top' : scrollY >= pageBottom - 1 ? 'bottom' : null;
+    // A transformed card can extend into the next section. Use section boundaries first.
+    const section = [...document.querySelectorAll('main > section, footer')]
+      .findLast(element => element.getBoundingClientRect().top <= line);
+    let index = -1;
+    let fraction = 0;
+    let height = Infinity;
+    blocks().forEach((element, candidate) => {
+      if (section && !section.contains(element)) return;
+      const rect = element.getBoundingClientRect();
+      if (rect.top <= line && rect.bottom > line && rect.height < height) {
+        index = candidate;
+        fraction = (line - rect.top) / rect.height;
+        height = rect.height;
+      }
+    });
+    return {hash: location.hash, index, fraction, edge, pageFraction: pageBottom > 0 ? scrollY / pageBottom : 0};
+  }
 
   document.addEventListener('DOMContentLoaded', async () => {
     const switches = [...document.querySelectorAll('a[data-language]')];
@@ -30,43 +54,23 @@
     window.addEventListener('hashchange', updateLinks);
 
     for (const link of switches) {
+      let pointerPosition;
+      link.addEventListener('pointerdown', event => {
+        // Capture before the browser can move the sticky header's focused link into view.
+        if (event.isPrimary && event.button === 0) pointerPosition = capturePosition();
+      });
+      link.addEventListener('pointercancel', () => {pointerPosition = undefined;});
       link.addEventListener('click', event => {
+        const position = (event.detail ? pointerPosition : undefined) ?? capturePosition();
+        pointerPosition = undefined;
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
         if (link.dataset.language === root.lang) {
-          event.preventDefault();
           return;
         }
 
         const target = new URL(link.href);
-        const line = readingLine();
-        const pageBottom = root.scrollHeight - innerHeight;
-        const edge = scrollY <= 1 ? 'top' : scrollY >= pageBottom - 1 ? 'bottom' : null;
-        // A transformed card can extend into the next section. Use section boundaries first.
-        const section = [...document.querySelectorAll('main > section, footer')]
-          .findLast(element => element.getBoundingClientRect().top <= line);
-        let index = -1;
-        let fraction = 0;
-        let height = Infinity;
-        blocks().forEach((element, candidate) => {
-          if (section && !section.contains(element)) return;
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= line && rect.bottom > line && rect.height < height) {
-            index = candidate;
-            fraction = (line - rect.top) / rect.height;
-            height = rect.height;
-          }
-        });
-
-        try {
-          sessionStorage.setItem(storageKey, JSON.stringify({
-            path: target.pathname, hash: target.hash, time: Date.now(), index, fraction, edge,
-            pageFraction: pageBottom > 0 ? scrollY / pageBottom : 0
-          }));
-        } catch {
-          return;
-        }
-        event.preventDefault();
-        target.hash = '';
+        target.hash = positionPrefix + encodeURIComponent(JSON.stringify(position));
         location.assign(target.href);
       });
     }
