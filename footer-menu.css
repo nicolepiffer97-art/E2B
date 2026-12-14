@@ -1,5 +1,8 @@
 /* Compact navigation and company references, shared with the legal pages. */
 html{scrollbar-gutter:stable}
+html.restoring-language{visibility:hidden;scroll-behavior:auto;overflow-anchor:none}
+html.restoring-language .reveal{transition:none!important}
+html.restoring-language .reveal.pending{opacity:1!important;transform:none!important}
 .header-actions{display:flex;align-items:center;gap:clamp(24px,3vw,48px);margin-left:auto}
 .header .header-contact.button{min-height:36px;padding:6px 12px;gap:12px;font-size:.875rem;white-space:nowrap}
 .header .header-contact .button-mark{font-size:1rem}

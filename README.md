@@ -41,10 +41,10 @@ indirizzi di test autorizzati prima della pubblicazione.
 
 L’inglese è la versione principale nella cartella radice; l’italiano è in `it/`,
 con le rispettive pagine privacy e cookie. I precedenti link `en/` restano validi.
-Il selettore IT/EN conserva la sezione
-corrente e funziona anche senza JavaScript per passare tra le pagine.
+Il selettore EN/IT conserva la posizione di lettura senza scorrimento animato.
+Senza JavaScript, i collegamenti aprono la pagina nella lingua scelta.
 
-Dopo una modifica ai testi italiani in `it/`, aggiornare `locales/en.json` e lanciare
+Dopo una modifica al sito, aggiornare i testi italiani in `it/` e le traduzioni in `locales/en.json`, poi lanciare
 `python scripts/build-english.py` per rigenerare le pagine inglesi statiche.
 Lo script segnala i testi privi di traduzione senza sovrascrivere le pagine.
 Le descrizioni interattive di tecnologie e metodo sono in `locales/en.js`.

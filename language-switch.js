@@ -1,11 +1,100 @@
-// Keep the current section when moving between the two static language editions.
+// Position the translated page before painting it, without a native fragment jump.
 (() => {
-  const switches = [...document.querySelectorAll('a[data-language]')];
-  const updateLinks = () => switches.forEach(link => {
-    const target = new URL(link.href);
-    target.hash = location.hash;
-    link.href = target.href;
+  const root = document.documentElement;
+  const storageKey = 'e2b:language-position';
+  // The static editions share their structure. Positions within each block account for wrapping differences.
+  const blocks = () => [...document.querySelectorAll(
+    'main, main > section, main h1, main h2, main h3, main figure, main .world-card, main .technology-panel, main .request-field, footer'
+  )].filter(element => !element.closest('[aria-hidden="true"]'));
+  const readingLine = () => (document.querySelector('.header')?.getBoundingClientRect().bottom ?? 0) + 20;
+
+  let arrival;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey));
+    if (saved?.path === location.pathname) {
+      sessionStorage.removeItem(storageKey);
+      if (Date.now() - saved.time < 30000) arrival = saved;
+    }
+  } catch {
+    // Language links also work when session storage is disabled.
+  }
+  if (arrival) root.classList.add('restoring-language');
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    const switches = [...document.querySelectorAll('a[data-language]')];
+    const updateLinks = () => switches.forEach(link => {
+      const target = new URL(link.href);
+      target.hash = location.hash;
+      link.href = target.href;
+    });
+    window.addEventListener('hashchange', updateLinks);
+
+    for (const link of switches) {
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (link.dataset.language === root.lang) {
+          event.preventDefault();
+          return;
+        }
+
+        const target = new URL(link.href);
+        const line = readingLine();
+        const pageBottom = root.scrollHeight - innerHeight;
+        const edge = scrollY <= 1 ? 'top' : scrollY >= pageBottom - 1 ? 'bottom' : null;
+        // A transformed card can extend into the next section. Use section boundaries first.
+        const section = [...document.querySelectorAll('main > section, footer')]
+          .findLast(element => element.getBoundingClientRect().top <= line);
+        let index = -1;
+        let fraction = 0;
+        let height = Infinity;
+        blocks().forEach((element, candidate) => {
+          if (section && !section.contains(element)) return;
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= line && rect.bottom > line && rect.height < height) {
+            index = candidate;
+            fraction = (line - rect.top) / rect.height;
+            height = rect.height;
+          }
+        });
+
+        try {
+          sessionStorage.setItem(storageKey, JSON.stringify({
+            path: target.pathname, hash: target.hash, time: Date.now(), index, fraction, edge,
+            pageFraction: pageBottom > 0 ? scrollY / pageBottom : 0
+          }));
+        } catch {
+          return;
+        }
+        event.preventDefault();
+        target.hash = '';
+        location.assign(target.href);
+      });
+    }
+
+    if (arrival) {
+      try {
+        await Promise.race([document.fonts?.ready, new Promise(resolve => setTimeout(resolve, 300))]);
+        const block = blocks()[arrival.index];
+        const rect = block?.getBoundingClientRect();
+        const pageBottom = root.scrollHeight - innerHeight;
+        let top = pageBottom * arrival.pageFraction;
+        if (arrival.edge === 'top') top = 0;
+        else if (arrival.edge === 'bottom') top = pageBottom;
+        else if (rect?.height) top = scrollY + rect.top + rect.height * arrival.fraction - readingLine();
+        window.scrollTo({top, behavior: 'instant'});
+
+        // Elements already in view should appear in place instead of replaying their entrance.
+        for (const element of document.querySelectorAll('.reveal.pending')) {
+          const bounds = element.getBoundingClientRect();
+          if (bounds.bottom > 0 && bounds.top < innerHeight) element.classList.remove('pending');
+        }
+        history.replaceState(history.state, '', location.pathname + location.search + arrival.hash);
+        // Let the browser settle the restored layout before showing the page.
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      } finally {
+        root.classList.remove('restoring-language');
+      }
+    }
+    updateLinks();
   });
-  updateLinks();
-  window.addEventListener('hashchange', updateLinks);
 })();
