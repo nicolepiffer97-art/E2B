@@ -13,6 +13,16 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 COPY = json.loads((ROOT / 'locales/en.json').read_text(encoding='utf-8'))
 PAGES = ['index.html', 'privacy/index.html', 'cookies/index.html']
+EN_LINKS = {
+    'https://www.eng2k.com/':
+        'https://www.eng2k.com/en/',
+    'https://www.eng2k.com/wp-content/uploads/2026/11/e2k_group_company_profile_11_2026_it.pdf':
+        'https://www.eng2k.com/wp-content/uploads/2026/11/e2k_group_company_profile_11_2026_en.pdf',
+    'https://www.eng2k.com/wp-content/uploads/2026/03/eng2k_bilancio-sostenibilita_2024_digital.pdf':
+        'https://www.eng2k.com/wp-content/uploads/2025/02/eng2k_sustainability_report_2023.pdf',
+    'https://www.eng2k.com/wp-content/uploads/2024/09/Codice-Etico-Gruppo-FBH-19.04.2024.pdf':
+        'https://www.als-spa.it/wp-content/uploads/2024/09/als_spa_code_of_ethics.pdf',
+}
 
 
 class EnglishPage(HTMLParser):
@@ -72,8 +82,10 @@ class EnglishPage(HTMLParser):
                 raw = re.sub(r'\saria-current="[^"]*"', '', raw)
         if tag == 'link' and attributes.get('rel') == 'alternate':
             set_attribute('href', self.language_url(attributes['hreflang']))
-        if tag == 'a' and attributes.get('href') == 'https://www.eng2k.com/':
-            set_attribute('href', 'https://www.eng2k.com/en/')
+        if tag == 'a' and attributes.get('href') in EN_LINKS:
+            set_attribute('href', EN_LINKS[attributes['href']])
+            if attributes.get('hreflang') == 'it':
+                set_attribute('hreflang', 'en')
         self.output.append(raw)
         if tag in ['style', 'script']:
             self.verbatim = tag
