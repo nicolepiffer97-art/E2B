@@ -176,6 +176,10 @@
 .vision-frame .vision-layout :is(.vision-subtitle,.review-lcoe figcaption h3){
   font:600 clamp(20px,1.8vw,28px)/1.25 Corbel,Calibri,"Segoe UI",sans-serif;letter-spacing:-.02em;
 }
+.vision-frame .vision-layout .review-lcoe figcaption h3{
+  font-family:"proxima-nova","Proxima Nova ExtraBold","Proxima Nova",Arial,sans-serif;
+  font-weight:800;
+}
 .vision-subtitle{max-width:38ch}
 .vision-frame .vision-copy{margin-top:clamp(16px,1.55vw,24px);gap:.8em}
 .vision-frame .vision-copy>p{font-size:clamp(16px,1.25vw,19px);line-height:1.55;max-width:62ch}
@@ -216,7 +220,8 @@
 .copy-review-page #territori .world-content>.eyebrow{color:var(--blue)}
 .copy-review-page #territori .world-content h3{font-size:clamp(34px,3.65vw,57px);color:var(--blue);margin:12px 0 14px}
 .copy-review-page #territori .world-content p{color:var(--blue);font-size:clamp(17px,1.4vw,21px);margin:0 0 var(--cta-gap)}
-.copy-review-page #territori .world-content .button{margin-top:auto}
+.copy-review-page #territori .world-content .button{margin-top:auto;background:transparent}
+.copy-review-page #territori .world-content .button:is(:hover,:focus-visible){color:var(--blue);background:var(--green);border-color:var(--green)}
 @media(max-width:740px){.copy-review-page #territori .world-grid{grid-template-columns:minmax(0,1fr);gap:clamp(32px,7vw,50px)}}
 
 /* Keep text and watermark in their own lanes. */
@@ -243,6 +248,9 @@
 
 .copy-review-page .review-models #modelli-title,
 .copy-review-page .review-models .section-label .copy-review{color:#fff!important}
+.copy-review-page .review-models>.button{background:transparent;border-color:#fff;color:#fff}
+.copy-review-page .review-models>.button .copy-review{color:inherit!important}
+.copy-review-page .review-models>.button:is(:hover,:focus-visible){background:#fff;border-color:#fff;color:var(--green)}
 .copy-review-page .review-models .section-bar{background:#fff}
 .copy-review-page .review-model-grid{grid-auto-rows:1fr}
 .copy-review-page .model-watermark{right:10px;bottom:10px}

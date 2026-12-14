@@ -146,13 +146,11 @@ html.restoring-language .reveal.pending{opacity:1!important;transform:none!impor
   #navigation>a:nth-last-child(-n+2){border-bottom:0}
 }
 .copy-review-page :is(main > section,.legal-main,.footer){padding-inline:var(--pad) var(--content-end)}
-.copy-review-page .button.button-outline-blue{
+.copy-review-page .button:is(.button-outline-blue,.button-outline-white){
   display:inline-flex;align-items:center;gap:12px;min-height:36px;max-width:100%;padding:6px 12px;
-  font-size:.875rem;font-weight:600;line-height:1.35;border:1px solid var(--blue);border-radius:2px;
-  background:white;color:var(--blue);white-space:normal;
+  font-size:.875rem;font-weight:600;line-height:1.35;border-radius:2px;white-space:normal;
 }
 .copy-review-page .header .header-contact.button{white-space:nowrap}
-.copy-review-page .button.button-outline-blue:is(:hover,:focus-visible){background:var(--green);border-color:var(--green);color:var(--blue)}
 .copy-review-page .button .button-mark{
   display:grid;place-items:center;position:relative;flex:0 0 10px;width:10px;height:10px;font-size:0;
 }
@@ -161,7 +159,7 @@ html.restoring-language .reveal.pending{opacity:1!important;transform:none!impor
 }
 .copy-review-page .button .button-mark::after{transform:rotate(90deg)}
 @media(max-width:600px){
-  .copy-review-page .button.button-outline-blue{min-height:44px}
+  .copy-review-page .button:is(.button-outline-blue,.button-outline-white){min-height:44px}
   .copy-review-page .header .header-contact.button{display:none}
 }
 @media(prefers-reduced-motion:reduce){.site-menu,.header .menu-toggle i>* , .header .menu-toggle i::before,.header .menu-toggle i::after{transition:none}}
