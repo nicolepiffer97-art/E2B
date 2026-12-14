@@ -70,7 +70,7 @@
     const id = 'energy-field-' + surfaces.length;
     const defs = element('defs');
     const gradient = element('linearGradient', {id: id + '-ink', gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 1000, y2: 0});
-    [[0, '#004a87', .04], [.17, '#3184bd', .78], [.48, '#93c66b', 1], [.75, '#86c553', .9], [1, '#86c553', .08]].forEach(([offset, color, opacity]) => {
+    [[0, '#004a87', .04], [.17, '#3184bd', .78], [.48, '#86c553', 1], [.75, '#86c553', .9], [1, '#86c553', .08]].forEach(([offset, color, opacity]) => {
       gradient.append(element('stop', {offset, 'stop-color': color, 'stop-opacity': opacity}));
     });
     const blur = element('filter', {id: id + '-soft', filterUnits: 'userSpaceOnUse', x: -12, y: -12});
