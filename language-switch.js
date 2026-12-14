@@ -58,7 +58,6 @@
     const footerTop = footerPosition();
     return {
       index, fraction, edge, footerTop,
-      footerExpanded: footerTop !== null && Boolean(document.querySelector('.footer-documents[open]')),
       pageFraction: pageBottom > 0 ? scrollY / pageBottom : 0
     };
   }
@@ -107,8 +106,6 @@
       try {
         await Promise.race([document.fonts?.ready, new Promise(resolve => setTimeout(resolve, 300))]);
         const footer = document.getElementById('footer');
-        const footerDocuments = footer?.querySelector('.footer-documents');
-        if (arrival.footerExpanded && footerDocuments) footerDocuments.open = true;
         const block = blocks()[arrival.index];
         const rect = block?.getBoundingClientRect();
         const pageBottom = document.scrollingElement.scrollHeight - innerHeight;
