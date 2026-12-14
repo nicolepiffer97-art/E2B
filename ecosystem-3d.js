@@ -97,9 +97,6 @@
   if (!svg) return;
   svg.classList.add('ecosystem-3d');
   const defs = svg.querySelector('defs');
-  const side = element('linearGradient', {id: 'hub-side-3d', x1: 0, y1: 0, x2: 1, y2: 0});
-  [[0, '#003766'], [1, '#004a87']].forEach(([offset, color]) => side.append(element('stop', {offset, 'stop-color': color})));
-  defs.append(side);
   const windMask = element('mask', {id: 'wind-label-clearance', maskUnits: 'userSpaceOnUse', x: 0, y: 0});
   windMask.append(element('rect', {fill: '#fff'}), element('rect', {id: 'wind-label-cutout', fill: '#000'}));
   defs.append(windMask);
@@ -114,8 +111,8 @@
   svg.querySelectorAll('[data-route="wind"]').forEach(route => route.setAttribute('mask', 'url(#wind-label-clearance)'));
   const hub = svg.querySelector('.central-node');
   const label = hub.querySelector('.central-label');
-  hub.replaceChildren(element('path', {class: 'hub-left', fill: 'url(#hub-side-3d)'}),
-    element('path', {class: 'hub-right', fill: '#003766'}),
+  hub.replaceChildren(element('path', {class: 'hub-left', fill: 'var(--green)'}),
+    element('path', {class: 'hub-right', fill: 'var(--green)'}),
     element('path', {class: 'hub-surface', fill: 'var(--green)'}),
     element('path', {class: 'hub-outline', fill: 'none'}), label);
   label.setAttribute('y', 9);

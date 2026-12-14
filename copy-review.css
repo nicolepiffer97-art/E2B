@@ -164,7 +164,7 @@
 
 /* Vision: title, longer deck and prose at left; chart as a quiet counterpoint. */
 .vision-frame{--vision-col:clamp(28px,5vw,86px);--vision-gap:clamp(30px,4vw,64px);--wave-clearance:clamp(39px,4.35vw,73px);row-gap:var(--vision-gap)}
-.vision-frame .vision-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--vision-col);align-items:end}
+.vision-frame .vision-layout{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--vision-col);align-items:start}
 .vision-editorial{min-width:0}
 .vision-frame .vision-heading{display:grid;gap:14px}
 .vision-frame .vision-heading h2{font-size:clamp(42px,5.1vw,82px)}
@@ -227,15 +227,6 @@
 .copy-review-page .footer-wordmark span{display:inline;max-width:16em}
 
 
-@media(min-width:901px){
-  .vision-frame .vision-layout{grid-template-rows:auto auto 1fr;column-gap:var(--vision-col);row-gap:clamp(14px,1.5vw,23px);align-items:start}
-  .vision-layout>.vision-editorial{display:grid;grid-row:1 / 4;grid-template-rows:subgrid;align-self:stretch}
-  .vision-layout>.vision-editorial>.vision-heading{display:contents}
-  .vision-layout>.vision-editorial>.vision-heading>*{grid-column:1}
-  .vision-frame .vision-editorial .vision-copy{margin:0;grid-column:1;align-content:start}
-  .vision-layout>.review-lcoe{display:grid;grid-column:2;grid-row:2 / 4;grid-template-rows:subgrid;align-self:stretch}
-  .vision-layout>.review-lcoe figcaption{margin-bottom:0}
-}
 .copy-review-page .review-models #modelli-title,
 .copy-review-page .review-models .section-label .copy-review{color:#fff!important}
 .copy-review-page .review-models .section-bar{background:#fff}

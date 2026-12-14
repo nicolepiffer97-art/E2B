@@ -21,10 +21,9 @@
 .ecosystem-3d .network-lines path.hovered{stroke:var(--green);stroke-width:1.55;opacity:.9}
 .ecosystem-3d .energy-flows path{stroke:var(--green);stroke-width:1.7;stroke-dasharray:14 284;stroke-linecap:round;pointer-events:none}
 .ecosystem-3d .energy-flows path.active,.ecosystem-3d .energy-flows path.hovered{animation:flow 5s linear infinite}
-.ecosystem-3d .hub-left,.ecosystem-3d .hub-right{stroke:var(--green);stroke-width:1}
-.ecosystem-3d .hub-surface{stroke:var(--green);stroke-width:1.4;fill-opacity:.94}
+.ecosystem-3d :is(.hub-left,.hub-right,.hub-surface){stroke:var(--navy);stroke-width:1;stroke-opacity:.4}
 .ecosystem-3d .hub-outline{stroke:var(--green);stroke-width:1.2;filter:drop-shadow(0 0 7px var(--green));opacity:.8;animation:ecosystem-hub-breathe 4.8s ease-in-out infinite}
-.system-map .ecosystem-3d .central-node .central-label{font-size:32px;fill:var(--navy);letter-spacing:-.6px;pointer-events:none}
+.system-map .ecosystem-3d .central-node .central-label{font-size:32px;fill:#fff;filter:drop-shadow(0 1px 1px #00376666);letter-spacing:-.6px;pointer-events:none}
 .ecosystem-3d:not(.ecosystem-in-view) .energy-flows path,.ecosystem-3d:not(.ecosystem-in-view) .hub-outline{animation-play-state:paused}
 @keyframes ecosystem-hub-breathe{0%,100%{opacity:.55}50%{opacity:.95}}
 @media(max-width:600px){.system-map .ecosystem-3d .node-label{font-size:25px}.system-map .ecosystem-3d .central-node .central-label{font-size:29px}}
