@@ -66,11 +66,11 @@
   let saved;
 
   const showFooter = () => document.querySelector('footer').scrollIntoView({block:'end', behavior:'instant'});
-  function setOpen(open) {
+  function setOpen(open, scrollToFooter = true) {
     panel.hidden = !open;
     launcher.textContent = open ? 'Nascondi editor' : 'Modifica footer';
     launcher.setAttribute('aria-expanded', String(open));
-    if (open) showFooter();
+    if (open && scrollToFooter) showFooter();
   }
   function settings() {
     return Object.fromEntries(fields.map(field => [field.dataset.key, field.value + (field.dataset.unit || '')]));
@@ -131,5 +131,5 @@
     status.textContent = '';
   }).catch(error => {status.textContent = error.message;});
 
-  setOpen(true);
+  setOpen(true, !root.classList.contains('restoring-language'));
 })();
