@@ -74,14 +74,13 @@ html.restoring-language .reveal.pending{opacity:1!important;transform:none!impor
 .footer-membership{margin:14px 0 0;font-size:14px;line-height:1.4}
 .footer-membership a{text-decoration:underline;text-underline-offset:.18em}
 .footer h2{margin:0 0 12px;font-size:14px;line-height:1.4;letter-spacing:.04em;font-weight:600}
-.footer-contact p,.footer-contact address{font-size:16px;line-height:1.45;font-style:normal}
-.footer-contact address{margin:5px 0 10px}
-.footer-contact>a{display:block;width:fit-content;min-height:32px;line-height:1.5}
+.footer-contact{text-align:center}
+.footer-contact address{font-size:16px;line-height:1.45;font-style:normal}
 .footer-offices{display:grid;gap:14px}
 .footer-offices dt{font-weight:600}
 .footer-offices dd{margin:0}
 .footer-offices address{margin:3px 0 0}
-.footer-phone{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:14px}
+.footer-phone{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:14px}
 .footer-links{display:grid;gap:0;list-style:none;padding:0;margin:0}
 .footer-links a{display:inline-block;min-height:32px;padding:3px 0;font-size:16px;line-height:1.4}
 .footer a:hover,.footer a:focus-visible{text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:.18em}
@@ -103,33 +102,26 @@ html.restoring-language .reveal.pending{opacity:1!important;transform:none!impor
 }
 .footer-legal-links{display:flex;gap:24px;flex-wrap:wrap}
 .footer-legal-links>a,.footer .back-top{display:inline-flex;align-items:center;min-height:44px;font-size:14px;white-space:nowrap}
-.footer-company-details{width:min(100%,360px)}
-.footer-company-details p{font-size:14px;line-height:1.5;margin:8px 0 0}
 .footer-identity{font-size:14px;margin-top:14px}
 
 @media(max-width:960px){
   .header-actions{gap:12px}
   .header .menu-toggle i{width:22px;height:16px}
-  .copy-review-page .footer>.footer-main{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:28px}
-  .footer-resources{grid-column:1 / -1}
+  .copy-review-page .footer>.footer-main{grid-template-columns:1fr;gap:28px}
   .footer-payoff{font-size:20px}
-  .footer-contact p,.footer-contact address,.footer-links a{font-size:15px}
+  .footer-contact address,.footer-links a{font-size:15px}
 }
-@media(max-width:720px){.copy-review-page .footer>.footer-main{grid-template-columns:1fr}}
 @media(max-width:380px){.header .brand img{width:120px}}
 @media(max-width:600px){
   .header-contact{display:none}
   .header .legal-home{display:none}
   .site-menu{width:min(100%,360px)}
-  .copy-review-page .footer>.footer-main{grid-template-columns:1fr;gap:28px}
   .footer-payoff{font-size:22px;max-width:25ch}
-  .footer-contact>a,.footer-links a{min-height:44px;display:inline-flex;align-items:center;font-size:16px}
-  .footer-contact>a{display:flex}
+  .footer-links a{min-height:44px;display:inline-flex;align-items:center;font-size:16px}
   .footer-resources>.footer-links{display:flex;flex-wrap:wrap;gap:0 20px}
-  .footer-contact p,.footer-contact address{font-size:16px}
+  .footer-contact address{font-size:16px}
   .footer h2{margin-bottom:8px}
   .copy-review-page .footer>.footer-base{margin-top:24px;gap:8px}
-  .footer-company-details{width:100%;order:3}
   .footer .back-top{margin-left:auto}
 }
 @media(max-height:520px) and (min-width:480px){
