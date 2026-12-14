@@ -23,7 +23,7 @@ body.motion-ready .reveal.pending{transform:translateY(28px)}
  body:not(.motion-paused) .method-sticky{position:sticky;top:var(--header);padding:66px var(--pad) 48px;min-height:calc(100svh - var(--header))}
  body:not(.motion-paused) .method-sticky>.section-label{margin-bottom:30px}
  body:not(.motion-paused) .method-sticky .method-layout{margin-top:44px}
- body:not(.motion-paused) .method-sticky .method-diagram{height:78px;bottom:calc(100% + 8px)}
+ body:not(.motion-paused) .method-sticky .method-diagram{height:78px}
  body:not(.motion-paused) .method-sticky h2{font-size:clamp(40px,4vw,64px)}
  body:not(.motion-paused) .method-sticky .method-tabs button{font-size:clamp(38px,4vw,60px);padding-block:20px}
 }

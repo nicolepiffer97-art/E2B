@@ -125,6 +125,7 @@
 .copy-review-page .hero-copy{padding-block:clamp(18px,2.3vh,30px)}
 .copy-review-page .hero h1{width:auto;max-width:100%;margin-bottom:clamp(16px,2.4vh,28px)}
 .copy-review-page .hero-line-end{white-space:nowrap}
+@media(max-width:360px){.copy-review-page .hero-line-end{white-space:normal}}
 @media(min-width:961px){
   .copy-review-page .hero h1{font-size:clamp(46px,min(5.85vw,8.35vh),104px)}
   .copy-review-page .hero-line-end{display:block}
@@ -246,7 +247,6 @@
 .copy-review-page .model-watermark{position:absolute;z-index:0;right:-14px;bottom:-17px;width:clamp(100px,11vw,162px);aspect-ratio:1;opacity:.16;pointer-events:none}
 @media(max-width:680px){.copy-review-page .review-model-grid article{min-height:180px}}
 
-@media(min-width:961px){.copy-review-page .method-panel{top:-6px}}
 .copy-review-page .footer-wordmark span{display:inline;max-width:16em}
 
 

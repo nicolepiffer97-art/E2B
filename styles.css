@@ -607,12 +607,7 @@ a.brand-row:focus-visible{outline-offset:5px}
 }
 @media(max-width:380px){.ecosystem .central-node .central-label{font-size:30px}}
 
-/* Align method explanations with the first rule of the phase list. */
-@media(min-width:961px){
- .method-panel{position:relative;align-self:start;padding:0}
- .method-panel h3{margin-top:-.15em}
- .method-panel .method-diagram{position:absolute;left:0;bottom:calc(100% + 18px);width:100%;margin:0}
-}
+@media(min-width:961px){.method-panel{align-self:start;padding:0}}
 
 /* Appunti del 24 novembre: target e criteri di valutazione. */
 
