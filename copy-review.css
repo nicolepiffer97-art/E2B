@@ -322,7 +322,20 @@
 /* Shorter controls, without reducing legibility or the touch targets. */
 .copy-review-page .brief-form :is(.request-field>select,#request-email,.request-other input){padding-block:8px;min-height:44px}
 .copy-review-page .brief-form .request-field>textarea{padding:8px 14px;min-height:64px}
-.copy-review-page .brief-form .request-field .phase-options span{display:grid;place-items:center;min-height:44px;padding-block:6px}
+.copy-review-page .brief-form .phase-options input+span{
+  display:grid;place-items:center;min-height:44px;padding-block:6px;letter-spacing:.015em;
+  transition:background .25s,border-color .25s,color .25s,transform .25s;
+}
+.copy-review-page .brief-form .phase-options input:focus-visible+span{
+  background:var(--green);border-color:var(--green);color:var(--blue);
+}
+.copy-review-page .brief-form .phase-options label:hover>span{
+  background:var(--green);border-color:var(--green);color:var(--blue);transform:translateY(-3px);
+}
+@media(prefers-reduced-motion:reduce){
+  .copy-review-page .brief-form .phase-options input+span{transition:none}
+  .copy-review-page .brief-form .phase-options label:hover>span{transform:none}
+}
 
 /* Footer layout lives with the contact channels at the end of this file. */
 
@@ -357,4 +370,7 @@
 .legal-main li+li{margin-top:8px}
 .legal-main a{text-decoration:underline;text-underline-offset:.18em}
 .legal-main a:hover,.legal-main a:focus-visible{color:var(--blue)}
-.legal-main .section-label{margin-bottom:28px}
+.legal-nav{display:flex;flex-wrap:wrap;gap:4px 24px;margin:0 0 24px;border-bottom:1px solid var(--line);font-size:1rem}
+.legal-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.legal-nav a:is([aria-current],:hover,:focus-visible){text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px}
+.request-preview-note a{text-decoration:underline;text-underline-offset:.18em}

@@ -3,9 +3,9 @@
   --menu-icon-width:24px;
   --content-end:calc(var(--pad) + (44px - var(--menu-icon-width)) / 2);
   /* Footer layout controls: edited by the local preview. */
-  --footer-brand-width:1.2fr;
-  --footer-contact-width:2.2fr;
-  --footer-resources-width:1.2fr;
+  --footer-brand-width:1fr;
+  --footer-contact-width:3.2fr;
+  --footer-resources-width:1fr;
   --footer-gap:2vw;
   --footer-brand-position:stretch;
   --footer-contact-position:center;
@@ -148,7 +148,7 @@ html.restoring-language .reveal.pending{opacity:1!important;transform:none!impor
 .copy-review-page :is(main > section,.legal-main,.footer){padding-inline:var(--pad) var(--content-end)}
 .copy-review-page .button:is(.button-outline-blue,.button-outline-white){
   display:inline-flex;align-items:center;gap:12px;min-height:36px;max-width:100%;padding:6px 12px;
-  font-size:.875rem;font-weight:600;line-height:1.35;border-radius:2px;white-space:normal;
+  font-size:.875rem;font-weight:600;line-height:1.35;letter-spacing:.015em;border-radius:2px;white-space:normal;
 }
 .copy-review-page .header .header-contact.button{white-space:nowrap}
 .copy-review-page .button .button-mark{

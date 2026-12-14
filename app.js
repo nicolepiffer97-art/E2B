@@ -281,22 +281,25 @@ scheduleCurrentNav();
 // Count up once when a stats strip comes into view. Render final values
 // without JS or when the visitor prefers reduced motion.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-  const format = new Intl.NumberFormat(document.documentElement.lang==='en'?'en-GB':'it-IT');
+  if (!('IntersectionObserver' in window)) return;
+  const format = new Intl.NumberFormat(document.documentElement.lang === 'en' ? 'en-GB' : 'it-IT');
+  const visibleShare = .6;
   const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-    observer.unobserve(entry.target);
-    const counters = Array.from(entry.target.querySelectorAll('[data-count]'));
+    if (entry.intersectionRatio < visibleShare) return;
+    const counter = entry.target;
+    observer.unobserve(counter);
+    if (reduceMotion.matches) return;
+    const value = Number(counter.dataset.count);
     const duration = 1150;
     let start;
     const frame = timestamp => {
       start ??= timestamp;
-      const progress = Math.min(1, (timestamp - start) / duration);
+      const progress = reduceMotion.matches ? 1 : Math.min(1, (timestamp - start) / duration);
       const ease = 1 - (1 - progress) ** 2.4;
-      counters.forEach(el => { el.textContent = format.format(Math.round(Number(el.dataset.count) * ease)); });
+      counter.textContent = format.format(Math.round(value * ease));
       if (progress < 1) requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
-  }), { threshold: .22 });
-  document.querySelectorAll('.review-stat-grid').forEach(group => observer.observe(group));
+  }), { threshold: visibleShare });
+  document.querySelectorAll('.review-stat-grid [data-count]').forEach(counter => observer.observe(counter));
 })();
