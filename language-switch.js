@@ -17,6 +17,7 @@
           Number.isFinite(position.pageFraction) &&
           (position.footerTop === null || Number.isFinite(position.footerTop))) {
         arrival = position;
+        if (typeof arrival.technology === 'string') root.dataset.restoredTechnology = arrival.technology;
         root.classList.add('restoring-language');
         // Clean the URL early, without a fragment that could trigger a native scroll.
         incoming.searchParams.delete(positionParam);
@@ -58,6 +59,7 @@
     const footerTop = footerPosition();
     return {
       index, fraction, edge, footerTop,
+      technology: document.querySelector('.system-explorer')?.dataset.active,
       pageFraction: pageBottom > 0 ? scrollY / pageBottom : 0
     };
   }
